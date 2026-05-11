@@ -1,0 +1,3512 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS305 — Ethics Study Guide | Unit 01–10</title>
+<style>
+  :root {
+    --primary: #7c3aed;
+    --primary-dark: #5b21b6;
+    --primary-light: #ede9fe;
+    --accent: #c026d3;
+    --accent-light: #fdf4ff;
+    --gold: #f59e0b;
+    --red: #dc2626;
+    --green: #059669;
+    --blue: #2563eb;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-700: #374151;
+    --gray-900: #111827;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Thai', sans-serif;
+    background: #0f0a1e;
+    color: #e8e0f0;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15,10,30,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(124,58,237,0.3);
+    padding: 0 1.5rem;
+    display: flex; align-items: center; gap: 0.25rem;
+    overflow-x: auto; white-space: nowrap;
+  }
+  nav a {
+    display: inline-block;
+    padding: 0.85rem 1rem;
+    color: #a78bfa;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  nav a:hover { color: #fff; border-bottom-color: var(--accent); }
+  nav .brand { color: #fff; font-size: 1rem; font-weight: 700; margin-right: 1rem; flex-shrink: 0; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #1e0a3c 0%, #2d1b69 50%, #1a0a2e 100%);
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(124,58,237,0.4);
+  }
+  .hero h1 { font-size: clamp(1.8rem,4vw,3rem); font-weight: 800; color: #fff; margin-bottom: 0.5rem; }
+  .hero h1 span { background: linear-gradient(90deg,#c084fc,#e879f9,#f472b6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .hero p { color: #c4b5fd; font-size: 1.1rem; margin-top: 0.5rem; }
+  .unit-pills { display:flex; flex-wrap:wrap; justify-content:center; gap:0.5rem; margin-top:1.5rem; }
+  .unit-pills a {
+    background: rgba(124,58,237,0.2); border: 1px solid rgba(124,58,237,0.5);
+    color: #c4b5fd; padding: 0.4rem 1rem; border-radius: 999px;
+    text-decoration: none; font-size: 0.85rem; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .unit-pills a:hover { background: var(--primary); color: #fff; }
+
+  /* MAIN LAYOUT */
+  main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* UNIT HEADER */
+  .unit-header {
+    margin: 3rem 0 1.5rem;
+    padding: 1.5rem 2rem;
+    background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(192,38,211,0.1));
+    border: 1px solid rgba(124,58,237,0.4);
+    border-radius: 16px;
+    border-left: 4px solid var(--accent);
+  }
+  .unit-number { font-size: 0.8rem; font-weight: 700; color: #a78bfa; letter-spacing: 0.1em; text-transform: uppercase; }
+  .unit-header h2 { font-size: 1.6rem; font-weight: 800; color: #fff; margin-top: 0.25rem; }
+  .unit-header p { color: #c4b5fd; margin-top: 0.5rem; font-size: 0.95rem; }
+
+  /* SECTION */
+  section { margin-bottom: 2rem; }
+  section h3 {
+    font-size: 1.1rem; font-weight: 700; color: #e9d5ff;
+    border-left: 3px solid var(--primary);
+    padding-left: 0.75rem; margin-bottom: 1rem;
+  }
+
+  /* CARDS */
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .card h4 { font-size: 1rem; font-weight: 700; color: #c084fc; margin-bottom: 0.5rem; }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid rgba(124,58,237,0.3); margin-bottom: 1rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th { background: rgba(124,58,237,0.3); color: #e9d5ff; padding: 0.65rem 1rem; text-align: left; font-weight: 700; }
+  td { padding: 0.6rem 1rem; border-top: 1px solid rgba(124,58,237,0.15); color: #d8d0e8; }
+  tr:hover td { background: rgba(124,58,237,0.08); }
+
+  /* BADGE TYPES */
+  .badge {
+    display: inline-block; padding: 0.2rem 0.65rem;
+    border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+  }
+  .badge-purple { background: rgba(124,58,237,0.25); color: #c084fc; border: 1px solid rgba(124,58,237,0.4); }
+  .badge-pink { background: rgba(192,38,211,0.2); color: #e879f9; border: 1px solid rgba(192,38,211,0.4); }
+  .badge-gold { background: rgba(245,158,11,0.15); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); }
+  .badge-red { background: rgba(220,38,38,0.15); color: #f87171; border: 1px solid rgba(220,38,38,0.3); }
+  .badge-green { background: rgba(5,150,105,0.15); color: #6ee7b7; border: 1px solid rgba(5,150,105,0.3); }
+  .badge-blue { background: rgba(37,99,235,0.15); color: #93c5fd; border: 1px solid rgba(37,99,235,0.3); }
+
+  /* EXAM BOX */
+  .exam-section {
+    margin-top: 2rem;
+    background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(245,158,11,0.04));
+    border: 2px solid rgba(245,158,11,0.4);
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+  }
+  .exam-section .exam-title {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 1.1rem; font-weight: 800; color: #fcd34d; margin-bottom: 1.25rem;
+  }
+  .exam-q {
+    background: rgba(0,0,0,0.3);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+  }
+  .exam-q .q { font-weight: 700; color: #fde68a; margin-bottom: 0.5rem; }
+  .exam-q .a { color: #d8d0e8; font-size: 0.92rem; }
+  .exam-q .a ul { margin-left: 1.25rem; margin-top: 0.3rem; }
+  .exam-q .a li { margin-bottom: 0.2rem; }
+
+  /* HIGHLIGHT */
+  .highlight {
+    background: rgba(192,38,211,0.1);
+    border: 1px solid rgba(192,38,211,0.3);
+    border-radius: 8px; padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+  }
+  .highlight strong { color: #f0abfc; }
+
+  /* LIST STYLES */
+  ul.styled { list-style: none; padding: 0; }
+  ul.styled li { padding: 0.3rem 0 0.3rem 1.5rem; position: relative; }
+  ul.styled li::before { content: '▸'; position: absolute; left: 0; color: #a78bfa; }
+  ol.styled { padding-left: 1.5rem; }
+  ol.styled li { margin-bottom: 0.4rem; }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid rgba(124,58,237,0.2); margin: 2.5rem 0; }
+
+  /* COMPARISON */
+  .comparison { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; }
+  .comparison .col { flex:1; min-width:200px; }
+  .col-header { font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em; padding:0.5rem 0.75rem; border-radius:8px 8px 0 0; }
+  .col-body { border:1px solid rgba(124,58,237,0.2); border-top:none; border-radius:0 0 8px 8px; padding:0.75rem; }
+  .col-body li { font-size:0.88rem; margin-bottom:0.3rem; list-style:disc; margin-left:1rem; }
+
+  /* TIMELINE */
+  .timeline { position:relative; padding-left:2rem; }
+  .timeline::before { content:''; position:absolute; left:0.5rem; top:0; bottom:0; width:2px; background: linear-gradient(to bottom, var(--primary), var(--accent)); border-radius:999px; }
+  .timeline-item { position:relative; margin-bottom:1.25rem; }
+  .timeline-item::before { content:''; position:absolute; left:-1.63rem; top:0.4rem; width:12px; height:12px; border-radius:50%; background:var(--accent); border:2px solid #0f0a1e; }
+  .timeline-item h4 { font-size:0.95rem; font-weight:700; color:#c084fc; }
+  .timeline-item p { font-size:0.88rem; color:#c4b5fd; margin-top:0.2rem; }
+
+  /* TEACHER BOX */
+  .teacher-box {
+    background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(5,150,105,0.04));
+    border: 1px solid rgba(16,185,129,0.35);
+    border-left: 4px solid #10b981;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .teacher-label {
+    font-size: 0.72rem; font-weight: 800; color: #34d399;
+    text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.6rem;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .teacher-box p, .teacher-box li { color: #d1fae5; font-size: 0.93rem; line-height: 1.85; }
+  .teacher-box ul { margin-left: 1.25rem; margin-top: 0.4rem; }
+  .teacher-box li { margin-bottom: 0.3rem; }
+
+  /* MEMORY BOX */
+  .memory-box {
+    background: rgba(245,158,11,0.07);
+    border: 1px solid rgba(245,158,11,0.35);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .memory-label { font-size: 0.72rem; font-weight: 800; color: #fcd34d; letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+  .memory-box p, .memory-box li { color: #fef3c7; font-size: 0.9rem; }
+  .memory-box ul { margin-left: 1.25rem; }
+
+  /* WARNING BOX */
+  .warn-box {
+    background: rgba(220,38,38,0.07);
+    border: 1px solid rgba(220,38,38,0.35);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .warn-label { font-size: 0.72rem; font-weight: 800; color: #f87171; letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+  .warn-box p, .warn-box li { color: #fee2e2; font-size: 0.9rem; }
+  .warn-box ul { margin-left: 1.25rem; }
+
+  /* EXAMPLE BOX */
+  .ex-box {
+    background: rgba(37,99,235,0.07);
+    border: 1px solid rgba(37,99,235,0.25);
+    border-left: 3px solid #3b82f6;
+    border-radius: 0 10px 10px 0;
+    padding: 0.8rem 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+  .ex-label { font-size: 0.72rem; font-weight: 700; color: #60a5fa; margin-bottom: 0.3rem; }
+  .ex-box p, .ex-box li { color: #dbeafe; font-size: 0.9rem; }
+  .ex-box ul { margin-left: 1.25rem; }
+
+  /* STEP BOX */
+  .step-list { list-style: none; padding: 0; counter-reset: step-counter; }
+  .step-list li {
+    counter-increment: step-counter;
+    padding: 0.6rem 0.75rem 0.6rem 3rem;
+    position: relative;
+    border-bottom: 1px solid rgba(124,58,237,0.1);
+    color: #d8d0e8; font-size: 0.9rem;
+  }
+  .step-list li::before {
+    content: counter(step-counter);
+    position: absolute; left: 0.75rem; top: 0.5rem;
+    width: 1.5rem; height: 1.5rem;
+    background: var(--primary); border-radius: 50%;
+    color: #fff; font-size: 0.75rem; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* SCENARIO BOX */
+  .scenario {
+    background: rgba(124,58,237,0.1);
+    border: 1px dashed rgba(124,58,237,0.4);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem; color: #ede9fe; line-height: 1.75;
+  }
+  .scenario strong { color: #e879f9; }
+
+  /* FOOTER */
+  footer { text-align:center; padding:2rem; color:#6b7280; font-size:0.85rem; border-top:1px solid rgba(124,58,237,0.2); }
+
+  /* SCROLL */
+  ::-webkit-scrollbar { width:6px; height:6px; }
+  ::-webkit-scrollbar-track { background:#0f0a1e; }
+  ::-webkit-scrollbar-thumb { background:#5b21b6; border-radius:3px; }
+
+  @media (max-width:600px) {
+    .grid-2,.grid-3 { grid-template-columns:1fr; }
+    .comparison { flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">CS305</span>
+  <a href="#u01">U01</a>
+  <a href="#u02">U02</a>
+  <a href="#u03">U03</a>
+  <a href="#u04">U04</a>
+  <a href="#u05">U05</a>
+  <a href="#u06">U06 ★</a>
+  <a href="#u07">U07 ★</a>
+  <a href="#u08">U08 ★</a>
+  <a href="#u09">U09 ★</a>
+  <a href="#u10">U10 ★</a>
+  <a href="#exam-all">ข้อสอบรวม</a>
+</nav>
+
+<div class="hero">
+  <h1>CS305 <span>Ethics Study Guide</span></h1>
+  <p>สรุปเนื้อหาเข้มข้น + ข้อเขียนออกสอบ | Unit 01–10 | เน้น ★ U06–U10</p>
+  <div class="unit-pills">
+    <a href="#u01">U01: Ethics พื้นฐาน</a>
+    <a href="#u02">U02: Dark Patterns</a>
+    <a href="#u03">U03: Ethical Design</a>
+    <a href="#u04">U04: Privacy & PDPA</a>
+    <a href="#u05">U05: Computer Crime</a>
+    <a href="#u06">★ U06: IP/Copyright</a>
+    <a href="#u07">★ U07: TM/Patent/GI</a>
+    <a href="#u08">★ U08: AI Ethics</a>
+    <a href="#u09">★ U09: Data Science Ethics</a>
+    <a href="#u10">★ U10: IT Workers Ethics</a>
+  </div>
+</div>
+
+<main>
+
+<!-- ===== UNIT 01 ===== -->
+<div id="u01">
+  <div class="unit-header">
+    <div class="unit-number">Unit 01</div>
+    <h2>What is Ethics? — จริยธรรมคืออะไร?</h2>
+    <p>Ethics vs Moral vs Law · Legal×Ethical Matrix · 4 ยุคคอมพิวเตอร์ · Ten Commandments · ทำไมต้องมี Computer Ethics</p>
+  </div>
+
+  <div class="teacher-box">
+    <div class="teacher-label">🎓 อาจารย์เปิดบทเรียน</div>
+    <p>ก่อนจะเรียนวิชานี้ อยากถามก่อนว่า — <strong>"ถ้าคุณเขียนโปรแกรมแล้วมันทำงานได้ถูกต้องตาม Requirement ทุกอย่าง แต่ระหว่างทางคุณเก็บข้อมูลผู้ใช้ที่ไม่จำเป็น แบบนี้โอเคไหม?"</strong> กฎหมายอาจยังไม่ห้าม แต่หลายคนรู้สึกว่าไม่ถูกต้อง — นั่นแหละคือช่องว่างระหว่าง "กฎหมาย" กับ "จริยธรรม" ซึ่งคือหัวใจของวิชานี้ทั้งหมด คอมพิวเตอร์มีพลังมหาศาล พลังนั้นต้องมาพร้อมความรับผิดชอบ และ Ethics คือกรอบที่บอกเราว่าความรับผิดชอบนั้นหมายถึงอะไร</p>
+  </div>
+
+  <section>
+    <h3>1. Ethics / Moral / Law — สามสิ่งนี้ไม่เหมือนกัน</h3>
+
+    <div class="teacher-box">
+      <div class="teacher-label">🎓 อาจารย์อธิบาย</div>
+      <p>ลองนึกภาพ 3 ชั้น: <strong>ชั้นล่างสุดคือ Moral</strong> — ฝังอยู่ในใจเราตั้งแต่เด็ก จากการเลี้ยงดู ศาสนา วัฒนธรรม บางคนเชื่อว่าการโกหกผิดทุกกรณี บางคนโกหกเพื่อช่วยคนอื่นได้ <strong>ชั้นกลางคือ Ethics</strong> — เมื่อกลุ่มวิชาชีพตกลงกันว่า "เราจะปฏิบัติตนแบบนี้" เช่น แพทย์ต้องรักษาทุกคนก่อนโดยไม่เลือกชนชั้น วิศวกรต้องไม่ปิดบังข้อบกพร่องของสะพาน <strong>ชั้นบนสุดคือ Law</strong> — รัฐจับเอา Ethics ที่สำคัญที่สุดมาแปลงเป็นกฎบังคับใช้ มีโทษชัดเจน สิ่งที่น่าสนใจคือ ทั้ง 3 ชั้น <em>ไม่ตรงกันเสมอไป</em> และนั่นคือที่มาของ dilemma ทางจริยธรรมทั้งหลาย</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h4>🧠 Moral (คุณธรรม/ศีลธรรม)</h4>
+        <p>ความเชื่อ <strong style="color:#e879f9">ส่วนตัว</strong> เรื่องถูก-ผิด มาจากการเลี้ยงดู ศาสนา วัฒนธรรม</p>
+        <p style="margin-top:0.5rem; color:#a78bfa; font-size:0.85rem">ไม่มีใครบังคับ —양심กำกับเอง แตกต่างกันได้ตามบุคคล</p>
+        <p style="margin-top:0.4rem; font-size:0.85rem">ตัวอย่าง IT: บางคนเชื่อส่วนตัวว่าการดาวน์โหลดเพลงฟรีผิดศีลธรรม แม้ไม่มีใครรู้</p>
+      </div>
+      <div class="card">
+        <h4>⚖️ Ethics (จริยธรรม)</h4>
+        <p>มาตรฐานที่ <strong style="color:#e879f9">กลุ่ม/วิชาชีพ</strong> กำหนดร่วมกัน บอกว่า "ควร/ไม่ควรทำ"</p>
+        <p style="margin-top:0.5rem; color:#a78bfa; font-size:0.85rem">บังคับโดยสังคม/วิชาชีพ ไม่มีโทษทางกฎหมาย แต่อาจถูกไล่ออกหรือถูกเพิกถอนใบอนุญาต</p>
+        <p style="margin-top:0.4rem; font-size:0.85rem">ตัวอย่าง IT: ACM Code of Ethics กำหนดว่านักคอมฯ ต้องไม่ทำให้เกิดอันตราย</p>
+      </div>
+      <div class="card">
+        <h4>📜 Law (กฎหมาย)</h4>
+        <p>กฎที่ <strong style="color:#e879f9">รัฐบังคับใช้</strong> มีโทษชัดเจน เปลี่ยนได้ตามกระบวนการนิติบัญญัติ</p>
+        <p style="margin-top:0.5rem; color:#a78bfa; font-size:0.85rem">ละเมิดแล้วถูกฟ้อง แต่กฎหมายไม่ครอบคลุมทุกสถานการณ์</p>
+        <p style="margin-top:0.4rem; font-size:0.85rem">ตัวอย่าง IT: PDPA, พ.ร.บ. คอมพิวเตอร์ 2550/2560</p>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:1rem">
+      <table>
+        <tr><th>มิติ</th><th>Moral</th><th>Ethics</th><th>Law</th></tr>
+        <tr><td>ที่มา</td><td>ส่วนตัว/วัฒนธรรม/ศาสนา</td><td>กลุ่ม/วิชาชีพ</td><td>รัฐ/รัฐสภา</td></tr>
+        <tr><td>บังคับโดย</td><td>양심ของตัวเอง</td><td>สังคม/วิชาชีพ</td><td>รัฐ มีโทษ</td></tr>
+        <tr><td>โทษ</td><td>รู้สึกผิด ถูกตำหนิ</td><td>ถูกไล่ออก เพิกถอนใบอนุญาต</td><td>จำคุก ปรับ</td></tr>
+        <tr><td>เปลี่ยนแปลง</td><td>ช้ามาก (รุ่นสู่รุ่น)</td><td>ช้า</td><td>เปลี่ยนได้ผ่านรัฐสภา</td></tr>
+        <tr><td>ตัวอย่าง IT</td><td>ดาวน์โหลดฟรีผิดใจ</td><td>ต้องทดสอบก่อน deploy</td><td>ห้ามแฮก มีโทษจำคุก</td></tr>
+      </table>
+    </div>
+
+    <div class="warn-box" style="margin-top:0.75rem">
+      <div class="warn-label">⚠️ ระวัง! ข้อผิดพลาดที่คนมักเข้าใจผิด</div>
+      <p>"ถูกกฎหมาย = ถูกจริยธรรม" — <strong>ผิด!</strong> กฎหมายคือ minimum standard เท่านั้น บริษัทหลายแห่งทำสิ่งที่ถูกกฎหมายแต่ผิดจริยธรรมอยู่ตลอด เช่น เก็บข้อมูลผู้ใช้ผ่าน ToS ที่ยาว 50 หน้า — ถูกกฎหมาย แต่ผู้ใช้ไม่ได้ consent จริงๆ</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>2. Legal × Ethical Matrix — 4 ช่องที่ต้องจำให้ขึ้นใจ</h3>
+
+    <div class="teacher-box">
+      <div class="teacher-label">🎓 อาจารย์อธิบาย</div>
+      <p>นี่คือ tool ที่ใช้วิเคราะห์สถานการณ์ได้ทันที ให้จินตนาการว่ามีตารางสองแกน: แกนหนึ่งคือ "ถูก/ผิดกฎหมาย" อีกแกนคือ "ถูก/ผิดจริยธรรม" ได้ 4 ช่อง ช่องที่น่าสนใจและออกสอบบ่อยที่สุดคือ <strong>ช่องขวาบน (Legal + Unethical)</strong> เพราะมันเกิดขึ้นในโลกจริงบ่อยมาก และ <strong>ช่องซ้ายล่าง (Illegal + Ethical)</strong> ซึ่งคือกรณี Whistleblower หรือ Civil Disobedience</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="border:2px solid rgba(5,150,105,0.5)">
+        <h4 style="color:#6ee7b7">✅ ช่อง 1: Legal + Ethical (ทำได้เลย)</h4>
+        <p>ถูกทั้งกฎหมายและจริยธรรม — สิ่งที่นักคอมฯ ควรพยายามทำเสมอ</p>
+        <div class="ex-box" style="margin-top:0.75rem">
+          <div class="ex-label">ตัวอย่าง</div>
+          <p>เขียนซอฟต์แวร์ที่ปลอดภัย ทดสอบก่อน deploy, แจ้งผู้ใช้ชัดเจนว่าเก็บข้อมูลอะไร</p>
+        </div>
+      </div>
+      <div class="card" style="border:2px solid rgba(220,38,38,0.5)">
+        <h4 style="color:#f87171">❌ ช่อง 2: Illegal + Unethical (ห้ามเด็ดขาด)</h4>
+        <p>ผิดทั้งกฎหมายและจริยธรรม — ไม่มีข้อถกเถียง</p>
+        <div class="ex-box" style="margin-top:0.75rem">
+          <div class="ex-label">ตัวอย่าง</div>
+          <p>แฮกระบบธนาคารเพื่อขโมยเงิน, ปล่อย Ransomware โจมตีโรงพยาบาล</p>
+        </div>
+      </div>
+      <div class="card" style="border:2px solid rgba(245,158,11,0.5)">
+        <h4 style="color:#fcd34d">⚠️ ช่อง 3: Legal + Unethical (โซนสีเทา — ออกสอบบ่อย!)</h4>
+        <p>ถูกกฎหมายแต่ผิดจริยธรรม — นักพัฒนาต้องตัดสินใจเอง กฎหมายไม่ช่วย</p>
+        <div class="ex-box" style="margin-top:0.75rem">
+          <div class="ex-label">ตัวอย่าง</div>
+          <ul>
+            <li>Facebook ขายข้อมูลผู้ใช้ให้ Advertiser — อยู่ใน ToS แต่ผู้ใช้ไม่รู้จริงๆ</li>
+            <li>App ขอ Permission เข้าถึง GPS ตลอดเวลาแม้ไม่จำเป็น — ถูกกฎหมาย แต่ละเมิด Privacy</li>
+            <li>ออกแบบ Dark Pattern ทำให้ยกเลิก subscription ยาก</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="border:2px solid rgba(37,99,235,0.5)">
+        <h4 style="color:#93c5fd">⚖️ ช่อง 4: Illegal + Ethical (Civil Disobedience)</h4>
+        <p>ผิดกฎหมายแต่ถูกจริยธรรม — ถกเถียงได้ มักเกิดในกรณีรัฐทุจริต</p>
+        <div class="ex-box" style="margin-top:0.75rem">
+          <div class="ex-label">ตัวอย่าง</div>
+          <ul>
+            <li>Edward Snowden รั่วไหลข้อมูล NSA — ผิดกฎหมายสหรัฐ แต่หลายคนมองว่าถูกจริยธรรม</li>
+            <li>Whistleblower แจ้งการทุจริตขององค์กร แม้ผิดสัญญาลับ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="memory-box" style="margin-top:1rem">
+      <div class="memory-label">💡 เทคนิคจำ: "ถูกกฎหมายไม่ใช่ใบเบิกทางให้ทำทุกอย่าง"</div>
+      <p>Law = พื้น (floor) ที่ต้องเหยียบอยู่เหนือ | Ethics = เพดาน (ceiling) ที่เราพยายามไต่ขึ้นไปให้ถึง</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>3. ทำไมคอมพิวเตอร์ถึงสร้างปัญหาจริยธรรมใหม่? — 4 ยุค</h3>
+
+    <div class="teacher-box">
+      <div class="teacher-label">🎓 อาจารย์อธิบาย</div>
+      <p>คอมพิวเตอร์ไม่ใช่แค่เครื่องมือธรรมดา มันมีคุณสมบัติพิเศษที่ทำให้ Ethics แบบเดิมใช้ไม่ได้: (1) <strong>สเกล</strong> — สิ่งที่คนหนึ่งทำสามารถส่งผลต่อคนล้านคนในทันที (2) <strong>ความไม่มีตัวตน</strong> — เราทำสิ่งต่างๆ ออนไลน์โดยไม่เห็นหน้าผู้ได้รับผลกระทบ (3) <strong>ความเร็ว</strong> — ปัญหาแพร่กระจายเร็วกว่ากฎหมายจะตามทัน จาก 4 ยุคของคอมพิวเตอร์ เราเห็นว่าปัญหาจริยธรรมพัฒนาและซับซ้อนขึ้นเรื่อยๆ</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <h4>Phase 1: Mainframe Era (1950s – 1970s)</h4>
+        <p>คอมพิวเตอร์ขนาดห้องเต็มๆ เข้าถึงได้เฉพาะผู้เชี่ยวชาญและองค์กรใหญ่ (รัฐบาล, มหาวิทยาลัย, บริษัทยักษ์)</p>
+        <p style="margin-top:0.4rem; color:#a78bfa">ปัญหาจริยธรรมที่เกิด: การเข้าถึงข้อมูลที่รวมศูนย์อยู่ที่เดียว, ความเป็นส่วนตัวของข้อมูลพลเมือง, การใช้คอมพิวเตอร์เพื่อ surveillance</p>
+        <p style="margin-top:0.3rem; color:#6b7280; font-size:0.82rem">ผลกระทบจำกัดเพราะคนใช้น้อย — "Computer Ethics" ยังไม่มีใครพูดถึง</p>
+      </div>
+      <div class="timeline-item">
+        <h4>Phase 2: Personal Computer Era (1980s)</h4>
+        <p>Apple, IBM PC ทำให้คอมพิวเตอร์เข้าบ้านได้ ทุกคนมีคอมพิวเตอร์ส่วนตัว</p>
+        <p style="margin-top:0.4rem; color:#a78bfa">ปัญหาใหม่: Software Piracy ระบาดหนัก (คัดลอก floppy disk ได้ง่าย), Computer Virus ตัวแรกเกิด, Intellectual Property ถูกคุกคาม</p>
+        <p style="margin-top:0.3rem; color:#6b7280; font-size:0.82rem">James Moor เขียนบทความ "What is Computer Ethics?" ปี 1985 — เริ่มมีการศึกษาเป็นระบบ</p>
+      </div>
+      <div class="timeline-item">
+        <h4>Phase 3: Internet Era (1990s – 2000s)</h4>
+        <p>WWW เกิด อีเมล แพร่หลาย Dot-com boom E-commerce เริ่มต้น ทุกคนเชื่อมต่อกัน</p>
+        <p style="margin-top:0.4rem; color:#a78bfa">ปัญหาพุ่งสูง: Cybercrime (hacking, phishing), Spam อีเมล, ลิขสิทธิ์เพลง/หนัง (Napster), Online Privacy, ข้อมูลโกหกแพร่เร็ว</p>
+        <p style="margin-top:0.3rem; color:#6b7280; font-size:0.82rem">เริ่มมีกฎหมายคอมพิวเตอร์เฉพาะในหลายประเทศ</p>
+      </div>
+      <div class="timeline-item">
+        <h4>Phase 4: Social / Mobile / AI / IoT Era (2010s – ปัจจุบัน)</h4>
+        <p>Smartphone ทุกคนมี, Facebook/Twitter ส่งข้อมูล Big Data, AI ตัดสินใจแทนคน, IoT เชื่อมทุกสิ่ง</p>
+        <p style="margin-top:0.4rem; color:#a78bfa">ปัญหาซับซ้อนสุด: Algorithmic Bias, Deepfake, Surveillance Capitalism, Filter Bubble, AI Autonomous Weapons, Data Colonialism</p>
+        <p style="margin-top:0.3rem; color:#6b7280; font-size:0.82rem">ปัญหาแต่ละอย่างกระทบคนพันล้านพร้อมกัน — กฎหมายตามไม่ทัน Ethics จำเป็นกว่าเดิม</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>4. Ten Commandments of Computer Ethics — 10 ข้อพื้นฐาน</h3>
+
+    <div class="teacher-box">
+      <div class="teacher-label">🎓 อาจารย์อธิบาย</div>
+      <p>Computer Ethics Institute (Washington D.C.) เขียนไว้ปี 1992 — ดูเหมือนเก่า แต่ทุกข้อยังใช้ได้ 100% ในปัจจุบัน เพราะมันสรุป <em>หัวใจของจริยธรรม IT</em> ไว้ครบ: ห้ามทำร้าย ห้ามรบกวน ห้ามแอบดู ห้ามโกง ห้ามโกหก ห้าม piracy ห้ามใช้โดยไม่ได้รับอนุญาต ห้ามขโมยผลงาน ต้องคิดถึงสังคม ต้องเคารพผู้อื่น — จำแค่ grouping นี้ก็พอ</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>#</th><th>ข้อความ (ย่อ)</th><th>ประเด็นหลัก</th><th>ตัวอย่าง IT ปัจจุบัน</th></tr>
+        <tr><td>1</td><td>Thou shalt not use a computer to <strong style="color:#e879f9">harm</strong> other people</td><td>ห้ามทำร้าย</td><td>เขียน Malware, สร้าง Deepfake ใส่ร้ายคน</td></tr>
+        <tr><td>2</td><td>Thou shalt not <strong style="color:#e879f9">interfere</strong> with other people's computer work</td><td>ห้ามรบกวน</td><td>DDoS attack, ส่ง spam ทำให้ระบบล่ม</td></tr>
+        <tr><td>3</td><td>Thou shalt not <strong style="color:#e879f9">snoop</strong> around in other people's files</td><td>ห้ามแอบดู</td><td>ดักฟัง traffic, เข้า account คนอื่นโดยไม่ได้รับอนุญาต</td></tr>
+        <tr><td>4</td><td>Thou shalt not use a computer to <strong style="color:#e879f9">steal</strong></td><td>ห้ามขโมย</td><td>ขโมย Credit card, Identity theft</td></tr>
+        <tr><td>5</td><td>Thou shalt not use a computer to bear <strong style="color:#e879f9">false witness</strong></td><td>ห้ามโกหก</td><td>Fake news, Phishing, Deepfake</td></tr>
+        <tr><td>6</td><td>Thou shalt not copy/use <strong style="color:#e879f9">proprietary software</strong> without paying</td><td>ห้าม Piracy</td><td>ดาวน์โหลด software crack, stream หนังผิดกฎหมาย</td></tr>
+        <tr><td>7</td><td>Thou shalt not use other people's <strong style="color:#e879f9">resources without authorization</strong></td><td>ห้ามใช้โดยไม่ได้รับอนุญาต</td><td>ใช้ Cloud server ของบริษัทขุด Bitcoin ส่วนตัว</td></tr>
+        <tr><td>8</td><td>Thou shalt not appropriate other people's <strong style="color:#e879f9">intellectual output</strong></td><td>ห้ามขโมยผลงาน</td><td>Copy code ไม่ credit, เอา design ไปขาย</td></tr>
+        <tr><td>9</td><td>Thou shalt <strong style="color:#e879f9">think about social consequences</strong> of programs you write</td><td>ต้องคิดถึงสังคม</td><td>Algorithm ที่ discriminate, App ที่ leak data</td></tr>
+        <tr><td>10</td><td>Thou shalt use a computer to ensure <strong style="color:#e879f9">consideration and respect</strong></td><td>ต้องเคารพผู้อื่น</td><td>Cyberbullying, Harassment ออนไลน์</td></tr>
+      </table>
+    </div>
+
+    <div class="memory-box" style="margin-top:0.75rem">
+      <div class="memory-label">💡 จำง่าย: แบ่ง 10 ข้อเป็น 3 กลุ่ม</div>
+      <ul>
+        <li><strong style="color:#f87171">ห้ามทำร้าย (1-5):</strong> harm, interfere, snoop, steal, false witness</li>
+        <li><strong style="color:#fcd34d">เรื่อง IP / ทรัพยากร (6-8):</strong> piracy, unauthorized use, steal output</li>
+        <li><strong style="color:#6ee7b7">ความรับผิดชอบสังคม (9-10):</strong> social consequences, respect</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h3>5. ทำไมต้องมี Computer Ethics? — 5 เหตุผลหลัก</h3>
+    <div class="grid-3">
+      <div class="card">
+        <h4>1. กฎหมายตามไม่ทัน</h4>
+        <p>เทคโนโลยีพัฒนาเร็วกว่ากฎหมายมาก เช่น Deepfake เกิดขึ้น กฎหมายยังไม่มี นักคอมฯ ต้องใช้ Ethics ตัดสินใจเอง</p>
+      </div>
+      <div class="card">
+        <h4>2. ผลกระทบสเกลใหญ่</h4>
+        <p>โปรแกรมเมอร์คนเดียวเขียน bug ในระบบที่ใช้โดยคน 100 ล้าน — ความรับผิดชอบจึงใหญ่กว่าวิชาชีพอื่น</p>
+      </div>
+      <div class="card">
+        <h4>3. ความไม่สมมาตรของข้อมูล</h4>
+        <p>บริษัทรู้เรื่องผู้ใช้มากกว่าที่ผู้ใช้รู้เรื่องบริษัท — Ethics เป็นตัวสร้างสมดุล</p>
+      </div>
+      <div class="card">
+        <h4>4. ความไม่มีตัวตนออนไลน์</h4>
+        <p>ออนไลน์ทำให้คนกล้าทำสิ่งที่ไม่กล้าทำต่อหน้า Ethics เตือนว่า "ออนไลน์ก็ยังมีคนจริงๆ ได้รับผล"</p>
+      </div>
+      <div class="card">
+        <h4>5. ขอบเขตประเทศหาย</h4>
+        <p>บริษัทในประเทศหนึ่งส่งผลกระทบต่อคนทั่วโลก กฎหมายของแต่ละประเทศไม่พอ ต้องใช้ Global Ethics</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="exam-section">
+    <div class="exam-title">📝 ข้อสอบปลายเปิด Unit 01 — 7 ข้อ</div>
+
+    <div class="exam-q">
+      <div class="q">Q1: อธิบายความแตกต่างระหว่าง Ethics, Moral และ Law พร้อมยกตัวอย่างสถานการณ์จริงในวงการ IT ที่ทั้งสามสิ่งนี้ขัดแย้งกัน</div>
+      <div class="a">
+        <p><strong>แนวตอบที่ดี:</strong></p>
+        <ul>
+          <li><strong>Moral</strong> = ความเชื่อส่วนตัว มาจากการเลี้ยงดู ศาสนา ค่านิยม — ไม่มีใครบังคับ เช่น บางโปรแกรมเมอร์เชื่อส่วนตัวว่าการเก็บข้อมูลผู้ใช้มากเกินจำเป็นผิดหลักการแม้ไม่มีกฎหมายห้าม</li>
+          <li><strong>Ethics</strong> = มาตรฐานกลุ่มวิชาชีพ เช่น ACM Code of Ethics กำหนดว่านักคอมฯ ต้อง "avoid harm" และ "be honest" — ไม่มีโทษทางกฎหมาย แต่อาจถูกไล่ออกหรือเพิกถอนสมาชิกภาพ</li>
+          <li><strong>Law</strong> = กฎรัฐบังคับ เช่น PDPA, พ.ร.บ. คอมพิวเตอร์ — มีโทษชัดเจน แต่ตามเทคโนโลยีไม่ทัน</li>
+          <li><strong>ตัวอย่างขัดแย้ง — Cambridge Analytica:</strong> Facebook ให้ third-party app เข้าถึงข้อมูลผู้ใช้ผ่าน API — ถูกกฎหมาย (อยู่ใน Terms of Service) แต่ผิดจริยธรรม (ผู้ใช้ไม่รู้ข้อมูลของเพื่อนถูกใช้ด้วย) บางคน Moral ส่วนตัวก็บอกว่าผิดมากกว่านั้นอีก</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q2: จากตาราง Legal × Ethical 4 ช่อง จงวิเคราะห์กรณี "บริษัท Tech ใหญ่ใช้ Dark Pattern ทำให้ผู้ใช้สมัคร Premium โดยไม่ตั้งใจ" ว่าอยู่ในช่องไหน และทำไม?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li>อยู่ใน <strong>ช่อง Legal + Unethical</strong></li>
+          <li>ถูกกฎหมายเพราะ: Terms of Service ระบุไว้แล้ว, ผู้ใช้กด "ยืนยัน" ไปแล้ว (แม้จะถูก mislead), ยังไม่มีกฎหมายที่ห้าม Dark Pattern โดยตรงในหลายประเทศ</li>
+          <li>ผิดจริยธรรมเพราะ: (1) ละเมิด Informed Consent — ผู้ใช้ไม่ได้ตัดสินใจอย่างอิสระ (2) หลอกลวง (Deception) ซึ่งขัดกับหลัก Honesty (3) เอาประโยชน์บริษัทโดยเสียประโยชน์ผู้ใช้</li>
+          <li>ข้อสังเกตเพิ่มเติม: ในยุโรป GDPR เริ่มถือว่า Dark Pattern บางอย่างผิดกฎหมาย — ดังนั้น "ช่อง" อาจเลื่อนตามกฎหมายที่พัฒนาขึ้น</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q3: "กฎหมายเพียงพอแล้ว ไม่จำเป็นต้องมี Computer Ethics" — เห็นด้วยหรือไม่? อธิบายพร้อมหลักฐาน</div>
+      <div class="a">
+        <p><strong>แนวตอบ (ไม่เห็นด้วย):</strong></p>
+        <ul>
+          <li><strong>กฎหมายตามเทคโนโลยีไม่ทัน:</strong> AI Deepfake เกิดปี 2017, กฎหมายไทยยังไม่ครอบคลุมชัดเจนปี 2024 — ช่วง 7 ปีนั้นนักคอมฯ ต้องใช้ Ethics ตัดสินใจเอง</li>
+          <li><strong>กฎหมายต่างกันตามประเทศ:</strong> บริษัทอเมริกาให้บริการคนไทย ใช้กฎหมายไหน? Ethics เป็น universal กว่า</li>
+          <li><strong>กฎหมายคือ minimum standard:</strong> แค่ "ถูกกฎหมาย" ไม่ได้แปลว่า "ดี" — บริษัทที่ดีต้องทำมากกว่าที่กฎหมายบังคับ</li>
+          <li><strong>กฎหมายบังคับจากภายนอก Ethics จากภายใน:</strong> ถ้าทุกคนต้องรอตำรวจจึงจะทำดี สังคมล่มสลาย — Code of Ethics สร้าง "วัฒนธรรม" ที่ดีในองค์กร</li>
+          <li>สรุป: กฎหมาย = floor (ต้องเหยียบอยู่เหนือ), Ethics = ceiling (พยายามขึ้นไปถึง)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q4: ปัญหาจริยธรรมด้านคอมพิวเตอร์แต่ละยุคต่างกันอย่างไร? ยุคปัจจุบัน (AI/Social Media) มีความท้าทายพิเศษอะไรที่ยุคก่อนไม่มี?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li>Mainframe: ผู้ใช้น้อย ผลกระทบวงแคบ — ปัญหาหลัก: privacy ของ centralized data, unauthorized access</li>
+          <li>PC: เข้าถึงได้ทั่วไป — ปัญหาหลัก: Piracy, Virus, IP theft</li>
+          <li>Internet: เชื่อมต่อโลก — ปัญหาหลัก: Cybercrime, Online Privacy, Fake News เริ่มต้น</li>
+          <li>AI/Social ปัจจุบัน — ความท้าทายพิเศษ:</li>
+          <li>(1) <strong>สเกลและความเร็ว:</strong> Disinformation แพร่ถึงคนล้านคนภายในชั่วโมง</li>
+          <li>(2) <strong>Algorithmic Decision-making:</strong> AI ตัดสินใจแทนคน (สินเชื่อ, การรับสมัครงาน) โดยที่อธิบายไม่ได้ (Black box)</li>
+          <li>(3) <strong>Surveillance Capitalism:</strong> รูปแบบธุรกิจทั้งอุตสาหกรรมสร้างขึ้นบนการขาย behavioral data</li>
+          <li>(4) <strong>ไม่รู้ว่าใครรับผิดชอบ:</strong> AI ทำผิด — ตำหนิ AI, นักพัฒนา, บริษัท, หรือผู้ใช้?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q5: Ten Commandments of Computer Ethics ออกมาปี 1992 ยังใช้ได้กับปัญหาปัจจุบันไหม? ยกตัวอย่างข้อที่ใช้ได้และข้อที่อาจไม่เพียงพอ</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>ยังใช้ได้ดี:</strong> ข้อ 1 (ห้ามทำร้าย) — ครอบคลุม Ransomware โจมตีโรงพยาบาล | ข้อ 5 (ห้ามโกหก) — ครอบคลุม Deepfake, Phishing | ข้อ 9 (คิดถึงสังคม) — ครอบคลุม AI bias, Privacy by Design</li>
+          <li><strong>ไม่เพียงพอสำหรับปัญหาปัจจุบัน:</strong></li>
+          <li>ไม่มีข้อที่พูดถึง AI Responsibility — ใครรับผิดชอบเมื่อ AI ทำร้ายคน?</li>
+          <li>ไม่มีข้อที่พูดถึง Data Minimization — ห้ามเก็บข้อมูลเกินความจำเป็น</li>
+          <li>ไม่มีข้อที่พูดถึง Algorithmic Transparency — ระบบตัดสินใจต้องอธิบายได้</li>
+          <li><strong>สรุป:</strong> ยังใช้ได้เป็น foundation แต่ต้องเสริมด้วย modern ethics frameworks เช่น AI Ethics Principles, GDPR</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q6: ในฐานะนักพัฒนา Software คุณค้นพบว่าระบบที่คุณทำงานอยู่เก็บ location data ผู้ใช้ตลอดเวลาโดยที่ผู้ใช้ไม่รู้ (ถูกกฎหมายเพราะอยู่ใน ToS) คุณจะทำอย่างไร? จงวิเคราะห์ด้วย Ethics Framework</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>วิเคราะห์ด้วย Legal×Ethical Matrix:</strong> สถานการณ์นี้คือ Legal + Unethical — ถูกกฎหมาย (ToS) แต่ผิดจริยธรรม (ผู้ใช้ไม่ได้ informed consent จริงๆ)</li>
+          <li><strong>ACM Code of Ethics ข้อที่เกี่ยวข้อง:</strong> ข้อ 1.3 (Be honest and trustworthy), ข้อ 1.6 (Respect privacy), ข้อ 2.5 (Give comprehensive evaluations)</li>
+          <li><strong>แนวทางปฏิบัติ (เรียงจากเบาไปหนัก):</strong></li>
+          <li>1. แจ้ง Manager/ทีม ว่าพบปัญหาและเสนอแนะให้ปรับปรุง Privacy Policy</li>
+          <li>2. ถ้า Manager ไม่สนใจ — escalate ขึ้นไปถึงผู้บริหาร</li>
+          <li>3. ถ้ายังไม่เปลี่ยน — พิจารณา Whistleblowing ตามกระบวนการที่ถูกต้อง</li>
+          <li>4. ในสุดท้าย พิจารณาลาออกเพราะค่านิยมไม่ตรงกัน</li>
+          <li><strong>สิ่งที่ไม่ควรทำ:</strong> เพิกเฉย (ผิด Ethics ข้อ 2.5) หรือรั่วไหลข้อมูลออกสาธารณะโดยพลการ</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q7: Edward Snowden เปิดเผยข้อมูลลับของ NSA (ผิดกฎหมายสหรัฐ) เพื่อแจ้งประชาชนเรื่อง Mass Surveillance — กรณีนี้ควรอยู่ในช่องไหนของ Legal×Ethical Matrix? และคุณเห็นด้วยกับการกระทำของเขาหรือไม่?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>ตำแหน่งใน Matrix:</strong> ช่อง <strong>Illegal + Ethical</strong> — ผิดกฎหมายสหรัฐ (Espionage Act) แต่ถูกจริยธรรมในสายตาหลายคน (เพราะรัฐละเมิด Privacy พลเมืองในวงกว้าง)</li>
+          <li><strong>ฝั่งสนับสนุน:</strong> ประชาชนมีสิทธิรู้ว่ารัฐบาล surveillance ตัวเองอยู่, รัฐบาลทำผิดกฎหมายก่อน (4th Amendment), Snowden ไม่ได้ขายข้อมูลให้ศัตรู แต่ให้สื่อ</li>
+          <li><strong>ฝั่งคัดค้าน:</strong> ละเมิดคำสาบาน (oath), ทำให้ operation ลับบางอย่างถูกเปิดเผย อาจเสียชีวิต, มีช่องทางภายใน (Inspector General) ที่ควรใช้ก่อน</li>
+          <li><strong>บทเรียน:</strong> กรณีนี้แสดงว่า "ถูกจริยธรรม" บางครั้งต้องยอมรับผลกฎหมาย — Civil Disobedience แบบ Thoreau: ทำในสิ่งที่ถูก แต่ยอมรับโทษ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ===== UNIT 02 ===== -->
+<div id="u02">
+  <div class="unit-header">
+    <div class="unit-number">Unit 02</div>
+    <h2>Dark Pattern Design — การออกแบบที่หลอกลวง</h2>
+    <p>นิยาม · 13 ประเภท Dark Pattern · จิตวิทยาเบื้องหลัง · ผลกระทบ · หลักการออกแบบที่ดี</p>
+  </div>
+
+  <div class="teacher-box">
+    <div class="teacher-label">🎓 อาจารย์เปิดบทเรียน</div>
+    <p>ลองนึกครั้งสุดท้ายที่คุณ subscribe อะไรบางอย่างแล้วยกเลิกยากมาก หรือกด "ยืนยัน" ไปแล้วแต่รู้สึกว่าไม่ได้อยากทำ — นั่นคือ Dark Pattern ที่ทำงาน Dark Pattern ไม่ใช่ bug ไม่ใช่ความผิดพลาด มันคือการออกแบบที่ <strong>ตั้งใจ</strong> เอาประโยชน์ของบริษัทไว้ก่อนประโยชน์ของผู้ใช้ Harry Brignull นักออกแบบ UX ชาวอังกฤษ เป็นคนแรกที่รวบรวมและตั้งชื่อปี 2010 และปัญหานี้ยังคงอยู่ทุกวันนี้ในแทบทุก App ที่เราใช้</p>
+  </div>
+
+  <section>
+    <h3>1. Dark Pattern คืออะไร? — นิยามและแก่นสำคัญ</h3>
+    <div class="card">
+      <h4>นิยาม (Harry Brignull, 2010)</h4>
+      <p>เทคนิคการออกแบบ UI/UX ที่ <strong style="color:#e879f9">ตั้งใจ</strong> หลอกให้ผู้ใช้ทำสิ่งที่ไม่ได้ตั้งใจหรือไม่ต้องการ เพื่อประโยชน์ของบริษัท ไม่ใช่ผู้ใช้</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>สิ่ง</th><th>ความหมาย</th><th>ตั้งใจหลอกหรือเปล่า?</th></tr>
+        <tr><td><strong style="color:#6ee7b7">Good UX</strong></td><td>ออกแบบดี ผู้ใช้พอใจ</td><td>❌ ไม่หลอก — ช่วยผู้ใช้จริงๆ</td></tr>
+        <tr><td><strong style="color:#fcd34d">Poor UX / Bug</strong></td><td>ออกแบบแย่ ผู้ใช้สับสน แต่ไม่ได้ตั้งใจ</td><td>❌ ไม่ตั้งใจ — เกิดจากความประมาท</td></tr>
+        <tr><td><strong style="color:#f87171">Dark Pattern</strong></td><td>ออกแบบให้ผู้ใช้ทำสิ่งที่ตัวเองไม่ต้องการ</td><td>✅ ตั้งใจ 100% — นักออกแบบรู้ดีว่าทำอยู่</td></tr>
+      </table>
+    </div>
+
+    <div class="teacher-box" style="margin-top:1rem">
+      <div class="teacher-label">🎓 อาจารย์อธิบาย: ทำไม Dark Pattern ถึงได้ผล?</div>
+      <p>มันอาศัยช่องโหว่ในสมองของเรา — <strong>Cognitive Biases:</strong></p>
+      <ul>
+        <li><strong>Status Quo Bias:</strong> คนเรามักเลือก default เสมอ ไม่อยากเปลี่ยน ดังนั้น pre-ticked checkbox ทำงานได้ผล</li>
+        <li><strong>Loss Aversion:</strong> เรากลัวเสียมากกว่าอยากได้ "เหลือ 1 ห้องสุดท้าย!" กระตุ้นความกลัวนี้</li>
+        <li><strong>Cognitive Load:</strong> เมื่อเหนื่อยหรือรีบ เราอ่านน้อยลง — Fine print, checkbox ซ่อน, ภาษากำกวม ล้วนใช้ประโยชน์จากนี้</li>
+        <li><strong>Social Proof:</strong> "8 คนกำลังดูห้องนี้" — สมองเราอยากทำตามคนอื่น</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h3>2. 13 ประเภท Dark Pattern — พร้อมตัวอย่างชีวิตจริง</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h4>1. 🎭 Trick Questions</h4>
+        <p><strong>คือ:</strong> ใช้ภาษากำกวมในคำถาม ทำให้ตอบผิดจากที่ตั้งใจ</p>
+        <div class="ex-box" style="margin-top:0.5rem">
+          <div class="ex-label">ตัวอย่าง</div>
+          <p>☐ "ไม่ต้องการรับโปรโมชั่น" — ถ้าไม่ tick แสดงว่า "ต้องการรับ" แต่ checkbox ออกแบบให้สับสน</p>
+        </div>
+      </div>
+      <div class="card">
+        <h4>2. 🛒 Sneak into Basket</h4>
+        <p><strong>คือ:</strong> แอบเพิ่มสินค้า/บริการเข้าตะกร้าโดยอัตโนมัติ ต้องเอาออกเอง</p>
+        <div class="ex-box" style="margin-top:0.5rem">
+          <div class="ex-label">ตัวอย่าง</div>
+          <p>เว็บขายตั๋วบิน default tick ประกันภัย 300 บาท — ถ้าไม่ untick ก็จ่ายไปโดยไม่รู้</p>
+        </div>
+      </div>
+      <div class="card">
+        <h4>3. 🪤 Roach Motel</h4>
+        <p><strong>คือ:</strong> "เข้าง่าย ออกยาก" สมัครง่ายมาก แต่ยกเลิกซับซ้อนจนน่าหงุดหงิด</p>
+        <div class="ex-box" style="margin-top:0.5rem">
+          <div class="ex-label">ตัวอย่าง</div>
+          <p>สมัคร Premium ออนไลน์ได้ทันที แต่ยกเลิกต้องโทรสาย 1 ซึ่งติดตลอด หรือต้องส่งจดหมาย</p>
+        </div>
+      </div>
+      <div class="card">
+        <h4>4. 🔓 Privacy Zuckering</h4>
+        <p><strong>คือ:</strong> หลอกให้แชร์ข้อมูลส่วนตัวมากกว่าที่ต้องการ ผ่าน Privacy Setting ที่ซับซ้อน</p>
+        <div class="ex-box" style="margin-top:0.5rem">
+          <div class="ex-label">ตัวอย่าง</div>
+          <p>Facebook เดิม: Privacy Setting มี 13 หน้า กว่า 50 ตัวเลือก — default เป็น Public เกือบทุกอย่าง (ตั้งชื่อตาม Mark Zuckerberg)</p>
+        </div>
+      </div>
+      <div class="card">
+        <h4>5. 🎯 Misdirection</h4>
+        <p><strong>คือ:</strong> เบี่ยงความสนใจออกจากข้อมูลสำคัญ ทำให้ไม่เห็นหรือกดสิ่งที่ไม่ควรกด</p>
+        <div class="ex-box" style="margin-top:0.5rem">
+          <div class="ex-label">ตัวอย่าง</div>
+          <p>ปุ่ม "ดำเนินการต่อ" สีสดใสตรงกลาง ปุ่ม "ไม่ขอบคุณ" สีจาง ขนาดเล็ก อยู่มุมล่าง</p>
+        </div>
+      </div>
+      <div class="card">
+        <h4>6. 📢 Disguised Ads</h4>
+        <p><strong>คือ:</strong> โฆษณาที่ออกแบบให้เหมือนเนื้อหาจริง หรือ Download Button ปลอม</p>
+        <div class="ex-box" style="margin-top:0.5rem">
+          <div class="ex-label">ตัวอย่าง</div>
+          <p>หน้า download ที่มีปุ่ม "Download Now" ปลอม 3 ปุ่ม อยู่ก่อนปุ่มจริง — คลิกผิดแล้วโหลด adware</p>
+        </div>
+      </div>
+      <div class="card">
+        <h4>7. 😳 Confirmshaming</h4>
+        <p><strong>คือ:</strong> ตั้งชื่อปุ่ม "ไม่" ให้ทำให้รู้สึกผิดหรืองี่เง่าถ้าไม่รับข้อเสนอ</p>
+        <div class="ex-box" style="margin-top:0.5rem">
+          <div class="ex-label">ตัวอย่าง</div>
+          <p>"รับส่วนลด 50%" vs "ไม่ล่ะ ฉันไม่ชอบประหยัดเงิน" — ปุ่มที่สองทำให้รู้สึกโง่ถ้ากด</p>
+        </div>
+      </div>
+      <div class="card">
+        <h4>8. 🎣 Bait and Switch</h4>
+        <p><strong>คือ:</strong> โฆษณาสิ่งหนึ่ง แต่พอจะซื้อจริงก็เปลี่ยนเป็นอีกอย่าง</p>
+        <div class="ex-box" style="margin-top:0.5rem">
+          <div class="ex-label">ตัวอย่าง</div>
+          <p>โฆษณา TV ราคา 5,000 บาท — ไปถึงร้านบอก "หมดแล้ว" แต่มีรุ่นอื่น 12,000 บาท / Windows Update ที่พา upgrade โดยไม่ตั้งใจ</p>
+        </div>
+      </div>
+      <div class="card">
+        <h4>9. 💸 Hidden Costs</h4>
+        <p><strong>คือ:</strong> แสดงราคาต่ำตอนแรก แต่ checkout เพิ่มค่าธรรมเนียมซ่อน</p>
+        <div class="ex-box" style="margin-top:0.5rem">
+          <div class="ex-label">ตัวอย่าง</div>
+          <p>ตั๋วเครื่องบิน 1,000 บาท → ขั้นตอนสุดท้าย: ค่าดำเนินการ 300 + ค่าเลือกที่นั่ง 200 + ค่า fuel surcharge 500 = จ่ายจริง 2,000</p>
+        </div>
+      </div>
+      <div class="card">
+        <h4>10. 🔄 Forced Continuity</h4>
+        <p><strong>คือ:</strong> ทดลองฟรี แต่เก็บบัตรเครดิตไว้ — หมด trial แล้วตัดเงินอัตโนมัติ</p>
+        <div class="ex-box" style="margin-top:0.5rem">
+          <div class="ex-label">ตัวอย่าง</div>
+          <p>Disney+, Netflix ทดลองฟรี 30 วัน แต่เก็บ card — ลืม cancel แล้วโดนตัดเงินเดือนถัดไป</p>
+        </div>
+      </div>
+      <div class="card">
+        <h4>11. 📧 Friend Spam</h4>
+        <p><strong>คือ:</strong> ขอ permission เข้าถึง contact แล้วส่ง spam ในชื่อผู้ใช้โดยไม่ขอ</p>
+        <div class="ex-box" style="margin-top:0.5rem">
+          <div class="ex-label">ตัวอย่าง</div>
+          <p>LinkedIn เดิม: ขอ import contacts เพื่อ "หาเพื่อน" แล้วส่งอีเมลชวนสมัครให้ contact ทุกคนในชื่อผู้ใช้</p>
+        </div>
+      </div>
+      <div class="card">
+        <h4>12. ⏰ Fabricated Urgency / Scarcity</h4>
+        <p><strong>คือ:</strong> สร้างความเร่งด่วนหรือความขาดแคลนปลอม กดดันให้ตัดสินใจเร็ว</p>
+        <div class="ex-box" style="margin-top:0.5rem">
+          <div class="ex-label">ตัวอย่าง</div>
+          <p>Booking.com: "9 คนกำลังดูโรงแรมนี้อยู่!" | Countdown timer ที่ reset เองทุกครั้งที่ refresh</p>
+        </div>
+      </div>
+      <div class="card">
+        <h4>13. 🚫 Hard to Cancel / Obstruction</h4>
+        <p><strong>คือ:</strong> ขั้นตอนยกเลิกซับซ้อนเกินจำเป็น หรือซ่อนปุ่มยกเลิก</p>
+        <div class="ex-box" style="margin-top:0.5rem">
+          <div class="ex-label">ตัวอย่าง</div>
+          <p>Amazon Prime: ยกเลิกต้องผ่าน 6 ขั้นตอน มีการถามซ้ำ "แน่ใจนะ?" และเสนอ discount ระหว่างทาง (FTC ฟ้อง Amazon เรื่องนี้ปี 2023)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="memory-box" style="margin-top:1rem">
+      <div class="memory-label">💡 จำง่าย: แบ่ง 13 ประเภทเป็น 4 กลุ่ม</div>
+      <ul>
+        <li><strong style="color:#f87171">หลอกให้ตัดสินใจ (1,5,7,8,12):</strong> Trick Q / Misdirection / Confirmshaming / Bait&Switch / Urgency</li>
+        <li><strong style="color:#fcd34d">แอบเพิ่ม/ซ่อนค่าใช้จ่าย (2,9):</strong> Sneak into Basket / Hidden Costs</li>
+        <li><strong style="color:#a78bfa">ออกยาก (3,10,13):</strong> Roach Motel / Forced Continuity / Hard to Cancel</li>
+        <li><strong style="color:#93c5fd">ละเมิด Privacy (4,6,11):</strong> Privacy Zuckering / Disguised Ads / Friend Spam</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h3>3. ผลกระทบและกฎหมาย</h3>
+    <div class="grid-2">
+      <div class="card" style="border-color:rgba(220,38,38,0.4)">
+        <h4 style="color:#f87171">ผลกระทบต่อผู้ใช้</h4>
+        <ul class="styled">
+          <li>เสียเงินโดยไม่ตั้งใจ (Forced Continuity, Hidden Costs)</li>
+          <li>ข้อมูลส่วนตัวถูกแชร์เกินควร (Privacy Zuckering)</li>
+          <li>ติดสัญญาที่ไม่ต้องการ (Roach Motel)</li>
+          <li>กลุ่มเปราะบาง: เด็ก, ผู้สูงอายุ ถูกเอาเปรียบมากกว่า</li>
+          <li>ความไว้ใจใน digital service ลดลง</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:rgba(5,150,105,0.4)">
+        <h4 style="color:#6ee7b7">กฎหมายเริ่มเอาจริง</h4>
+        <ul class="styled">
+          <li><strong>GDPR (EU):</strong> consent ต้องชัดเจน pre-ticked box ผิดกฎหมาย</li>
+          <li><strong>FTC (USA):</strong> ฟ้อง Amazon เรื่อง Hard-to-Cancel Prime ปี 2023</li>
+          <li><strong>FTC:</strong> ฟ้อง LinkedIn เรื่อง Friend Spam</li>
+          <li><strong>Norway DPA:</strong> ปรับ Grindr $11.7M เรื่อง Privacy Zuckering</li>
+          <li>ไทย: PDPA เริ่มมีผลบังคับ — Consent ต้องชัดเจน</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>4. หลักการออกแบบที่ดี (ตรงข้าม Dark Pattern)</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Honest Design Principles</h4>
+        <ul class="styled">
+          <li><strong>Transparent Pricing:</strong> บอกราคาจริงตั้งแต่ต้น ไม่มีค่าธรรมเนียมซ่อน</li>
+          <li><strong>Symmetry:</strong> ยกเลิกง่ายเท่ากับสมัคร ปุ่ม No ต้องเห็นชัดพอๆ กับ Yes</li>
+          <li><strong>Opt-in not Opt-out:</strong> ไม่ pre-tick checkbox สำคัญ</li>
+          <li><strong>Clear Language:</strong> ภาษาตรง ไม่กำกวม ไม่ double negative</li>
+          <li><strong>No Fake Urgency:</strong> ตัวเลข countdown ต้องเป็นจริง</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>คำถามตรวจสอบตัวเอง (Designer Checklist)</h4>
+        <ul class="styled">
+          <li>ถ้าผู้ใช้รู้ว่าเราทำแบบนี้ เขาจะโกรธไหม?</li>
+          <li>เราออกแบบเพื่อ "ประโยชน์ผู้ใช้" หรือ "ประโยชน์บริษัท"?</li>
+          <li>ปุ่ม Cancel หาเจอง่ายพอๆ กับปุ่ม Subscribe ไหม?</li>
+          <li>ข้อมูลที่แสดง (ราคา, สินค้าในตะกร้า) ตรงกับสิ่งที่ผู้ใช้ตั้งใจหรือเปล่า?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="exam-section">
+    <div class="exam-title">📝 ข้อสอบปลายเปิด Unit 02 — 7 ข้อ</div>
+
+    <div class="exam-q">
+      <div class="q">Q1: Dark Pattern ต่างจาก Bug หรือ Poor UX อย่างไร? และการที่นักออกแบบ/นักพัฒนาทำ Dark Pattern ถือว่าผิดจริยธรรมหรือไม่ แม้ว่าบริษัทสั่งให้ทำ?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Bug</strong> = ผิดพลาดโดยไม่ตั้งใจ เมื่อรู้แล้วต้องแก้ไข</li>
+          <li><strong>Poor UX</strong> = ออกแบบไม่ดี ผู้ใช้สับสน แต่นักออกแบบไม่ได้ตั้งใจหลอก — เกิดจากประมาท/ขาดทักษะ</li>
+          <li><strong>Dark Pattern</strong> = รู้ดีว่ากำลังทำอะไรอยู่ ตั้งใจ exploit cognitive biases ของผู้ใช้เพื่อประโยชน์บริษัท</li>
+          <li><strong>ผิดจริยธรรมหรือไม่ แม้บริษัทสั่ง?</strong> — ผิด เพราะ:</li>
+          <li>1. ACM Code of Ethics: "Avoid harm" และ "Be honest and trustworthy" — ไม่มีข้อยกเว้นว่า "ถ้านายสั่ง"</li>
+          <li>2. Nuremberg Defense ("แค่ทำตามคำสั่ง") ไม่ใช่ข้อแก้ตัวทางจริยธรรม</li>
+          <li>3. นักออกแบบมีความรับผิดชอบต่อผู้ใช้ปลายทาง ไม่ใช่แค่ต่อนายจ้าง</li>
+          <li><strong>แนวทาง:</strong> ปฏิเสธ → escalate → whistleblow → ลาออก ตามลำดับ</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q2: จงวิเคราะห์ว่า Amazon Prime Hard-to-Cancel เป็น Dark Pattern ประเภทไหน และทำไม FTC (หน่วยงานคุ้มครองผู้บริโภคสหรัฐ) ถึงฟ้องได้?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li>ประเภท Dark Pattern: <strong>Roach Motel + Obstruction</strong> — สมัครได้ 2 click แต่ยกเลิกต้องผ่าน 6 ขั้นตอน, ถามซ้ำ, เสนอ downgrade ระหว่างทาง</li>
+          <li>FTC ฟ้องได้เพราะ: กฎหมาย FTC Act ห้าม "deceptive and unfair practices" — การออกแบบที่ตั้งใจทำให้ยกเลิกยากถือว่า "unfair" ต่อผู้บริโภค</li>
+          <li>ผลกระทบ: ผู้ใช้จ่ายค่า subscription ต่อโดยไม่ต้องการ หลายเดือน เพราะยกเลิกยากเกินไป</li>
+          <li>บทเรียน: ถูกกฎหมายปี 2020 ไม่ได้แปลว่าถูกกฎหมายปี 2023 — กฎหมายพัฒนาตาม Dark Pattern ที่แพร่หลาย</li>
+          <li>ใน EU: GDPR และ DSA กำหนดว่าการยกเลิก subscription ต้องง่ายเท่ากับการสมัคร</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q3: อธิบายว่า Dark Pattern ใช้ประโยชน์จาก Cognitive Biases อะไรบ้าง ยกตัวอย่าง Dark Pattern ประเภทที่สอดคล้อง</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Status Quo Bias</strong> (ชอบ default) → Sneak into Basket, Opt-out checkbox: คนไม่ค่อย untick สิ่งที่ pre-selected อยู่</li>
+          <li><strong>Loss Aversion</strong> (กลัวเสียมากกว่าอยากได้) → Fabricated Scarcity/Urgency: "เหลือ 1 ที่!" กระตุ้นกลัวพลาดมากกว่าความอยากซื้อ</li>
+          <li><strong>Cognitive Load</strong> (สมองล้า) → Privacy Zuckering, Hard to Cancel: เมื่อตัวเลือกซับซ้อนมาก คนมักเลือก path of least resistance คือ "ยืนยัน"</li>
+          <li><strong>Social Proof</strong> (ทำตามคนอื่น) → "8 คนกำลังดูอยู่" ทำให้รู้สึกว่าต้องรีบตัดสินใจ</li>
+          <li><strong>Emotional Manipulation</strong> → Confirmshaming: เรียก emotion ความอับอาย/ความโง่ถ้าปฏิเสธ</li>
+          <li><strong>สรุป:</strong> Dark Pattern อันตรายเพราะโจมตีสิ่งที่เราควบคุมไม่ได้ — automatic thinking หรือ System 1 thinking ตาม Kahneman</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q4: สมมติคุณเป็น Product Manager บริษัทเกม ถูกสั่งให้ออกแบบระบบ Loot Box ที่มี countdown timer และ "เหลือ 10 ชุดสุดท้าย!" คุณจะตัดสินใจอย่างไร?</div>
+      <div class="a">
+        <p><strong>แนวตอบ (Scenario-based):</strong></p>
+        <ul>
+          <li><strong>วิเคราะห์:</strong> ระบบนี้มี Dark Pattern 2 อย่าง: Fabricated Urgency (countdown) + Fabricated Scarcity ("เหลือ 10 ชุด") อาจผิดจริยธรรมและกฎหมายในบางประเทศ</li>
+          <li><strong>ปัญหาพิเศษ:</strong> เกมมีผู้ใช้เยาวชน — Dark Pattern + Gambling Mechanics กับเด็กผิดจริยธรรมกว่ามาก</li>
+          <li><strong>ทางเลือก 1:</strong> เสนอ Design ทางเลือกที่ยังทำกำไรได้โดยไม่ใช้ Dark Pattern เช่น ราคาแน่นอน, แสดงความน่าจะเป็นของ drop rate ชัดเจน</li>
+          <li><strong>ทางเลือก 2:</strong> ถ้าบริษัทไม่ยอม → เสนอ Age Gate, ระบุให้ชัดว่าตัวเลขเป็นตัวเลขจริง (ไม่ใช่ปลอม)</li>
+          <li><strong>ทางเลือก 3:</strong> ปฏิเสธและ escalate — หลายประเทศเริ่มออกกฎหมาย Loot Box เช่น เบลเยียม ถือว่าเป็น Gambling</li>
+          <li><strong>ไม่ควรทำ:</strong> ทำตามโดยไม่ตั้งคำถาม เพราะ "บริษัทสั่ง" ไม่ใช่ข้อแก้ตัวทางจริยธรรม</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q5: ยกตัวอย่าง Dark Pattern 3 อย่างจากชีวิตจริงในไทย วิเคราะห์ว่าแต่ละอย่างเป็นประเภทไหน และส่งผลกระทบต่อใครบ้าง</div>
+      <div class="a">
+        <p><strong>แนวตอบ (ตัวอย่าง):</strong></p>
+        <ul>
+          <li><strong>1. เว็บตั๋วเครื่องบิน + ประกัน pre-ticked</strong> → Sneak into Basket — ผู้ใช้ที่รีบจะจ่ายเพิ่ม 300-500 บาท โดยไม่รู้ตัว ผู้สูงอายุเสี่ยงมากกว่า</li>
+          <li><strong>2. App บางตัวขอ Permission กล้อง/ไมค์ โดยไม่บอกว่าใช้ทำอะไร + default เปิดทุก Permission</strong> → Privacy Zuckering — ผู้ใช้แชร์ข้อมูลมากเกินจำเป็น</li>
+          <li><strong>3. Flash Sale "เหลือ 3 ชิ้น!" บน E-commerce ที่ reset ทุก session</strong> → Fabricated Scarcity — ผู้ใช้รีบซื้อก่อนเปรียบเทียบราคาที่อื่น เสียเงินเกินจำเป็น</li>
+          <li><strong>กลุ่มที่ได้รับผลกระทบมากที่สุด:</strong> ผู้สูงอายุ (ไม่คุ้นเคย interface), เด็กและวัยรุ่น (ควบคุม impulse ได้น้อยกว่า), คนที่ใช้ภาษาอังกฤษไม่คล่อง (อ่าน ToS ไม่ได้)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q6: "Dark Pattern เป็นเรื่องของธุรกิจที่ต้องทำกำไร ไม่ใช่ปัญหาจริยธรรม" — เห็นด้วยหรือไม่?</div>
+      <div class="a">
+        <p><strong>แนวตอบ (ไม่เห็นด้วย):</strong></p>
+        <ul>
+          <li><strong>ข้อโต้แย้ง 1 — ทำกำไรได้โดยไม่ต้องหลอก:</strong> Amazon Basics, Apple App Store ที่โปร่งใส ก็ทำกำไรได้ — Dark Pattern ไม่ใช่เงื่อนไขจำเป็น</li>
+          <li><strong>ข้อโต้แย้ง 2 — ผลกระทบระยะยาวต่อบริษัท:</strong> ความไว้วางใจที่สูญไปแก้ยาก FTC/GDPR ปรับหนักมาก Amazon เสียมากกว่าที่ได้จาก Dark Pattern</li>
+          <li><strong>ข้อโต้แย้ง 3 — ละเมิด Autonomy ของผู้ใช้:</strong> ผู้ใช้มีสิทธิตัดสินใจอย่างอิสระและมีข้อมูลครบ Dark Pattern ลิดรอนสิทธินี้ = ละเมิดศักดิ์ศรีความเป็นมนุษย์</li>
+          <li><strong>ข้อโต้แย้ง 4 — ผลกระทบต่อสังคม:</strong> ถ้าทุกบริษัททำ Dark Pattern บรรทัดฐานการออกแบบเสื่อมลง ผู้ใช้ต้องเฝ้าระวังทุกคลิก ลดคุณภาพชีวิต</li>
+          <li><strong>สรุป:</strong> ธุรกิจมีหน้าที่สร้างกำไร แต่ไม่ใช่ทุกวิธีการที่ชอบธรรม — Ethics ไม่ได้ขัดกับธุรกิจที่ดี แต่ขัดกับธุรกิจที่ขูดรีด</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q7: ในฐานะผู้ใช้ คุณจะป้องกันตัวเองจาก Dark Pattern ได้อย่างไร? และนโยบาย/กฎหมายควรบทบาทอะไรในการจัดการปัญหานี้?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>ผู้ใช้ป้องกันตัวเอง:</strong> (1) ช้าลง — อ่านก่อนคลิก (2) ตรวจ checkbox ทุกอัน (3) ค้นหา "how to cancel [บริษัท]" ก่อนสมัคร (4) ใช้ Virtual card สำหรับ trial (5) ติดตาม darkpatterns.org</li>
+          <li><strong>ปัญหาของการพึ่งพาผู้ใช้อย่างเดียว:</strong> Cognitive Load สูง ไม่ยั่งยืน ผู้เปราะบางยังถูกเอาเปรียบ</li>
+          <li><strong>บทบาทกฎหมาย/นโยบาย:</strong></li>
+          <li>GDPR: consent ต้องชัดเจน pre-ticked box ผิดกฎหมาย</li>
+          <li>DSA (EU): ห้าม Dark Pattern บน large platforms</li>
+          <li>FTC Action: ฟ้อง Amazon, LinkedIn ส่งสัญญาณว่าจะเอาจริง</li>
+          <li>ไทย: PDPA + พ.ร.บ. คุ้มครองผู้บริโภค อาจครอบคลุมบางกรณี</li>
+          <li><strong>สรุป:</strong> ต้องใช้ทั้ง User Awareness + Corporate Ethics + Legal Enforcement — อย่างใดอย่างหนึ่งไม่พอ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ===== UNIT 03 ===== -->
+<div id="u03">
+  <div class="unit-header">
+    <div class="unit-number">Unit 03</div>
+    <h2>Ethical Design — การออกแบบที่มีจริยธรรม</h2>
+    <p>Ethical Design Pyramid · 4 หลักการ · Accessibility vs Universal vs Inclusive · Curb Cut Effect · AI Bias</p>
+  </div>
+
+  <div class="teacher-box">
+    <div class="teacher-label">🎓 อาจารย์เปิดบทเรียน</div>
+    <p>ถ้า Unit 02 สอนว่า "ออกแบบ <em>ผิด</em> ยังไง" Unit 03 สอนว่า "ออกแบบ <em>ถูก</em> ยังไง" Ethical Design ไม่ใช่แค่ UX สวย — มันคือการออกแบบที่ <strong>เคารพสิทธิมนุษยชน เคารพความหลากหลาย และไม่กีดกันใคร</strong> Cennydd Bowles นักออกแบบ UX ชื่อดังพูดไว้ว่า "Designers shape behavior at scale — that's a responsibility, not just a job." เราออกแบบ interface ที่คนล้านคนใช้ ถ้าเราออกแบบ bias เข้าไป bias นั้นกระทบคนล้านคน</p>
+  </div>
+
+  <section>
+    <h3>1. Ethical Design Hierarchy (ปิรามิด 3 ชั้น)</h3>
+
+    <div class="teacher-box">
+      <div class="teacher-label">🎓 อาจารย์อธิบาย</div>
+      <p>คิดภาพ Maslow's Hierarchy of Needs ที่เรียนจิตวิทยา — Ethical Design ก็คล้ายกัน มี 3 ชั้น <strong>ต้องสร้างฐานให้มั่นก่อน</strong> ถ้าชั้นล่างพัง ชั้นบนไม่มีความหมาย App ที่ UX สวยมากแต่ขาย personal data ก็เหมือนบ้านสวยที่ไม่มีรากฐาน — ล้มได้ทุกเมื่อ และที่สำคัญ: สร้างบนฐานที่ผิด ยิ่งสวย ยิ่งอันตราย</p>
+    </div>
+
+    <div class="card">
+      <div style="text-align:center; padding:1rem 0.5rem">
+        <div style="background:rgba(192,38,211,0.25); border:2px solid rgba(192,38,211,0.5); padding:1rem 2rem; border-radius:10px; margin:0 auto 0.75rem; max-width:320px">
+          <div style="font-size:0.7rem; color:#f0abfc; font-weight:700; letter-spacing:0.1em; margin-bottom:0.25rem">ชั้นที่ 3 (TOP)</div>
+          <strong style="color:#f0abfc; font-size:1.05rem">🎨 Human Experience</strong><br>
+          <small style="color:#c4b5fd">Usable · Convenient · Pleasing · Delightful</small><br>
+          <small style="color:#9f8fb8; font-size:0.78rem">ความสุขในการใช้งาน</small>
+        </div>
+        <div style="background:rgba(124,58,237,0.25); border:2px solid rgba(124,58,237,0.5); padding:1rem 3rem; border-radius:10px; margin:0 auto 0.75rem; max-width:430px">
+          <div style="font-size:0.7rem; color:#c084fc; font-weight:700; letter-spacing:0.1em; margin-bottom:0.25rem">ชั้นที่ 2 (MIDDLE)</div>
+          <strong style="color:#c084fc; font-size:1.05rem">⚙️ Human Effort</strong><br>
+          <small style="color:#c4b5fd">Functional · Reliable · Accessible · Consistent</small><br>
+          <small style="color:#9f8fb8; font-size:0.78rem">ทำงานได้จริง ใช้งานได้จริง</small>
+        </div>
+        <div style="background:rgba(37,99,235,0.25); border:2px solid rgba(37,99,235,0.5); padding:1rem 4rem; border-radius:10px; margin:0 auto; max-width:530px">
+          <div style="font-size:0.7rem; color:#93c5fd; font-weight:700; letter-spacing:0.1em; margin-bottom:0.25rem">ชั้นที่ 1 (FOUNDATION — สำคัญที่สุด)</div>
+          <strong style="color:#93c5fd; font-size:1.05rem">⚖️ Human Rights</strong><br>
+          <small style="color:#c4b5fd">Ethical · Secure · Safe · Private · Transparent · Inclusive</small><br>
+          <small style="color:#9f8fb8; font-size:0.78rem">เคารพสิทธิมนุษยชน ไม่เอาเปรียบ ไม่กีดกัน</small>
+        </div>
+      </div>
+      <div class="warn-box" style="margin-top:1rem">
+        <div class="warn-label">⚠️ กฎสำคัญ</div>
+        <p>ถ้าชั้น Human Rights พัง → ทั้ง pyramid ล้มเหลว ไม่ว่า UX จะสวยแค่ไหน ตัวอย่าง: Facebook Messenger ที่ UI สวยมาก แต่ขาย data ผู้ใช้ให้ Cambridge Analytica = ชั้น 1 พัง ทุกอย่างไม่มีความหมาย</p>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:1rem">
+      <div class="card">
+        <h4>ชั้น 1: Human Rights (ฐาน)</h4>
+        <p>สิทธิพื้นฐานที่ผู้ใช้ต้องได้รับ: ความปลอดภัย, privacy, ไม่ถูกเอาเปรียบ, ข้อมูลถูกต้อง, โปร่งใส</p>
+        <p style="color:#f87171; font-size:0.82rem; margin-top:0.4rem">ถ้าขาด: อันตราย ละเมิดสิทธิ ผิดกฎหมาย PDPA/GDPR</p>
+      </div>
+      <div class="card">
+        <h4>ชั้น 2: Human Effort (กลาง)</h4>
+        <p>ระบบทำงานได้จริง reliable, accessible ทุกคนใช้ได้, consistent ทำแบบเดิมได้ซ้ำ</p>
+        <p style="color:#fcd34d; font-size:0.82rem; margin-top:0.4rem">ถ้าขาด: frustrating ใช้ไม่ได้ ผู้พิการถูกกีดกัน</p>
+      </div>
+      <div class="card">
+        <h4>ชั้น 3: Human Experience (บน)</h4>
+        <p>ความพึงพอใจ ความสวยงาม ความสนุก ความรู้สึกดีเมื่อใช้งาน</p>
+        <p style="color:#6ee7b7; font-size:0.82rem; margin-top:0.4rem">ถ้าขาด: น่าเบื่อ แต่ยังใช้งานได้ — "nice to have"</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>2. หลักการ Ethical Design 4 ข้อ</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h4>🔍 1. Honesty (ความซื่อสัตย์)</h4>
+        <p>ไม่สร้างความเข้าใจผิด ข้อมูลตรงไปตรงมา ไม่มี Dark Pattern</p>
+        <div class="ex-box" style="margin-top:0.5rem">
+          <div class="ex-label">ในทางปฏิบัติ</div>
+          <p>ราคาบอกครบตั้งแต่ต้น, ข้อความใน button ตรงกับสิ่งที่จะเกิดขึ้น, ไม่มี double negative</p>
+        </div>
+      </div>
+      <div class="card">
+        <h4>🪟 2. Transparency (ความโปร่งใส)</h4>
+        <p>บอกว่าเก็บข้อมูลอะไร ทำไม ใช้ยังไง อธิบาย algorithm ที่กระทบผู้ใช้ได้</p>
+        <div class="ex-box" style="margin-top:0.5rem">
+          <div class="ex-label">ในทางปฏิบัติ</div>
+          <p>Privacy Policy ภาษาคนอ่านรู้เรื่อง, แจ้งเมื่อ AI ตัดสินใจแทนคน, บอกเหตุผลที่ reject (สินเชื่อ, งาน)</p>
+        </div>
+      </div>
+      <div class="card">
+        <h4>🔒 3. Privacy (ความเป็นส่วนตัว)</h4>
+        <p>เก็บข้อมูลน้อยที่สุด (Data Minimization) ให้ผู้ใช้ควบคุมข้อมูลของตัวเอง</p>
+        <div class="ex-box" style="margin-top:0.5rem">
+          <div class="ex-label">ในทางปฏิบัติ</div>
+          <p>ขอ permission เฉพาะที่จำเป็น, Privacy by Default, delete data เมื่อไม่จำเป็น</p>
+        </div>
+      </div>
+      <div class="card">
+        <h4>🌍 4. Inclusive Design (ความครอบคลุม)</h4>
+        <p>ทุกคนใช้ได้ ไม่ว่าจะมีความสามารถ ภาษา บริบทชีวิต ใด</p>
+        <div class="ex-box" style="margin-top:0.5rem">
+          <div class="ex-label">ในทางปฏิบัติ</div>
+          <p>รองรับ Screen reader, Color contrast ผ่าน WCAG, ทดสอบกับผู้ใช้จริงที่หลากหลาย</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>3. Accessibility vs Universal Design vs Inclusive Design — ต่างกันสำคัญมาก!</h3>
+
+    <div class="teacher-box">
+      <div class="teacher-label">🎓 อาจารย์อธิบาย</div>
+      <p>สามคำนี้คนมักสับสน — ให้จำแบบนี้: <strong>Accessibility = แก้ปัญหาให้กลุ่มที่มีปัญหา</strong> (reactive) | <strong>Universal Design = ออกแบบหนึ่งให้ทุกคน</strong> (proactive แต่ one-size-fits-all) | <strong>Inclusive Design = เรียนรู้จากความหลากหลาย เพื่อสร้างสิ่งที่ดีสำหรับทุกคน</strong> (collaborative, iterative) ความต่างที่สำคัญที่สุด: Inclusive Design "ออกแบบ <em>กับ</em>" ไม่ใช่ "ออกแบบ <em>เพื่อ</em>"</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>แนวคิด</th><th>เป้าหมาย</th><th>กระบวนการ</th><th>ข้อจำกัด</th><th>ตัวอย่าง</th></tr>
+        <tr>
+          <td><strong style="color:#c084fc">Accessibility</strong></td>
+          <td>ผู้พิการใช้งานได้</td>
+          <td>เพิ่มเติมจาก design หลัก</td>
+          <td>มักเป็น afterthought ต้นทุนสูง</td>
+          <td>เพิ่ม alt text, caption, wheelchair ramp</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#e879f9">Universal Design</strong></td>
+          <td>ทุกคนใช้งานได้โดยไม่ต้องปรับ</td>
+          <td>ออกแบบ 1 version สำหรับทุกคน</td>
+          <td>one-size-fits-all อาจไม่ดีสำหรับใครทั้งนั้น</td>
+          <td>ลิฟต์, ประตูเปิดอัตโนมัติ, font ใหญ่</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#93c5fd">Inclusive Design</strong></td>
+          <td>เรียนรู้จากความหลากหลาย สร้างดีขึ้นสำหรับทุกคน</td>
+          <td>Design กับผู้ใช้ที่หลากหลาย iterative</td>
+          <td>ต้องใช้ความพยายามมากขึ้น ช้ากว่า</td>
+          <td>OXO Good Grips (ออกแบบกับผู้มีข้ออักเสบ)</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="highlight" style="margin-top:1rem">
+      <strong>🌟 Curb Cut Effect — ออกแบบเพื่อคนชายขอบ ได้ผลดีต่อทุกคน</strong><br>
+      ทางลาด (Curb Cut) ออกแบบเพื่อ wheelchair → แม่ขับรถเด็ก, คนลากกระเป๋า, นักปั่น, คนบาดเจ็บ ล้วนได้ประโยชน์ — นี่คือหัวใจ Inclusive Design: แก้ปัญหาที่รุนแรงที่สุดก่อน ได้ solution ที่ดีสำหรับทุกคน
+    </div>
+
+    <div class="grid-2" style="margin-top:1rem">
+      <div class="card">
+        <h4>Curb Cut Effect ใน Technology</h4>
+        <ul class="styled">
+          <li><strong>Subtitles:</strong> ทำเพื่อหูหนวก → คนดูในที่เงียบ, เรียนภาษา, คน accent ต่าง ได้ประโยชน์</li>
+          <li><strong>Voice Input:</strong> ทำเพื่อพิการมือ → คนขับรถ, คนมือเปื้อน ใช้ได้สะดวก</li>
+          <li><strong>High Contrast Mode:</strong> ทำเพื่อสายตาเลือนราง → คนดูกลางแดด, คนปวดหัว ก็ชอบ</li>
+          <li><strong>Auto-complete:</strong> ทำเพื่อคน dyslexia → ทุกคนพิมพ์เร็วขึ้น</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Inclusive Design 4 หลักการ (Microsoft)</h4>
+        <ul class="styled">
+          <li><strong>Recognize Exclusion:</strong> ยอมรับว่า design ปัจจุบันกีดกันใคร</li>
+          <li><strong>Solve for One, Extend to Many:</strong> แก้ปัญหาของ 1 คน → ช่วยหลายคน</li>
+          <li><strong>Learn from Diversity:</strong> ความหลากหลายคือแหล่ง insight ที่ดีที่สุด</li>
+          <li><strong>Design With, Not For:</strong> ออกแบบ "กับ" ไม่ใช่ "เพื่อ" — รวมผู้ใช้เข้า process</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>4. Algorithmic Bias — เมื่อ AI กลายเป็นเครื่องมือกีดกัน</h3>
+
+    <div class="teacher-box">
+      <div class="teacher-label">🎓 อาจารย์อธิบาย</div>
+      <p>AI ไม่ได้ "เป็นกลาง" โดยธรรมชาติ มันเรียนรู้จาก historical data ซึ่งสะท้อน bias ของสังคมในอดีต ถ้าข้อมูลในอดีต bias ต่อกลุ่มใดกลุ่มหนึ่ง AI ก็จะ perpetuate bias นั้น และปัญหาคือ: AI ทำในสเกลใหญ่กว่ามนุษย์ เร็วกว่า และ "ดูเหมือนเป็นกลาง" เพราะเป็น algorithm — ทำให้คนไม่สงสัยและยากจะโต้แย้ง</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="border-color:rgba(220,38,38,0.4)">
+        <h4 style="color:#f87171">Amazon Hiring Algorithm (2014-2018)</h4>
+        <p><strong>เกิดอะไร:</strong> Amazon ใช้ AI คัดใบสมัครงาน ซึ่งเรียนรู้จาก resume ที่ผ่านมา 10 ปี (ส่วนใหญ่เป็นผู้ชาย)</p>
+        <p style="margin-top:0.4rem"><strong>ผลลัพธ์:</strong> AI ให้คะแนนต่ำกับ resume ที่มีคำว่า "women's" เช่น "women's chess club" และจบจาก all-women college</p>
+        <p style="margin-top:0.4rem"><strong>บทสรุป:</strong> Amazon ปิดโครงการปี 2018 แต่นี่คือตัวอย่างว่า bias ใน data → bias ใน AI โดยอัตโนมัติ</p>
+      </div>
+      <div class="card" style="border-color:rgba(220,38,38,0.4)">
+        <h4 style="color:#f87171">COMPAS — ระบบทำนายการกระทำผิดซ้ำ</h4>
+        <p><strong>เกิดอะไร:</strong> ใช้ใน criminal justice ระบบทำนายว่าจำเลยจะกระทำผิดซ้ำหรือไม่ ส่งผลต่อการตัดสินโทษ</p>
+        <p style="margin-top:0.4rem"><strong>ผลลัพธ์:</strong> ProPublica ตรวจสอบพบว่า bias ต่อคนดำ — คนดำที่ไม่ได้กระทำผิดซ้ำถูกระบุ "high risk" มากกว่าคนขาวถึง 2 เท่า</p>
+        <p style="margin-top:0.4rem"><strong>อันตราย:</strong> ผลกระทบต่อชีวิตจริง — อาจทำให้ถูกจำคุกนานขึ้นโดยไม่ยุติธรรม</p>
+      </div>
+      <div class="card" style="border-color:rgba(245,158,11,0.4)">
+        <h4 style="color:#fcd34d">Facial Recognition Bias (MIT Media Lab, 2018)</h4>
+        <p><strong>เกิดอะไร:</strong> Joy Buolamwini ทดสอบ facial recognition ของ Microsoft, IBM, Face++</p>
+        <p style="margin-top:0.4rem"><strong>ผลลัพธ์:</strong> Error rate ของ light-skinned male = 0.8% | dark-skinned female = 34.7% — ต่างกัน 43 เท่า!</p>
+        <p style="margin-top:0.4rem"><strong>สาเหตุ:</strong> Training data ส่วนใหญ่เป็นใบหน้าคนขาว ผู้ชาย</p>
+      </div>
+      <div class="card" style="border-color:rgba(245,158,11,0.4)">
+        <h4 style="color:#fcd34d">Google Photos (2015)</h4>
+        <p><strong>เกิดอะไร:</strong> Feature auto-tagging photos ระบุชาวแอฟริกัน-อเมริกันว่าเป็น "gorillas"</p>
+        <p style="margin-top:0.4rem"><strong>วิธีแก้ของ Google:</strong> ลบ label "gorilla", "chimp", "monkey" ออกทั้งหมด (แก้อาการ ไม่ได้แก้ที่ต้นเหตุ)</p>
+        <p style="margin-top:0.4rem"><strong>บทสรุป:</strong> Diverse training data + diverse development team เป็นสิ่งจำเป็น</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="exam-section">
+    <div class="exam-title">📝 ข้อสอบปลายเปิด Unit 03 — 7 ข้อ</div>
+
+    <div class="exam-q">
+      <div class="q">Q1: อธิบาย Ethical Design Pyramid ว่าทำไมชั้น Human Rights ถึงต้องเป็นฐาน? และยกตัวอย่าง App จริงที่ชั้น Human Rights พัง แม้ชั้น Human Experience จะดี</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li>Human Rights คือฐาน เพราะมันคือ precondition — ถ้า product ละเมิดสิทธิผู้ใช้ ต่อให้ใช้งานง่ายหรือสวยแค่ไหน ก็ไม่มีความชอบธรรม</li>
+          <li><strong>Analogy:</strong> อาหารร้านอร่อยมาก แต่ใส่ยาพิษ — ความอร่อยไม่ช่วยอะไร ฐานความปลอดภัยพัง ทุกอย่างไร้ค่า</li>
+          <li><strong>ตัวอย่าง TikTok:</strong> UX/Algorithm ดีมาก (Human Experience ยอดเยี่ยม) ผู้ใช้ติดเพราะ personalized มาก แต่ถูกกล่าวหาว่าส่ง data เด็กไปจีน + algorithm อาจส่งเสริม content ที่เป็นอันตรายสำหรับวัยรุ่น — Human Rights ชั้นฐานเป็นปัญหา</li>
+          <li><strong>ตัวอย่าง Facebook Messenger:</strong> UI สะดวก ส่งข้อความง่าย แต่ข้อมูลส่วนตัวถูกใช้เพื่อ political targeting — Human Rights ถูกละเมิด</li>
+          <li>สรุป: ลำดับ pyramid สำคัญ — ต้องแก้ฐานก่อน แล้วค่อยสร้างชั้นบน</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q2: Inclusive Design ต่างจาก Accessibility และ Universal Design อย่างไร? และ "Curb Cut Effect" หมายความว่าอะไรในบริบทของ Technology?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Accessibility:</strong> reactive — มี product แล้ว ค่อยเพิ่มคุณสมบัติสำหรับคนพิการ มักเป็น afterthought ทำให้เสียทั้งคุณภาพและต้นทุน</li>
+          <li><strong>Universal Design:</strong> proactive — ออกแบบ 1 version สำหรับทุกคน แต่บางครั้ง one-size ไม่ fits all — คนทั่วไปอาจไม่ชอบบางอย่างที่ออกแบบมาสำหรับทุกคน</li>
+          <li><strong>Inclusive Design:</strong> collaborative process — ออกแบบ "กับ" กลุ่มที่หลากหลาย รวมคนที่ถูกกีดกันเข้าสู่ process สร้าง solution ที่ดีสำหรับทุกคนจริงๆ</li>
+          <li><strong>Curb Cut Effect ใน Tech:</strong> Subtitles (ทำเพื่อหูหนวก → ทุกคนดูในที่เงียบได้), Voice-to-Text (ทำเพื่อพิการมือ → คนขับรถ, คนยุ่งใช้ได้), High contrast (ทำเพื่อสายตาเลือนราง → ดูกลางแดดได้)</li>
+          <li><strong>บทเรียน:</strong> การออกแบบสำหรับคนที่มีความต้องการสุดขั้วมักสร้าง innovation ที่ดีสำหรับทุกคน</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q3: Amazon Hiring Algorithm ถูกยกเลิกเพราะ bias ต่อผู้หญิง อธิบายกลไกที่ทำให้ AI มี bias และนักพัฒนาควรป้องกันอย่างไร?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>กลไก bias:</strong> AI เรียนรู้จาก historical hiring data (10 ปี) ที่ industry tech ส่วนใหญ่เป็นผู้ชาย → AI "เรียนรู้" ว่า "ผู้ชาย = ดีกว่า" โดยปริยาย → ให้คะแนนต่ำกับ resume ที่มีคำว่า "women's"</li>
+          <li><strong>ประเภทของ Bias ที่เกิด:</strong></li>
+          <li>Historical Bias — data สะท้อนความไม่เท่าเทียมในอดีต</li>
+          <li>Representation Bias — training data ไม่ represent ทุกกลุ่ม</li>
+          <li>Measurement Bias — metric ที่ใช้ evaluate (เช่น "การรับสมัครในอดีต") ไม่ neutral</li>
+          <li><strong>วิธีป้องกัน:</strong></li>
+          <li>1. Audit training data ตรวจ demographic distribution ก่อน train</li>
+          <li>2. Test model กับ diverse test set ดู performance ต่อแต่ละกลุ่ม</li>
+          <li>3. Fairness metrics: Equal opportunity, Demographic parity</li>
+          <li>4. Diverse development team เพราะคนที่ไม่ได้รับผลกระทบมักไม่เห็นปัญหา</li>
+          <li>5. Regular audit หลัง deploy และ feedback mechanism</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q4: ออกแบบ Web Application สำหรับระบบยื่นคำร้องราชการ — จงวิเคราะห์ว่าต้องคำนึงถึงความครอบคลุม (Inclusivity) อะไรบ้าง?</div>
+      <div class="a">
+        <p><strong>แนวตอบ (Scenario-based):</strong></p>
+        <ul>
+          <li><strong>ความพิการทางกาย:</strong> Screen reader compatible (WCAG 2.1), keyboard navigation, color contrast ratio ≥ 4.5:1, ไม่พึ่ง color อย่างเดียว, font resize ได้</li>
+          <li><strong>ผู้สูงอายุ:</strong> Font ขนาดเริ่มต้นใหญ่ (≥16px), ไม่ time-out เร็ว, error message ชัดเจน, ขั้นตอนน้อย, ไม่ซับซ้อน</li>
+          <li><strong>ภาษา/วัฒนธรรม:</strong> รองรับ multi-language, ไม่สมมติว่าทุกคนอ่านไทยได้, ชื่อ field ยืดหยุ่น (ชื่อบางวัฒนธรรมไม่มี last name)</li>
+          <li><strong>Connection ช้า/มือถือเก่า:</strong> ใช้ data น้อย, Progressive Enhancement, ไม่ต้องใช้ JavaScript สำหรับ core function</li>
+          <li><strong>ความรู้ด้าน Tech:</strong> ไม่สมมติว่าทุกคนรู้จัก UX convention, มี tooltip, help text, ตัวอย่างการกรอก</li>
+          <li><strong>Design Process:</strong> ทดสอบกับ real users หลากหลายกลุ่ม ไม่ใช่แค่ developer/designer ที่คุ้นเคย Tech</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q5: "COMPAS ตัดสินโดย Algorithm จึงเป็นกลางและยุติธรรมกว่ามนุษย์" — เห็นด้วยหรือไม่?</div>
+      <div class="a">
+        <p><strong>แนวตอบ (ไม่เห็นด้วย):</strong></p>
+        <ul>
+          <li><strong>Algorithm ไม่ได้เป็นกลางโดยธรรมชาติ:</strong> มันเรียนรู้จากข้อมูลในอดีต ซึ่งสะท้อน systemic bias — ถ้าระบบยุติธรรมในอดีตไม่เป็นธรรม AI ก็จะ perpetuate ความไม่เป็นธรรมนั้น</li>
+          <li><strong>หลักฐาน COMPAS:</strong> ProPublica พบว่า bias ต่อคนดำ — คนดำที่ไม่ได้กระทำผิดซ้ำถูก label "high risk" มากกว่าคนขาวถึง 2 เท่า</li>
+          <li><strong>"ดูเป็นกลาง" แต่อันตรายกว่า:</strong> เมื่อมนุษย์ตัดสิน เราสามารถถามเหตุผลได้ แต่ Black box AI อธิบายไม่ได้ — ยากต่อการโต้แย้ง</li>
+          <li><strong>สิ่งที่ต้องการ:</strong> Explainable AI, การ Audit อย่างสม่ำเสมอ, Human oversight ยังต้องมี, สิทธิโต้แย้งคำตัดสินของ AI</li>
+          <li>สรุป: Algorithm อาจช่วยลด individual human bias บางอย่างได้ แต่ไม่ได้แก้ systemic bias — และ "ดูเป็นกลาง" อาจทำให้ bias ซ่อนตัวได้ดีกว่า</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q6: บริษัทที่พัฒนา AI ควรมีความรับผิดชอบอะไรบ้างเพื่อป้องกัน Discriminatory Technology? ให้ยกตัวอย่างมาตรการที่เป็นรูปธรรม</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>ก่อน deploy:</strong> (1) Diverse & representative training data (2) Bias audit ต่อทุก demographic (3) Fairness testing: Equal opportunity, Predictive parity (4) Ethics review board ก่อน launch</li>
+          <li><strong>ระหว่าง deploy:</strong> (5) Monitoring dashboard แสดง performance ต่อกลุ่มต่างๆ (6) User feedback mechanism — ให้ผู้ใช้รายงาน bias (7) Explainability — อธิบายได้ว่าทำไมถึงตัดสินแบบนั้น</li>
+          <li><strong>โครงสร้างองค์กร:</strong> (8) Diverse development team (9) AI Ethics officer/team (10) Third-party audit โดยองค์กรอิสระ</li>
+          <li><strong>ถ้าพบปัญหา:</strong> (11) ระงับระบบทันที (12) แก้ไขและ re-audit ก่อน re-deploy (13) แจ้งผู้ที่ได้รับผลกระทบ</li>
+          <li><strong>ตัวอย่างจริง:</strong> IBM หยุด facial recognition business ปี 2020 หลังพบว่าระบบไม่พร้อมเรื่อง bias — นี่คือ responsible action</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q7: จงออกแบบ "Ethical Design Checklist" สำหรับ Mobile App ใหม่ โดยครอบคลุม Human Rights, Human Effort, และ Human Experience</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Human Rights (ฐาน — ต้องผ่านทุกข้อก่อน launch):</strong></li>
+          <li>☐ ขอข้อมูลเฉพาะที่จำเป็น (Data Minimization)</li>
+          <li>☐ Privacy Policy อ่านรู้เรื่องใน 5 นาที</li>
+          <li>☐ ไม่มี Dark Pattern ในระบบ subscription/payment</li>
+          <li>☐ ทดสอบ bias ในระบบที่ใช้ AI ตัดสินใจ</li>
+          <li>☐ Security: ข้อมูลถูก encrypt, มี HTTPS</li>
+          <li><strong>Human Effort (กลาง):</strong></li>
+          <li>☐ WCAG 2.1 Level AA ผ่าน (contrast, keyboard nav, screen reader)</li>
+          <li>☐ ทดสอบบน device/connection หลากหลาย</li>
+          <li>☐ Error messages บอกวิธีแก้ ไม่ใช่แค่ error code</li>
+          <li>☐ ทดสอบกับผู้ใช้จริงที่หลากหลาย อายุ ภาษา ความสามารถ</li>
+          <li><strong>Human Experience (บน):</strong></li>
+          <li>☐ ขั้นตอนสำคัญทำได้ใน ≤ 3 clicks</li>
+          <li>☐ Loading time < 3 วินาที</li>
+          <li>☐ Onboarding สอนฟีเจอร์สำคัญได้โดยไม่ต้องอ่าน manual</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ===== UNIT 04 ===== -->
+<div id="u04">
+  <div class="unit-header">
+    <div class="unit-number">Unit 04</div>
+    <h2>Privacy — ความเป็นส่วนตัว</h2>
+    <p>นิยาม · 4 องค์ประกอบ SAIR · ประเภท Privacy · PDPA 8 สิทธิ · Sensitive Data 8 ประเภท · Cambridge Analytica · Surveillance Capitalism</p>
+  </div>
+
+  <div class="teacher-box">
+    <div class="teacher-label">🎓 อาจารย์เปิดบทเรียน</div>
+    <p>ลองนึกถึงวันธรรมดาของคุณ: เช้าเปิด Google แล้วค้นหาอะไร, กลางวันสั่งอาหาร Grab ส่งตำแหน่งไป, เย็น scroll TikTok ดูคลิปอยู่นาน, ก่อนนอน chat LINE กับเพื่อน ทุกสิ่งเหล่านี้ทิ้ง digital footprint ไว้ — และมีบริษัทที่รวบรวมทุกอย่างนั้นเพื่อสร้าง profile ของคุณ Shoshana Zuboff เรียกว่า <strong>"Surveillance Capitalism"</strong> — เศรษฐกิจที่สร้างบนการขาย behavioral data ของเรา Unit นี้สอนว่า Privacy คืออะไร สิทธิอะไรที่มีตาม PDPA และทำไมมันสำคัญกว่าเดิมในยุค AI</p>
+  </div>
+
+  <section>
+    <h3>1. Privacy คืออะไร? 4 องค์ประกอบ SAIR</h3>
+    <div class="teacher-box">
+      <div class="teacher-label">🎓 อาจารย์อธิบาย: ทำไม Privacy ถึงมี 4 มิติ?</div>
+      <p>คนมักคิดว่า Privacy แค่เรื่อง "ไม่บอกข้อมูลส่วนตัว" แต่จริงๆ มันกว้างกว่านั้น Alan Westin นักทฤษฎีกฎหมายเสนอว่า Privacy มี 4 องค์ประกอบ (SAIR) ซึ่งแต่ละอย่างถูกคุกคามได้แตกต่างกันในยุคดิจิทัล จำว่า S-A-I-R: <strong>S</strong>olitude, <strong>A</strong>nonymity, <strong>I</strong>ntimacy, <strong>R</strong>eserve</p>
+    </div>
+    <div class="grid-2" style="margin-top:0.75rem">
+      <div class="card">
+        <h4>S — Solitude (ความโดดเดี่ยว)</h4>
+        <p>สิทธิที่จะอยู่คนเดียว ไม่ถูกรบกวน มีพื้นที่ส่วนตัวของตัวเอง</p>
+        <p style="color:#9ca3af;font-size:0.8rem;margin-top:0.4rem">ถูกคุกคามโดย: Smart Speaker (Alexa/Google Home) ที่ฟังตลอด, Push notification ไม่หยุด, Surveillance camera ในบ้าน</p>
+      </div>
+      <div class="card">
+        <h4>A — Anonymity (ความไม่ระบุตัวตน)</h4>
+        <p>สิทธิที่จะไม่ถูกระบุตัวตน เช่น แสดงความเห็นโดยไม่ต้องเปิดเผยชื่อ</p>
+        <p style="color:#9ca3af;font-size:0.8rem;margin-top:0.4rem">ถูกคุกคามโดย: Facial Recognition, Facebook Real-name Policy, IP address tracking, De-anonymization attacks</p>
+      </div>
+      <div class="card">
+        <h4>I — Intimacy (ความสนิทสนม)</h4>
+        <p>สิทธิที่จะมีความสัมพันธ์ส่วนตัวโดยไม่ถูกรบกวนหรือเฝ้าดู</p>
+        <p style="color:#9ca3af;font-size:0.8rem;margin-top:0.4rem">ถูกคุกคามโดย: HR monitor อีเมลพนักงาน, Line backup ไม่ encrypted ใน cloud, Keylogger software</p>
+      </div>
+      <div class="card">
+        <h4>R — Reserve (การสงวนข้อมูล)</h4>
+        <p>สิทธิที่จะไม่เปิดเผยข้อมูลส่วนตัวบางอย่างแก่ผู้อื่น</p>
+        <p style="color:#9ca3af;font-size:0.8rem;margin-top:0.4rem">ถูกคุกคามโดย: Form กรอกข้อมูลมากเกินจำเป็น, Cambridge Analytica เก็บข้อมูล "เพื่อน" โดยไม่ได้ consent</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>2. ประเภทของ Privacy</h3>
+    <div class="grid-3">
+      <div class="card">
+        <h4>Physical Privacy</h4>
+        <p>ความเป็นส่วนตัวทางกายภาพ เช่น ร่างกาย บ้าน พื้นที่ส่วนตัว</p>
+      </div>
+      <div class="card">
+        <h4>Information Privacy</h4>
+        <p>ข้อมูลส่วนบุคคล เช่น สุขภาพ การเงิน ประวัติอาชญากรรม</p>
+      </div>
+      <div class="card">
+        <h4>Communication Privacy</h4>
+        <p>การสื่อสาร เช่น จดหมาย อีเมล โทรศัพท์ ห้ามดักฟัง</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>3. PDPA (พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562) — 8 สิทธิ</h3>
+    <div class="teacher-box">
+      <div class="teacher-label">🎓 อาจารย์อธิบาย: PDPA เปลี่ยนวิธีทำ App ยังไง?</div>
+      <p>ก่อน PDPA บริษัทไทยหลายแห่งเก็บ data ผู้ใช้โดยที่ผู้ใช้ไม่รู้ หลัง PDPA บังคับใช้ปี 2565 กฎคือ <strong>"ถ้าไม่บอก ไม่ได้รับ consent ชัดเจน = ผิดกฎหมาย"</strong> สิทธิ 8 ข้อนี้คือสิ่งที่ผู้ใช้ "มีสิทธิ" ขอจากบริษัท และในฐานะ Developer คุณต้อง "สร้างระบบ" ที่รองรับทุกสิทธิเหล่านี้ด้วย จำได้ด้วย acronym: <strong>I-A-P-O-E-R-R-C</strong></p>
+    </div>
+    <div class="table-wrap" style="margin-top:0.75rem">
+      <table>
+        <tr><th>สิทธิ</th><th>ความหมาย</th><th>App ต้องทำอะไร</th></tr>
+        <tr>
+          <td><strong style="color:#c084fc">Right to be Informed</strong></td>
+          <td>รับทราบว่าเก็บอะไร ทำไม ใช้อย่างไร</td>
+          <td>Privacy Policy ชัดเจน ก่อน signup</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#c084fc">Right of Access</strong></td>
+          <td>ขอดูข้อมูลส่วนตัวที่เก็บไว้</td>
+          <td>หน้า "ข้อมูลของฉัน" ดาวน์โหลดได้</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#c084fc">Right to Data Portability</strong></td>
+          <td>ขอโอนข้อมูลไปยังผู้ควบคุมรายอื่น</td>
+          <td>Export data format มาตรฐาน (JSON/CSV)</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#c084fc">Right to Object</strong></td>
+          <td>ปฏิเสธการประมวลผลในบางกรณี</td>
+          <td>Toggle opt-out ออกจาก analytics/ads</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#c084fc">Right to Erasure</strong></td>
+          <td>ขอลบข้อมูล (Right to be Forgotten)</td>
+          <td>ปุ่ม "ลบบัญชี" ที่ลบข้อมูลจริงจาก DB</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#c084fc">Right to Restrict Processing</strong></td>
+          <td>ระงับการประมวลผลชั่วคราว</td>
+          <td>Pause account ระหว่างร้องเรียน</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#c084fc">Right to Rectification</strong></td>
+          <td>ขอแก้ไขข้อมูลที่ผิดพลาด</td>
+          <td>Edit profile ได้ทุกฟิลด์</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#c084fc">Right to Complain</strong></td>
+          <td>ร้องเรียนต่อ PDPC หากถูกละเมิด</td>
+          <td>มีช่องทาง contact DPO ชัดเจน</td>
+        </tr>
+      </table>
+    </div>
+    <div class="warn-box" style="padding:0.75rem 1rem;border-radius:0.5rem;margin-top:0.75rem">
+      <strong>⚠️ โทษ PDPA:</strong> โทษทางปกครองสูงสุด 5 ล้านบาท | โทษอาญา จำคุก ≤ 1 ปี + ปรับ ≤ 1 ล้านบาท (กรณีเจตนาเปิดเผย Sensitive Data ทำให้เกิดความเสียหาย)
+    </div>
+  </section>
+
+  <section>
+    <h3>4. Sensitive Personal Data (ข้อมูลอ่อนไหว) 8 ประเภท</h3>
+    <div class="grid-2">
+      <div class="card">
+        <ul class="styled">
+          <li>เชื้อชาติ เผ่าพันธุ์</li>
+          <li>ความคิดเห็นทางการเมือง</li>
+          <li>ความเชื่อทางศาสนา/ลัทธิ</li>
+          <li>พฤติกรรมทางเพศ</li>
+        </ul>
+      </div>
+      <div class="card">
+        <ul class="styled">
+          <li>ประวัติอาชญากรรม</li>
+          <li>ข้อมูลสุขภาพ/พิการ/พันธุกรรม</li>
+          <li>ข้อมูลสหภาพแรงงาน</li>
+          <li>ข้อมูลชีวมิติ (ลายนิ้วมือ ใบหน้า)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="highlight">
+      <strong>⚠️ Sensitive Data ต้องได้รับ Consent ชัดแจ้ง (Explicit Consent)</strong> ไม่สามารถใช้ implied consent ธรรมดาได้
+    </div>
+  </section>
+
+  <section>
+    <h3>5. Case Study: Cambridge Analytica (2018)</h3>
+    <div class="card">
+      <h4>เกิดอะไรขึ้น?</h4>
+      <ul class="styled">
+        <li>Facebook app "This Is Your Digital Life" ขอ permission เข้าถึงข้อมูล</li>
+        <li>ผู้ใช้ 270,000 คนติดตั้ง app แต่ data ถูกเก็บถึง <strong style="color:#f87171">87 ล้านคน</strong> (รวมเพื่อนๆ)</li>
+        <li>Cambridge Analytica ใช้ข้อมูลสร้าง Psychographic Profile เพื่อ targeted political ads</li>
+        <li>ใช้ในการเลือกตั้งสหรัฐ 2016 (Trump) และ Brexit referendum</li>
+      </ul>
+      <h4 style="margin-top:0.75rem">บทเรียน</h4>
+      <ul class="styled">
+        <li>Third-party access ควรจำกัดและต้องได้ Consent ชัดเจน</li>
+        <li>Data ที่เก็บได้ต้องใช้ตาม Purpose ที่แจ้งเท่านั้น</li>
+        <li>Platform มีความรับผิดชอบต่อ app ecosystem ของตัวเอง</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h3>6. Surveillance Capitalism — เศรษฐกิจแห่งการเฝ้าดู</h3>
+    <div class="teacher-box">
+      <div class="teacher-label">🎓 อาจารย์อธิบาย: ทำไม Google ถึงฟรี?</div>
+      <p>คำถามที่อาจารย์ชอบถาม: "ถ้า Facebook, Google, TikTok ฟรีหมด แล้วบริษัทเหล่านี้หาเงินจากที่ไหน?" คำตอบคือ <strong>คุณไม่ใช่ลูกค้า — คุณคือสินค้า</strong> Shoshana Zuboff (Harvard) เรียกระบบนี้ว่า "Surveillance Capitalism" — โมเดลธุรกิจที่แปลง behavioral data ของมนุษย์ให้เป็น "behavioral futures" ขายให้บริษัทโฆษณา</p>
+      <p style="margin-top:0.5rem">วงจรคือ: เก็บ data → วิเคราะห์พฤติกรรม → ทำนายและควบคุมพฤติกรรม → ขายการทำนายนั้นให้ advertiser → advertiser จ่ายเงินเพื่อทำให้คุณซื้อสินค้า/เลือกตั้ง/เชื่อสิ่งที่ต้องการ</p>
+    </div>
+    <div class="grid-2" style="margin-top:1rem">
+      <div class="card">
+        <h4 style="color:#f87171">ผลกระทบต่อ Democracy</h4>
+        <ul class="styled">
+          <li>Micro-targeting ทางการเมือง — ส่ง message ต่างกันไปคนละกลุ่ม</li>
+          <li>Filter Bubble — คุณเห็นแต่ข้อมูลที่ reinforced ความเชื่อเดิม</li>
+          <li>Outrage Economy — content ที่ทำให้โกรธ ได้ engagement มากกว่า</li>
+          <li>ตัวอย่าง: Brexit, Trump 2016 — ล้วนมีการ micro-target ผ่าน social media</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="color:#34d399">แนวทางต่อต้าน</h4>
+        <ul class="styled">
+          <li>กฎหมาย GDPR/PDPA จำกัดการเก็บ data</li>
+          <li>ใช้ Privacy browser (Firefox, Brave) + VPN</li>
+          <li>Ad blocker ตัดวงจรการ track</li>
+          <li>Opt-out จาก personalized ads</li>
+          <li>Digital literacy — รู้ว่าตัวเองถูก profile อยู่</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="exam-section">
+    <div class="exam-title">📝 ข้อสอบปลายเปิด Unit 04</div>
+
+    <div class="exam-q">
+      <div class="q">Q1: อธิบาย SAIR model ของ Privacy พร้อมยกตัวอย่าง App หรือระบบ IT ที่ละเมิด Privacy แต่ละองค์ประกอบ</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Solitude (ความโดดเดี่ยว):</strong> ถูกละเมิดเมื่อระบบ notify ตลอดเวลา เช่น App ส่ง push notification ถี่มาก, Smart Speaker (Alexa/Google Home) ที่อาจ "ได้ยิน" บทสนทนาส่วนตัวตลอดเวลา</li>
+          <li><strong>Anonymity (ความไม่ระบุตัวตน):</strong> ถูกละเมิดเมื่อระบบบังคับ verify ตัวตน เช่น Facebook Real-name Policy, แอปรัฐบาลที่ require เลขบัตรประชาชน, Facial Recognition ในพื้นที่สาธารณะ</li>
+          <li><strong>Intimacy (ความสนิทสนม):</strong> ถูกละเมิดเมื่อ third-party ดูบทสนทนาส่วนตัว เช่น Line/iMessage backup ที่ไม่ encrypted ใน cloud, HR monitor อีเมลพนักงาน</li>
+          <li><strong>Reserve (การสงวนข้อมูล):</strong> ถูกละเมิดเมื่อถูกบังคับเปิดเผย เช่น Form กรอกข้อมูลมากเกินจำเป็น, Cambridge Analytica ดึงข้อมูล "เพื่อน" โดยที่เพื่อนไม่ได้ consent</li>
+          <li><strong>หลักการออกแบบ:</strong> ระบบควร implement Privacy by Design — เก็บ data น้อยที่สุด (Data Minimization), ไม่ share โดยไม่จำเป็น, ให้ user ควบคุมได้</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q2: คุณเป็น Developer ออกแบบ Health App เก็บข้อมูลสุขภาพผู้ใช้ จะต้องทำอะไรบ้างให้สอดคล้อง PDPA ครบทั้ง 8 สิทธิ?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Right to be Informed:</strong> Privacy Policy ชัดเจน ภาษาเข้าใจง่าย ก่อน signup บอกว่าเก็บอะไร ทำไม ใครเข้าถึงได้บ้าง</li>
+          <li><strong>Right of Access:</strong> มีหน้า "ข้อมูลของฉัน" ผู้ใช้ดูได้ว่าเก็บอะไรบ้าง — ควรมี export function (JSON/PDF)</li>
+          <li><strong>Right to Data Portability:</strong> ปุ่ม "ดาวน์โหลดข้อมูลทั้งหมด" ให้ user โอนไปยัง App อื่นได้</li>
+          <li><strong>Right to Object:</strong> ให้ opt-out ออกจาก analytics หรือ research use ได้ โดยไม่กระทบฟีเจอร์หลัก</li>
+          <li><strong>Right to Erasure:</strong> ปุ่ม "ลบบัญชีและข้อมูลทั้งหมด" ที่ใช้งานได้จริงและลบจาก server จริง</li>
+          <li><strong>Right to Restrict Processing:</strong> ระงับการใช้ข้อมูลชั่วคราวระหว่างที่ user ร้องเรียน</li>
+          <li><strong>Right to Rectification:</strong> ให้ user แก้ข้อมูลที่ผิดได้ในหน้า profile</li>
+          <li><strong>Right to Complain:</strong> มีช่องทาง contact DPO (Data Protection Officer) และข้อมูลการร้องเรียนต่อ PDPC</li>
+          <li><strong>พิเศษสำหรับ Health Data:</strong> ต้องได้ Explicit Consent เพราะเป็น Sensitive Data — consent form แยกต่างหาก ไม่รวมใน ToS ทั่วไป</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q3: วิเคราะห์ Cambridge Analytica Scandal — ใครมีความรับผิดชอบ (Responsibility) ในเหตุการณ์นี้บ้าง? Facebook, Cambridge Analytica, นักวิจัย, หรือผู้ใช้?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Facebook:</strong> รับผิดชอบมากที่สุด — (1) อนุญาตให้ app เข้าถึง data ของ "เพื่อน" โดยที่เพื่อนไม่ได้ consent (2) ไม่ตรวจสอบว่า developer ใช้ data ตาม policy จริง (3) รู้ตั้งแต่ปี 2015 แต่ไม่แจ้งผู้ใช้ทันที โทษ: FTC ปรับ $5 พันล้าน (ใหญ่สุดในประวัติศาสตร์ FTC)</li>
+          <li><strong>Cambridge Analytica:</strong> รับผิดชอบโดยตรงในการใช้ data ผิดวัตถุประสงค์ — ได้รับ data สำหรับ academic research แต่นำไปใช้ political targeting เชิงพาณิชย์ โดยไม่มี consent</li>
+          <li><strong>Dr. Aleksandr Kogan (นักวิจัย):</strong> รับผิดชอบในการส่ง data ที่เก็บผ่าน research app ให้ Cambridge Analytica โดยตรง ผิด Facebook ToS</li>
+          <li><strong>ผู้ใช้ที่ติดตั้ง App:</strong> รับผิดชอบในระดับต่ำ — consent ไม่ชัดเจน permission language ซับซ้อน ไม่อาจคาดหวังว่าผู้ใช้ทั่วไปจะเข้าใจผลกระทบ</li>
+          <li><strong>บทเรียน Platform Design:</strong> Platform มีหน้าที่ออกแบบ consent mechanism ให้ชัดเจน และ enforce กับ third-party ที่ใช้ API</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q4: "ฉันไม่มีอะไรซ่อน ก็ไม่ต้องกังวล Privacy" — โต้แย้งข้อกล่าวอ้างนี้ด้วยข้อเท็จจริงและตัวอย่างที่เป็นรูปธรรม</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>ข้อโต้แย้งที่ 1 — Context Collapse:</strong> ข้อมูลที่ "ไม่เป็นไร" ในบริบทหนึ่ง อาจเป็นอันตรายในบริบทอื่น เช่น รูปถ่ายวันหยุดบน social media → บอก insurer ว่าเราไม่ได้ป่วยตามที่อ้าง → ถูกปฏิเสธประกัน</li>
+          <li><strong>ข้อโต้แย้งที่ 2 — Data Aggregation:</strong> แต่ละ data point เล็กน้อย แต่รวมกันสร้าง profile ที่ละเอียดมาก: ที่อยู่ + เวลา + นิสัย + รายได้ + สุขภาพ = identity theft risk สูง</li>
+          <li><strong>ข้อโต้แย้งที่ 3 — Power Asymmetry:</strong> Privacy ไม่ใช่แค่เรื่องของคุณคนเดียว แต่เป็นเรื่องของ power balance ระหว่างบุคคลกับรัฐ/บริษัท ถ้าทุกคนถูก monitor ตลอด ความสามารถในการ dissent หรือเห็นต่างจะลดลง</li>
+          <li><strong>ข้อโต้แย้งที่ 4 — Future Risk:</strong> data ที่ไม่เป็นอันตรายวันนี้ อาจเป็นอันตรายในอนาคต เช่น ข้อมูล DNA ที่แชร์วันนี้ อาจถูกใช้ตัดสินประกันสุขภาพในอนาคต</li>
+          <li><strong>สรุป:</strong> "Nothing to hide" เป็น false dichotomy — Privacy ไม่ใช่สิทธิของคนมีความลับ แต่เป็น fundamental right ของทุกคน ที่ปกป้องเสรีภาพในระยะยาว</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q5: Surveillance Capitalism คืออะไร? อธิบายว่ามันคุกคาม Democracy ได้อย่างไร พร้อมยกตัวอย่างจากเหตุการณ์จริง</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>คำนิยาม:</strong> Shoshana Zuboff นิยามว่าเป็นโมเดลเศรษฐกิจที่ใช้ behavioral data ของมนุษย์เป็น "raw material" เพื่อผลิต "behavioral predictions" ขายให้ advertiser ตัวอย่างคือ Google, Facebook ที่ได้กำไรส่วนใหญ่จากโฆษณา personalized</li>
+          <li><strong>กลไกคุกคาม Democracy:</strong>
+            <ul>
+              <li>Micro-targeting — ส่ง political message ต่างกันแต่ละคน ทำให้ไม่มี shared reality</li>
+              <li>Filter Bubble — algorithm ส่งแต่ข้อมูลที่ reinforced ความเชื่อเดิม ทำให้ขาด critical thinking</li>
+              <li>Emotional Manipulation — content ที่สร้าง outrage/fear ได้ engagement มากกว่า truth</li>
+              <li>Voter Suppression — targeted ads ไม่ให้กลุ่มบางกลุ่มออกไปเลือกตั้ง</li>
+            </ul>
+          </li>
+          <li><strong>ตัวอย่างจริง:</strong> Cambridge Analytica ใช้ data จาก Facebook สร้าง psychographic profile ของผู้มีสิทธิ์เลือกตั้งในรัฐ swing states สหรัฐ ส่ง targeted political ads ต่างกันตาม personality type</li>
+          <li><strong>แนวทางแก้ไข:</strong> กฎหมาย (GDPR บังคับ consent ก่อน track), Digital Literacy (รู้ว่าตัวเองถูก target), Algorithmic Transparency (ผู้ใช้มีสิทธิรู้ว่า algorithm ทำงานอย่างไร)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q6: ข้อมูลชีวมิติ (Biometric Data) เช่น ลายนิ้วมือ Face ID — ถือเป็น Sensitive Data ไหม? และมีความเสี่ยงอะไรที่แตกต่างจาก password ธรรมดา?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>สถานะตาม PDPA:</strong> ใช่ — ข้อมูลชีวมิติอยู่ใน 8 ประเภทของ Sensitive Data ตาม PDPA มาตรา 26 ต้องได้ Explicit Consent และต้องมีมาตรการคุ้มครองเพิ่มพิเศษ</li>
+          <li><strong>ความเสี่ยงที่ต่างจาก password:</strong>
+            <ul>
+              <li>Password เปลี่ยนได้ — ถ้าถูกขโมยก็ reset ใหม่ แต่ลายนิ้วมือหรือ face ไม่สามารถ "เปลี่ยน" ได้ตลอดชีวิต</li>
+              <li>Biometric เป็น permanent identity marker — ถ้า database ถูก breach ผลกระทบเป็น permanent</li>
+              <li>สามารถเก็บได้ระยะไกลโดยไม่รู้ตัว — กล้องถ่ายหน้าในที่สาธารณะ fingerprint sensor บน surface</li>
+              <li>Cross-system tracking — fingerprint เดียวกันใช้ track ในหลายระบบพร้อมกัน</li>
+            </ul>
+          </li>
+          <li><strong>แนวปฏิบัติที่ดี:</strong> Biometric ควรเก็บไว้ on-device เท่านั้น (เช่น Face ID บน iPhone ไม่ส่งขึ้น cloud), hash แบบ one-way ก่อน store, มี fallback mechanism ที่ไม่ใช่ biometric</li>
+          <li><strong>กรณีศึกษา:</strong> Clearview AI scrape รูปภาพจาก internet 3 พันล้านรูป สร้าง facial recognition database ขายให้ตำรวจ — ถูกสั่งปรับและห้ามในหลายประเทศ</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q7: ระบบ Health App ของบริษัทถูก Data Breach ข้อมูลสุขภาพผู้ใช้ 500,000 คนรั่วไหล — ในฐานะ IT Manager ต้องทำอะไรทันที และต้องแจ้งใครบ้างตาม PDPA?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>ขั้นตอนทันที (0-72 ชั่วโมง):</strong>
+            <ul>
+              <li>Contain — ปิดช่องโหว่, isolate ระบบที่ถูก compromise, หยุดการรั่วไหล</li>
+              <li>Assess — ประเมิน scope: ข้อมูลอะไรรั่ว, กี่คน, รั่วไปถึงใคร</li>
+              <li>Preserve evidence — backup logs ก่อน เพื่อ forensics</li>
+              <li>แจ้ง PDPC ภายใน 72 ชั่วโมง ตาม PDPA มาตรา 37(4) (กรณีมีความเสี่ยงสูง)</li>
+            </ul>
+          </li>
+          <li><strong>การแจ้งตาม PDPA:</strong>
+            <ul>
+              <li>แจ้ง PDPC (สำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล) โดยไม่ชักช้า</li>
+              <li>แจ้งเจ้าของข้อมูล (ผู้ใช้ 500,000 คน) โดยตรง เพราะ Health Data เป็น Sensitive Data ความเสี่ยงสูง</li>
+              <li>content ที่ต้องแจ้ง: เกิดอะไร, ข้อมูลอะไรรั่ว, ผลกระทบที่อาจเกิด, มาตรการที่บริษัทดำเนินการ, วิธีติดต่อขอข้อมูลเพิ่ม</li>
+            </ul>
+          </li>
+          <li><strong>ระยะยาว:</strong> ทำ Post-incident review, patch ช่องโหว่, upgrade security ตรวจสอบโดย third-party, อัปเดต Privacy Policy</li>
+          <li><strong>โทษ:</strong> ถ้าไม่แจ้งหรือแจ้งล่าช้า โทษทางปกครองสูงสุด 3 ล้านบาท, ถ้าเจตนาเปิดเผย Sensitive Data โทษอาญา จำคุก ≤ 1 ปี / ปรับ ≤ 1 ล้านบาท</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ===== UNIT 05 ===== -->
+<div id="u05">
+  <div class="unit-header">
+    <div class="unit-number">Unit 05</div>
+    <h2>Computer Crime — อาชญากรรมคอมพิวเตอร์</h2>
+    <p>9 ประเภท · Phishing/Smishing/Vishing · Hacker Types · แรงจูงใจ · กฎหมายคอมพิวเตอร์ไทย · Cybersecurity Defense</p>
+  </div>
+
+  <div class="teacher-box">
+    <div class="teacher-label">🎓 อาจารย์เปิดบทเรียน</div>
+    <p>ข่าวที่เห็นบ่อยในหน้า 1 สมัยนี้: "ระบบโรงพยาบาลถูก Ransomware" "คนถูกหลอก Call Center โอนเงิน 2 ล้าน" "Database รัฐบาลรั่ว 50 ล้าน record" — เหล่านี้คือ Computer Crime ในชีวิตจริง Unit นี้อาจารย์จะพาไปเข้าใจว่า อาชญากรรมคอมพิวเตอร์มีกี่ประเภท ใช้เทคนิคอะไร กฎหมายไทยว่าอย่างไร และที่สำคัญ — ในฐานะ IT professional คุณมีหน้าที่อะไรในการป้องกัน</p>
+    <p style="margin-top:0.5rem">จุดที่น่าสนใจ: Computer Crime ไม่ได้แค่เรื่อง "เทคนิค" แต่มีมิติจริยธรรมด้วย เช่น Hacker ที่พบช่องโหว่แต่ไม่ได้รับอนุญาตในการทดสอบ — ควรทำอย่างไร? เส้นแบ่งระหว่าง White Hat กับ Black Hat บางครั้งอยู่ที่ consent เพียงอย่างเดียว</p>
+  </div>
+
+  <section>
+    <h3>1. Computer Crime คืออะไร?</h3>
+    <div class="teacher-box">
+      <div class="teacher-label">🎓 อาจารย์อธิบาย: 2 มิติของ Computer Crime</div>
+      <p>ให้จำแบบนี้: คอมพิวเตอร์อาจเป็น <strong>"murder weapon"</strong> หรือ <strong>"murder victim"</strong> ก็ได้ เช่น ถ้าใช้คอมส่งอีเมลหลอกลวง คอมเป็น "อาวุธ" แต่ถ้า hacker เจาะเข้า server ของคุณ server คุณเป็น "เหยื่อ" ความแตกต่างนี้สำคัญเพราะกฎหมายและมาตรการป้องกันต่างกัน</p>
+    </div>
+    <div class="card" style="margin-top:0.75rem">
+      <p>อาชญากรรมที่ใช้คอมพิวเตอร์หรือระบบสารสนเทศเป็น <strong style="color:#e879f9">เครื่องมือ</strong> หรือ <strong style="color:#e879f9">เป้าหมาย</strong> ในการก่ออาชญากรรม</p>
+      <div class="comparison" style="margin-top:0.75rem">
+        <div class="col">
+          <div class="col-header" style="background:rgba(220,38,38,0.2); color:#f87171">คอมฯ เป็นเครื่องมือ (Tool)</div>
+          <div class="col-body">
+            <ul>
+              <li>Online fraud — คอมส่ง fake invoice</li>
+              <li>Cyberbullying — คอมส่ง harass messages</li>
+              <li>Child exploitation — คอมส่ง/เก็บ CSAM</li>
+              <li>Phishing — คอมส่งอีเมลหลอก</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col">
+          <div class="col-header" style="background:rgba(245,158,11,0.2); color:#fcd34d">คอมฯ เป็นเป้าหมาย (Target)</div>
+          <div class="col-body">
+            <ul>
+              <li>Hacking — เจาะ server</li>
+              <li>DDoS attack — ทำ server ล่ม</li>
+              <li>Ransomware — ล็อก file เรียกค่าไถ่</li>
+              <li>Data Theft — ขโมย database</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>2. ประเภทอาชญากรรมคอมพิวเตอร์ 9 ชนิด</h3>
+    <div class="teacher-box">
+      <div class="teacher-label">🎓 อาจารย์อธิบาย: จำ 9 ประเภทยังไง?</div>
+      <p>แบ่งเป็น 3 กลุ่ม: (1) <strong>โจมตีระบบ</strong> — Hacking, Malware, DDoS (2) <strong>โจมตีคน</strong> — Phishing, Identity Theft, Cyberbullying, Online Fraud (3) <strong>โจมตีทรัพย์สินทางปัญญา/สังคม</strong> — IP Crime, Hacktivism</p>
+    </div>
+    <div class="grid-3" style="margin-top:0.75rem">
+      <div class="card">
+        <h4>1. Hacking</h4>
+        <p>เจาะระบบโดยไม่ได้รับอนุญาต เข้าถึง data หรือควบคุมระบบ</p>
+        <p style="color:#9ca3af;font-size:0.8rem">เช่น เจาะ database รัฐบาล, ขโมย source code บริษัท</p>
+      </div>
+      <div class="card">
+        <h4>2. Malware</h4>
+        <p>ซอฟต์แวร์ประสงค์ร้าย: Virus, Worm, Trojan, Ransomware, Spyware</p>
+        <p style="color:#9ca3af;font-size:0.8rem">Ransomware ล็อก file เรียกค่าไถ่เป็น Bitcoin</p>
+      </div>
+      <div class="card">
+        <h4>3. Phishing / Social Engineering</h4>
+        <p>หลอกลวงให้เปิดเผยข้อมูลส่วนตัวผ่านอีเมล/โทรศัพท์/SMS</p>
+        <p style="color:#9ca3af;font-size:0.8rem">โจมตี "คน" ไม่ใช่ระบบ — weakest link คือมนุษย์</p>
+      </div>
+      <div class="card">
+        <h4>4. DDoS Attack</h4>
+        <p>ส่ง traffic จำนวนมากจาก botnet เพื่อทำให้ระบบล่ม</p>
+        <p style="color:#9ca3af;font-size:0.8rem">Distributed = ใช้เครื่อง zombie หลายพันเครื่องพร้อมกัน</p>
+      </div>
+      <div class="card">
+        <h4>5. Identity Theft</h4>
+        <p>ขโมยข้อมูลบุคคลเพื่อใช้ในทางมิชอบ เช่น เปิดบัตรเครดิต กู้เงิน</p>
+        <p style="color:#9ca3af;font-size:0.8rem">ใช้ข้อมูลจาก Data Breach หรือ Phishing</p>
+      </div>
+      <div class="card">
+        <h4>6. Cyberbullying</h4>
+        <p>การข่มขู่ คุกคาม หรือรังแกผ่านช่องทางดิจิทัล</p>
+        <p style="color:#9ca3af;font-size:0.8rem">โทษตามกฎหมายอาญาไทย + พ.ร.บ.คอมพิวเตอร์</p>
+      </div>
+      <div class="card">
+        <h4>7. Online Fraud</h4>
+        <p>การฉ้อโกงออนไลน์ เช่น ขายสินค้าไม่จริง Romance scam</p>
+        <p style="color:#9ca3af;font-size:0.8rem">Romance scam: แกล้งทำเป็นคู่รัก หลอกให้โอนเงิน</p>
+      </div>
+      <div class="card">
+        <h4>8. Intellectual Property Crime</h4>
+        <p>ละเมิดลิขสิทธิ์ Piracy Software/Music/Video</p>
+        <p style="color:#9ca3af;font-size:0.8rem">Software piracy สูญเสียรายได้ billion dollar ต่อปี</p>
+      </div>
+      <div class="card">
+        <h4>9. Hacktivism</h4>
+        <p>ใช้ทักษะ Hacking เพื่อเป้าหมายทางการเมือง/สังคม</p>
+        <p style="color:#9ca3af;font-size:0.8rem">Anonymous, WikiLeaks — ถูกกฎหมายแต่อาจถูกจริยธรรม?</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>3. Phishing / Smishing / Vishing / Spear Phishing</h3>
+    <div class="teacher-box">
+      <div class="teacher-label">🎓 อาจารย์อธิบาย: ทำไม Phishing ยังได้ผลในยุค AI?</div>
+      <p>เพราะ Social Engineering โจมตี "สมองมนุษย์" ไม่ใช่ระบบ — ใช้จิตวิทยา: <strong>Urgency</strong> (ด่วน! บัญชีจะถูกระงับ), <strong>Authority</strong> (ธนาคาร/ตำรวจโทรมา), <strong>Fear</strong> (คุณถูกพัวพันคดี), <strong>Curiosity</strong> (มีพัสดุรอรับ) คนฉลาดก็ตกได้ถ้า trigger ตรงกับ cognitive bias ในขณะนั้น</p>
+    </div>
+    <div class="table-wrap" style="margin-top:0.75rem">
+      <table>
+        <tr><th>ประเภท</th><th>ช่องทาง</th><th>เทคนิคจิตวิทยา</th><th>ตัวอย่างในไทย</th></tr>
+        <tr>
+          <td><span class="badge badge-red">Phishing</span></td>
+          <td>อีเมล</td>
+          <td>Authority + Link ปลอม domain คล้าย</td>
+          <td>อีเมลจาก "KBank" domain kbank-secure.com ให้กรอก OTP</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">Smishing</span></td>
+          <td>SMS</td>
+          <td>Urgency + Fear + Link สั้น bit.ly</td>
+          <td>"พัสดุของคุณติดอยู่ที่ศุลกากร กดชำระเงิน 50 บาท"</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-purple">Vishing</span></td>
+          <td>โทรศัพท์</td>
+          <td>Authority (ตำรวจ/DSI) + Fear + Isolation</td>
+          <td>"คุณถูกพัวพันคดีฟอกเงิน อย่าบอกใคร โอนเงินค้ำประกัน"</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-blue">Spear Phishing</span></td>
+          <td>อีเมล</td>
+          <td>เจาะจงบุคคล ใช้ข้อมูลส่วนตัว (LinkedIn/Facebook)</td>
+          <td>อีเมลถึง CFO "จาก CEO" ให้โอนเงิน urgent ก่อน meeting</td>
+        </tr>
+        <tr>
+          <td><span class="badge" style="background:rgba(16,185,129,0.2);color:#34d399">Whaling</span></td>
+          <td>อีเมล</td>
+          <td>Spear Phishing เจาะ C-Level โดยเฉพาะ</td>
+          <td>แอบอ้างเป็นนักลงทุน CEO หลอก CEO บริษัทอื่นโอนเงิน</td>
+        </tr>
+      </table>
+    </div>
+    <div class="memory-box" style="margin-top:0.75rem;padding:0.75rem 1rem;border-radius:0.5rem">
+      <strong>จำง่าย:</strong> Ph = Phone-like (email), Sm = SMS, V = Voice (voice/phone) — ช่องทางต่างกัน แต่เทคนิคจิตวิทยาเหมือนกัน
+    </div>
+  </section>
+
+  <section>
+    <h3>4. Hacker Types — White Hat, Grey Hat, Black Hat</h3>
+    <div class="teacher-box">
+      <div class="teacher-label">🎓 อาจารย์อธิบาย: เส้นแบ่งอยู่ที่ Consent</div>
+      <p>คำถามคือ: ถ้า skill เหมือนกัน เทคนิคเหมือนกัน — อะไรทำให้ hacker คนหนึ่งเป็น "พระเอก" และอีกคนเป็น "ผู้ร้าย"? คำตอบคือ <strong>Permission/Consent</strong> White Hat ทำเหมือนกันทุกอย่าง แต่ได้รับอนุญาตก่อน นี่คือบทเรียนสำคัญ: จริยธรรม IT ส่วนหนึ่งอยู่ที่การขอ permission ก่อนลงมือ</p>
+    </div>
+    <div class="table-wrap" style="margin-top:0.75rem">
+      <table>
+        <tr><th>ประเภท</th><th>ลักษณะ</th><th>กฎหมาย</th><th>จริยธรรม</th><th>ตัวอย่าง</th></tr>
+        <tr>
+          <td><span class="badge" style="background:rgba(16,185,129,0.2);color:#34d399">White Hat</span></td>
+          <td>Ethical hacker มี permission</td>
+          <td style="color:#34d399">✅ ถูกกฎหมาย</td>
+          <td style="color:#34d399">✅ ถูกจริยธรรม</td>
+          <td>Pentesters, Bug Bounty hunters</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-red">Black Hat</span></td>
+          <td>Malicious hacker ไม่มี permission</td>
+          <td style="color:#f87171">❌ ผิดกฎหมาย</td>
+          <td style="color:#f87171">❌ ผิดจริยธรรม</td>
+          <td>Ransomware groups, Data thieves</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">Grey Hat</span></td>
+          <td>ไม่มี permission แต่ไม่ได้มีเจตนาร้าย</td>
+          <td style="color:#f87171">❌ ผิดกฎหมาย</td>
+          <td style="color:#fcd34d">⚠️ เป็นที่ถกเถียง</td>
+          <td>พบ bug แล้วแจ้ง แต่ทดสอบโดยไม่ได้รับ consent</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-purple">Hacktivist</span></td>
+          <td>เจาะระบบเพื่อเป้าหมายทางการเมือง/สังคม</td>
+          <td style="color:#f87171">❌ ผิดกฎหมาย</td>
+          <td style="color:#fcd34d">⚠️ แล้วแต่บริบท</td>
+          <td>Anonymous, WikiLeaks support ops</td>
+        </tr>
+      </table>
+    </div>
+    <div class="ex-box" style="padding:0.75rem 1rem;border-radius:0.5rem;margin-top:0.75rem">
+      <strong>Responsible Disclosure (Best Practice Grey Hat):</strong> พบ vulnerability → แจ้งบริษัทก่อน → ให้เวลา 90 วันแก้ไข → ถ้าไม่แก้ ค่อยเปิดเผยต่อสาธารณะ (Coordinated Vulnerability Disclosure)
+    </div>
+  </section>
+
+  <section>
+    <h3>5. แรงจูงใจของ Hackers (MEECES)</h3>
+    <div class="grid-3">
+      <div class="card">
+        <h4>💰 Money (การเงิน)</h4>
+        <p>แรงจูงใจที่พบบ่อยที่สุด: Ransomware, ขโมย Credit Card, ขาย Data ใน Dark Web</p>
+      </div>
+      <div class="card">
+        <h4>🎯 Ego (อัตตา)</h4>
+        <p>ต้องการพิสูจน์ตัวเอง อยากโชว์ทักษะ Script kiddies ใช้ tool สำเร็จรูป</p>
+      </div>
+      <div class="card">
+        <h4>🚀 Entertainment (ความบันเทิง)</h4>
+        <p>ทำเพราะสนุก ท้าทาย อยากรู้ว่าเจาะได้ไหม ไม่ได้หวังผลประโยชน์</p>
+      </div>
+      <div class="card">
+        <h4>🔍 Cause (อุดมการณ์)</h4>
+        <p>Hacktivism — ต่อต้านรัฐบาล เปิดโปงการทุจริต เชื่อว่าตัวเองทำเพื่อความยุติธรรม</p>
+      </div>
+      <div class="card">
+        <h4>🕵️ Espionage (จารกรรม)</h4>
+        <p>รัฐบาลต่างชาติ (APT groups) หรือคู่แข่งทางธุรกิจ ขโมยความลับรัฐ/บริษัท</p>
+      </div>
+      <div class="card">
+        <h4>😤 Status/Revenge (แก้แค้น)</h4>
+        <p>อดีตพนักงานที่โกรธ หรือต้องการ notoriety ในวงการ underground</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>6. กฎหมายคอมพิวเตอร์ไทย</h3>
+    <div class="teacher-box">
+      <div class="teacher-label">🎓 อาจารย์อธิบาย: รู้กฎหมายไว้ป้องกันตัวเอง</div>
+      <p>ในฐานะ IT professional คุณต้องรู้ว่าอะไรผิดกฎหมาย เพราะ "ไม่รู้กฎหมาย" ไม่ใช่ข้ออ้างในศาล ตัวอย่างที่เห็นบ่อย: นักศึกษา IT ทดสอบ security ของเว็บบริษัทโดยไม่ได้รับอนุญาต → ผิดกฎหมาย แม้จะตั้งใจดีก็ตาม หรือส่งต่อ URL ที่มีเนื้อหาผิดกฎหมาย → ผู้ส่งต่อก็อาจมีความผิดด้วย</p>
+    </div>
+    <div class="table-wrap" style="margin-top:0.75rem">
+      <table>
+        <tr><th>การกระทำ</th><th>พ.ร.บ. ปี 2550</th><th>พ.ร.บ. ปี 2560 (แก้ไข)</th></tr>
+        <tr>
+          <td>เข้าระบบโดยไม่ได้รับอนุญาต</td>
+          <td>จำคุก ≤ 6 เดือน / ปรับ ≤ 10,000 บาท</td>
+          <td>โทษเดิม + เพิ่มบทลงโทษสำหรับระบบสำคัญ</td>
+        </tr>
+        <tr>
+          <td>ดักจับข้อมูล (Intercept)</td>
+          <td>จำคุก ≤ 3 ปี / ปรับ ≤ 60,000 บาท</td>
+          <td>โทษเดิม</td>
+        </tr>
+        <tr>
+          <td>ทำให้ระบบเสียหาย (Malware/DDoS)</td>
+          <td>จำคุก ≤ 5 ปี / ปรับ ≤ 100,000 บาท</td>
+          <td>เพิ่มบทลงโทษถ้ากระทบโครงสร้างพื้นฐาน</td>
+        </tr>
+        <tr>
+          <td>เผยแพร่เนื้อหาลามก/ความมั่นคง</td>
+          <td>จำคุก ≤ 5 ปี</td>
+          <td>Platform/ISP ที่รู้แต่ไม่จัดการก็มีความผิด</td>
+        </tr>
+        <tr>
+          <td>ส่งต่อ URL/ข้อมูลที่ผิดกฎหมาย</td>
+          <td>จำคุก ≤ 5 ปี (ถ้ารู้ว่าผิดกฎหมาย)</td>
+          <td>เพิ่มอำนาจปิด URL โดยคำสั่งศาล/รัฐมนตรี</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <div class="exam-section">
+    <div class="exam-title">📝 ข้อสอบปลายเปิด Unit 05</div>
+
+    <div class="exam-q">
+      <div class="q">Q1: Hacktivism ถือว่าเป็น "การกระทำที่ถูกต้องทางจริยธรรม" หรือไม่? วิเคราะห์จากมุมมองที่แตกต่างกันอย่างน้อย 2 มุม พร้อมยกตัวอย่างกรณีจริง</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>มุมที่สนับสนุน (Civil Disobedience ดิจิทัล):</strong>
+            <ul>
+              <li>ประวัติศาสตร์มี Civil Disobedience ที่ถูกมองว่าชอบธรรม เช่น ต้านฝ่ายนาซี ต้าน Apartheid — Hacktivism อาจเป็นรูปแบบดิจิทัลของสิ่งนั้น</li>
+              <li>เมื่อช่องทางกฎหมายปกติใช้ไม่ได้ (รัฐบาลเผด็จการ, ทุจริตเต็มระบบ) Hacktivism อาจเป็นทางเลือกสุดท้าย</li>
+              <li>ตัวอย่าง: Anonymous โจมตีเว็บ ISIS เพื่อหยุดการเผยแพร่ propaganda หลังเหตุการณ์ Paris attack 2015</li>
+            </ul>
+          </li>
+          <li><strong>มุมที่คัดค้าน (Rule of Law):</strong>
+            <ul>
+              <li>ในระบอบประชาธิปไตย ไม่มีบุคคลใดมีสิทธิตัดสินใจแต่เพียงผู้เดียวว่าเป้าหมายสมควรถูกโจมตี</li>
+              <li>ผลข้างเคียง: DDoS ต่อเว็บรัฐบาลอาจกระทบบริการสาธารณะที่คนทั่วไปต้องการ</li>
+              <li>เปิดช่อง: ถ้า Hacktivism ยอมรับได้ กลุ่มสุดโต่งก็อ้างอุดมการณ์ได้เช่นกัน</li>
+            </ul>
+          </li>
+          <li><strong>สรุปเชิงวิเคราะห์:</strong> ผิดกฎหมายเสมอ แต่ความถูก-ผิดทางจริยธรรมขึ้นอยู่กับ 3 ปัจจัย: (1) เป้าหมายชอบธรรมไหม? (2) มีผลกระทบต่อคนบริสุทธิ์ไหม? (3) ใช้วิธีที่ถูกกฎหมายอื่นแล้วหรือยัง?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q2: อธิบายความแตกต่างระหว่าง White Hat, Grey Hat, Black Hat และ Hacktivist ในมิติของกฎหมายและจริยธรรม พร้อมอธิบาย "Responsible Disclosure" ว่าเหมาะสมที่สุดอย่างไร</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>White Hat:</strong> Ethical hacker — ได้รับ written permission ก่อนทดสอบ ทำ Penetration Testing ตาม Scope ที่ตกลงกัน ถูกทั้งกฎหมายและจริยธรรม</li>
+          <li><strong>Black Hat:</strong> เจาะโดยไม่ได้รับอนุญาต เพื่อประโยชน์ตัวเองหรือทำลาย ผิดทั้งกฎหมายและจริยธรรม</li>
+          <li><strong>Grey Hat:</strong> เจาะโดยไม่ได้รับอนุญาต แต่ไม่ได้มีเจตนาร้าย — แจ้งบริษัทหลังพบช่องโหว่ ผิดกฎหมาย แต่จริยธรรมยังถกเถียงได้</li>
+          <li><strong>Hacktivist:</strong> ผิดกฎหมาย จริยธรรมขึ้นอยู่กับบริบทและวัตถุประสงค์</li>
+          <li><strong>Responsible Disclosure:</strong> แนวปฏิบัติที่ Grey Hat ควรทำ: (1) แจ้งบริษัท privately ทันที (2) ให้เวลา 90 วัน (industry standard) (3) ถ้าบริษัทไม่แก้ไข ค่อยเปิดเผยต่อสาธารณะ (Full Disclosure) (4) บางบริษัทมี Bug Bounty program — ทำให้ถูกกฎหมายและได้เงินรางวัลด้วย</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q3: องค์กรควรป้องกัน Social Engineering Attacks (Phishing/Vishing/Smishing) อย่างไร? เพียงแค่ Technology เพียงพอไหม? อธิบายแนวคิด Defense in Depth</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>ทำไม Technology อย่างเดียวไม่พอ:</strong> Social Engineering โจมตี cognitive bias ของมนุษย์ — Urgency, Authority, Fear ไม่มี firewall ใดที่กรองความกลัวหรือความเร่งด่วนที่คนรู้สึกได้</li>
+          <li><strong>Defense in Depth — 3 ชั้น:</strong>
+            <ul>
+              <li>Technology: Email filtering (SPF/DKIM/DMARC), MFA บังคับทุก account, Anti-phishing browser extension, Sandbox เปิด attachment ในสภาพแวดล้อมแยก</li>
+              <li>People: Training ประจำปี + Simulated phishing tests (ส่ง fake phishing email แล้วดูว่าใครหลง) + Security awareness culture</li>
+              <li>Process: Policy ห้ามโอนเงินผ่าน email อย่างเดียว (ต้องโทรยืนยัน), "No-blame" culture ถ้าใครตกหลุม phishing → รายงานได้โดยไม่ถูกลงโทษ, Incident Response Plan</li>
+            </ul>
+          </li>
+          <li><strong>สรุป:</strong> Weakest link คือมนุษย์ — แต่ไม่ได้แปลว่า "탓ความผิดคน" แต่ต้องออกแบบระบบให้รองรับความผิดพลาดของมนุษย์ (Human Error Tolerant Design)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q4: โรงพยาบาลแห่งหนึ่งถูก Ransomware โจมตี ระบบ EMR (Electronic Medical Record) ล็อกทั้งหมด เรียกค่าไถ่ 50 Bitcoin — ควรจ่ายค่าไถ่ไหม? วิเคราะห์จากมิติจริยธรรมและความปลอดภัย</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>ข้อเท็จจริงที่ต้องรู้:</strong> การจ่ายค่าไถ่ไม่รับประกันว่าจะได้ key ที่ใช้งานได้จริง (สถิติ: ~50% ได้ข้อมูลคืนไม่ครบ) + อาจถูกโจมตีซ้ำเพราะรู้ว่าจ่าย + เงินไปหนุนอาชญากรรม</li>
+          <li><strong>ฝั่งที่ควรจ่าย:</strong> ชีวิตผู้ป่วยตกอยู่ในความเสี่ยง — ถ้าไม่สามารถเข้าถึงประวัติยาหรือประวัติแพ้ยา อาจเกิดผลร้ายแรง ในบางกรณีชีวิตอาจสำคัญกว่าหลักการ</li>
+          <li><strong>ฝั่งที่ไม่ควรจ่าย:</strong> จ่ายแล้วเป็น precedent ให้โจมตีองค์กรสาธารณสุขต่อไป, FBI/INTERPOL แนะนำไม่ให้จ่าย, ควรมี Backup system ที่ทำให้ recover ได้โดยไม่ต้องจ่าย</li>
+          <li><strong>แนวทางที่ถูกต้อง:</strong>
+            <ul>
+              <li>ก่อนเกิด: Offline backup ทดสอบสม่ำเสมอ, Network segmentation, MFA</li>
+              <li>ขณะเกิด: Isolate ระบบที่ติด, Activate Incident Response Plan, แจ้ง CERT-TH และตำรวจ</li>
+              <li>การตัดสินใจจ่าย/ไม่จ่าย: ให้ผู้บริหารระดับสูง + legal + cybersecurity experts ตัดสินร่วมกัน</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q5: วิเคราะห์ "Call Center Scam" ที่ระบาดในไทย — ใช้เทคนิค Social Engineering อย่างไร? และมาตรการทางกฎหมายไทยจัดการอย่างไร?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>เทคนิค Social Engineering ที่ใช้:</strong>
+            <ul>
+              <li>Authority: แอบอ้างเป็นตำรวจ DSI ธนาคาร NACC</li>
+              <li>Fear: "คุณถูกพัวพันคดีฟอกเงิน จะถูกจับ"</li>
+              <li>Isolation: "อย่าบอกใครเด็ดขาด ไม่งั้นคดีจะซับซ้อน" — ป้องกันไม่ให้เหยื่อปรึกษาคนอื่น</li>
+              <li>Urgency: "ต้องโอนเงินค้ำประกันภายใน 1 ชั่วโมง"</li>
+              <li>Vishing + เทคโนโลยี: ใช้ VoIP spoofing ทำให้เบอร์โทรขึ้นเหมือนธนาคาร/หน่วยงานราชการ</li>
+            </ul>
+          </li>
+          <li><strong>มาตรการกฎหมายไทย:</strong>
+            <ul>
+              <li>พ.ร.บ. การกระทำผิดคอมพิวเตอร์ 2550/2560 — โทษฐาน Online Fraud จำคุก ≤ 5 ปี</li>
+              <li>พ.ร.ก. มาตรการป้องกันและปราบปราม ปี 2566 — ให้ธนาคารระงับบัญชีต้องสงสัยได้ทันที</li>
+              <li>ระบบ NBTC ตรวจจับ SIM Swap และ Number Spoofing</li>
+            </ul>
+          </li>
+          <li><strong>การป้องกันส่วนบุคคล:</strong> "ตั้งสติก่อนโอน" — ตำรวจจริงไม่โทรให้โอนเงิน, โทรกลับเบอร์ official ยืนยัน, ปรึกษาคนใกล้ชิดก่อนเสมอ</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q6: ในฐานะ IT professional คุณพบว่าระบบของบริษัทมีช่องโหว่ด้านความปลอดภัยร้ายแรง แต่ผู้บริหารไม่สนใจแก้ไขเพราะ "งบไม่พอ" คุณควรทำอย่างไร? วิเคราะห์จากมุมจริยธรรม</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>ขั้นตอนที่ถูกต้อง:</strong>
+            <ul>
+              <li>Document ช่องโหว่และความเสี่ยงเป็นลายลักษณ์อักษร พร้อม quantify ผลกระทบ (เช่น ถ้าเกิด breach จะเสียหาย X ล้านบาท)</li>
+              <li>Report ตาม chain of command — ผู้บริหาร → Board → CISO</li>
+              <li>เสนอ risk mitigation options หลายแบบ (ทั้ง quick fix ราคาถูกและ full fix)</li>
+            </ul>
+          </li>
+          <li><strong>ถ้าผู้บริหารยังเพิกเฉย:</strong>
+            <ul>
+              <li>ถ้าบริษัทอยู่ในอุตสาหกรรมที่ regulated (เช่น ธนาคาร โรงพยาบาล) มีหน้าที่แจ้งหน่วยงานกำกับดูแล</li>
+              <li>Whistleblowing — เปิดเผยต่อสาธารณะ เป็นตัวเลือกสุดท้ายที่มี legal protection บางส่วน</li>
+              <li>ถ้าไม่อยากรับผิดร่วม อาจต้องลาออก</li>
+            </ul>
+          </li>
+          <li><strong>หลักจริยธรรม IT:</strong> ACM Code of Ethics กำหนดว่า IT professionals ต้อง "avoid harm" — ถ้ารู้ว่าระบบมีช่องโหว่และเงียบ ก็มีส่วนร่วมในความเสียหายที่อาจเกิดขึ้น</li>
+          <li><strong>สิ่งที่ไม่ควรทำ:</strong> "ทดสอบ" ช่องโหว่โดยพิสูจน์จริงโดยไม่ได้รับอนุญาต — แม้ตั้งใจดีก็อาจผิดกฎหมาย</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q7: เปรียบเทียบ พ.ร.บ. คอมพิวเตอร์ 2550 และ 2560 — มีการเปลี่ยนแปลงอะไรสำคัญ? และการที่ ISP/Platform รู้แต่ไม่จัดการเนื้อหาผิดกฎหมาย มีความรับผิดอย่างไร?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>พ.ร.บ. 2550 (ฉบับเดิม):</strong> เน้นการกระทำของ "บุคคล" ที่โจมตีระบบหรือเผยแพร่เนื้อหาผิดกฎหมาย Platform/ISP ยังไม่ชัดเจนเรื่องความรับผิด</li>
+          <li><strong>พ.ร.บ. 2560 (ฉบับแก้ไข) — การเปลี่ยนแปลงสำคัญ:</strong>
+            <ul>
+              <li>ขยายความรับผิดของ Platform/ISP: ถ้ารู้หรือควรรู้ว่ามีเนื้อหาผิดกฎหมาย แต่ไม่ดำเนินการ → มีความผิด</li>
+              <li>เพิ่มอำนาจรัฐในการสั่งปิด URL โดยคำสั่งศาล หรือรัฐมนตรีในกรณีเร่งด่วน</li>
+              <li>เพิ่ม Single Gateway concept สำหรับการ filter เนื้อหา</li>
+              <li>บทลงโทษหนักขึ้นสำหรับการโจมตีโครงสร้างพื้นฐานสำคัญ (Critical Infrastructure)</li>
+            </ul>
+          </li>
+          <li><strong>ความรับผิดของ Platform:</strong> แนวคิด "notice and takedown" — ถ้าได้รับแจ้ง (notice) แล้วไม่ลบ (takedown) ภายในเวลาที่กำหนด → Platform มีความผิดร่วม คล้าย DMCA ของสหรัฐ</li>
+          <li><strong>ข้อวิจารณ์:</strong> นักวิชาการบางส่วนเป็นห่วงว่ากฎหมายอาจถูกใช้จำกัดเสรีภาพในการแสดงออก — balance ระหว่าง Security กับ Freedom of Expression ยังเป็น tension สำคัญ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ===== UNIT 06 ===== -->
+<div id="u06">
+  <div class="unit-header">
+    <div class="unit-number">Unit 06</div>
+    <h2>Intellectual Property (1) — ลิขสิทธิ์ (Copyright)</h2>
+    <p>ทรัพย์สินทางปัญญา คืออะไร, ประเภท IP, ลิขสิทธิ์ละเอียด</p>
+  </div>
+
+  <section>
+    <h3>1. ทรัพย์สินทางปัญญา (Intellectual Property) คืออะไร?</h3>
+    <div class="card">
+      <h4>นิยาม</h4>
+      <p>สิ่งที่ <strong style="color:#e879f9">มองไม่เห็น จับต้องไม่ได้</strong> เกิดจากความคิดสร้างสรรค์ของมนุษย์ ได้รับการคุ้มครองตามกฎหมาย เช่น ผลงานศิลปะ สิ่งประดิษฐ์ เครื่องหมายทางการค้า</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h4>ต้องจดทะเบียน (Registered)</h4>
+        <ul class="styled">
+          <li>เครื่องหมายการค้า (Trademark)</li>
+          <li>สิทธิบัตร (Patent)</li>
+          <li>สิ่งบ่งชี้ทางภูมิศาสตร์ (GI)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>ไม่ต้องจดทะเบียน (Unregistered)</h4>
+        <ul class="styled">
+          <li>ลิขสิทธิ์ (Copyright) — เกิดทันทีเมื่อสร้าง</li>
+          <li>ความลับทางการค้า (Trade Secret)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>2. IP vs ทรัพย์สินทั่วไป — ต่างกัน 3 อย่าง</h3>
+    <div class="grid-3">
+      <div class="card">
+        <h4>1. Intangible</h4>
+        <p>ไม่มีตัวตนทางกายภาพ — ไม่สึกหรอ ไม่ถูกใช้แล้วหมด</p>
+      </div>
+      <div class="card">
+        <h4>2. Non-rivalrous</h4>
+        <p>ใช้พร้อมกันหลายคนได้ — คนหนึ่งใช้ คนอื่นก็ยังใช้ได้</p>
+      </div>
+      <div class="card">
+        <h4>3. Non-excludable ยาก</h4>
+        <p>กีดกันคนอื่นจากการใช้ยากกว่าทรัพย์สินปกติ — ต้องอาศัยกฎหมาย</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>3. ประเภท IP ทั้ง 5</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ประเภท</th><th>กฎหมาย</th><th>จดทะเบียน?</th><th>อายุคุ้มครอง</th></tr>
+        <tr><td>Copyright ลิขสิทธิ์</td><td>พรบ.ลิขสิทธิ์</td><td>ไม่ต้อง</td><td>ตลอดชีวิต + 50 ปี</td></tr>
+        <tr><td>Trademark เครื่องหมายการค้า</td><td>พรบ.เครื่องหมายการค้า</td><td>ต้อง</td><td>10 ปี (ต่ออายุได้)</td></tr>
+        <tr><td>Trade Secret ความลับทางการค้า</td><td>พรบ.ความลับทางการค้า</td><td>ไม่ต้อง</td><td>ตลอดไป (ถ้ายังเป็นความลับ)</td></tr>
+        <tr><td>Patent สิทธิบัตร</td><td>พรบ.สิทธิบัตร</td><td>ต้อง</td><td>6–20 ปี (แล้วแต่ประเภท)</td></tr>
+        <tr><td>GI สิ่งบ่งชี้ทางภูมิศาสตร์</td><td>พรบ.สิ่งบ่งชี้ทางภูมิศาสตร์</td><td>ต้อง</td><td>ตลอดไป (ถ้าใช้อยู่)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h3>4. Copyright — ละเอียด</h3>
+
+    <div class="card">
+      <h4>ลักษณะงานที่ได้รับลิขสิทธิ์ (3 เงื่อนไข)</h4>
+      <div class="grid-3">
+        <div class="highlight"><strong>Expression of Idea</strong><br>ต้องเป็นการแสดงออก ไม่ใช่แค่ความคิด (ความคิดไม่ได้รับลิขสิทธิ์)</div>
+        <div class="highlight"><strong>Originality</strong><br>ต้องเป็นงานสร้างสรรค์ มีความเป็นต้นฉบับ</div>
+        <div class="highlight"><strong>Non-illegal</strong><br>ต้องไม่ขัดต่อกฎหมาย ไม่ผิดศีลธรรม</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>ประเภทงานลิขสิทธิ์ 9 ประเภท</h4>
+      <ul class="styled">
+        <li>วรรณกรรม (ข้อเขียน โปรแกรมคอมพิวเตอร์)</li>
+        <li>นาฏกรรม (ท่าเต้น การแสดง)</li>
+        <li>ศิลปกรรม (ภาพวาด ภาพถ่าย สถาปัตยกรรม)</li>
+        <li>ดนตรีกรรม (ทำนอง คำร้อง)</li>
+        <li>โสตทัศนวัสดุ (VDO)</li>
+        <li>ภาพยนตร์</li>
+        <li>สิ่งบันทึกเสียง</li>
+        <li>งานแพร่เสียงแพร่ภาพ</li>
+        <li>งานอื่นๆ ในสาขาวรรณคดี วิทยาศาสตร์ หรือศิลปะ</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>สิ่งที่ไม่ได้รับลิขสิทธิ์</h4>
+      <ul class="styled">
+        <li>ความคิด แนวคิด ทฤษฎี วิธีการ</li>
+        <li>ข่าวประจำวัน เหตุการณ์ต่างๆ</li>
+        <li>รัฐธรรมนูญ กฎหมาย คำพิพากษา ระเบียบราชการ</li>
+        <li>คำแปล/รวบรวมสิ่งข้างต้น</li>
+      </ul>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>การได้มา (Acquisition)</h4>
+        <p>เกิดขึ้น <strong style="color:#e879f9">ทันทีที่สร้างสรรค์งาน</strong> ไม่ต้องจดทะเบียน ไม่ต้องแจ้งต่อใคร</p>
+        <ul class="styled" style="margin-top:0.5rem">
+          <li>งานของบุคคล: ผู้สร้างสรรค์</li>
+          <li>งานจ้างทำ: ผู้จ้าง (ถ้าไม่ระบุในสัญญา)</li>
+          <li>งานพนักงาน: ลูกจ้าง (แต่นายจ้างใช้ได้ตามวัตถุประสงค์ธุรกิจ)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>อายุคุ้มครอง</h4>
+        <ul class="styled">
+          <li>บุคคลธรรมดา: <strong style="color:#fcd34d">ตลอดชีวิต + 50 ปี</strong></li>
+          <li>นิรนาม/นามปากกา: <strong style="color:#fcd34d">50 ปี นับจากสร้าง</strong></li>
+          <li>นิติบุคคล: <strong style="color:#fcd34d">50 ปี นับจากสร้าง</strong></li>
+          <li>งานโสตทัศนวัสดุ/ภาพยนตร์: <strong style="color:#fcd34d">50 ปี นับจากสร้าง</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>5. สิทธิ์ของเจ้าของลิขสิทธิ์</h3>
+    <div class="comparison">
+      <div class="col">
+        <div class="col-header" style="background:rgba(124,58,237,0.3); color:#e9d5ff;">Economic Rights (สิทธิ์ทางเศรษฐกิจ)</div>
+        <div class="col-body">
+          <li>ทำซ้ำ (Reproduction)</li>
+          <li>ดัดแปลง (Adaptation)</li>
+          <li>เผยแพร่ต่อสาธารณะ (Communication)</li>
+          <li>ให้เช่าต้นฉบับ</li>
+          <li>โอนให้ผู้อื่น/อนุญาตให้ใช้ได้</li>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-header" style="background:rgba(192,38,211,0.25); color:#f0abfc;">Moral Rights (สิทธิ์ทางศีลธรรม)</div>
+        <div class="col-body">
+          <li>ระบุชื่อผู้สร้าง (Attribution)</li>
+          <li>ป้องกันการดัดแปลงที่เสื่อมเสียชื่อเสียง (Integrity)</li>
+          <li>โอนให้ผู้อื่นไม่ได้ — ติดกับผู้สร้างตลอด</li>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>6. การละเมิดลิขสิทธิ์ (Infringement)</h3>
+    <div class="grid-2">
+      <div class="card" style="border-left:3px solid #dc2626;">
+        <h4>Primary Infringement (ละเมิดโดยตรง)</h4>
+        <p>ทำเอง: ทำซ้ำ ดัดแปลง เผยแพร่ โดยไม่ได้รับอนุญาต</p>
+        <p style="margin-top:0.5rem; color:#f87171">ไม่ต้องรู้ว่าผิด ก็ผิดได้</p>
+      </div>
+      <div class="card" style="border-left:3px solid #f59e0b;">
+        <h4>Secondary Infringement (ละเมิดโดยอ้อม)</h4>
+        <p>ช่วยเหลือผู้ละเมิด: นำเข้า แจกจ่าย ขาย ครอบครองเพื่อจำหน่าย ซึ่งงานละเมิดลิขสิทธิ์</p>
+        <p style="margin-top:0.5rem; color:#fcd34d">ต้องรู้หรือควรรู้ว่าเป็นของละเมิด</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>7. ข้อยกเว้น — Fair Use / Fair Dealing</h3>
+    <div class="card">
+      <h4>ทำได้โดยไม่ถือว่าละเมิด (มาตรา 32)</h4>
+      <ul class="styled">
+        <li>วิจัย ศึกษา ส่วนตัว ไม่แสวงหากำไร</li>
+        <li>วิจารณ์ วิเคราะห์ รายงานข่าว — ต้องอ้างที่มา</li>
+        <li>การสอน ในสถานศึกษา</li>
+        <li>ให้บริการในห้องสมุด</li>
+        <li>ศาล/หน่วยงานราชการ</li>
+        <li>การใช้ที่จำเป็น ไม่กระทบต่อการใช้งานปกติของเจ้าของ</li>
+      </ul>
+    </div>
+    <div class="highlight">
+      <strong>4-Factor Test (อเมริกา):</strong> 1) วัตถุประสงค์การใช้ (เชิงพาณิชย์หรือไม่?), 2) ลักษณะงาน, 3) สัดส่วนที่ใช้, 4) ผลต่อตลาดของงานต้นฉบับ
+    </div>
+  </section>
+
+  <!-- EXAM U06 -->
+  <div class="exam-section">
+    <div class="exam-title">📝 ข้อเขียนออกสอบ — Unit 06</div>
+
+    <div class="exam-q">
+      <div class="q">Q1: จงอธิบายความแตกต่างระหว่างทรัพย์สินทางปัญญากับทรัพย์สินทั่วไป 3 ประการ</div>
+      <div class="a">ทรัพย์สินทางปัญญาแตกต่างจากทรัพย์สินทั่วไปใน 3 ด้าน:
+        <ul>
+          <li><strong>Intangible:</strong> ไม่มีตัวตนทางกายภาพ ไม่สึกหรอ ไม่สูญหายเมื่อใช้</li>
+          <li><strong>Non-rivalrous:</strong> หลายคนใช้พร้อมกันได้ — ต่างจากทรัพย์สินที่ใช้แล้วหมดไป</li>
+          <li><strong>ยากที่จะกีดกัน (Excludability):</strong> ต้องอาศัยกฎหมายเป็นกลไกปกป้อง เพราะป้องกันทางกายภาพยาก</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q2: ลิขสิทธิ์เกิดขึ้นได้อย่างไร และงานประเภทใดบ้างที่ได้รับความคุ้มครอง?</div>
+      <div class="a">ลิขสิทธิ์เกิดขึ้น<strong>ทันทีที่สร้างสรรค์งาน</strong> โดยไม่ต้องจดทะเบียน เงื่อนไข: งานต้องเป็น expression of idea (ไม่ใช่แค่ความคิด), มี originality, และไม่ขัดกฎหมาย งานที่คุ้มครอง 9 ประเภท: วรรณกรรม นาฏกรรม ศิลปกรรม ดนตรีกรรม โสตทัศนวัสดุ ภาพยนตร์ สิ่งบันทึกเสียง งานแพร่เสียงแพร่ภาพ และงานอื่นในสาขาวรรณคดี/วิทยาศาสตร์/ศิลปะ</div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q3: อธิบายความแตกต่างระหว่าง Primary Infringement กับ Secondary Infringement</div>
+      <div class="a">
+        <ul>
+          <li><strong>Primary Infringement:</strong> ละเมิดโดยตรง — ผู้กระทำทำซ้ำ ดัดแปลง หรือเผยแพร่งานโดยไม่ได้รับอนุญาต ไม่ต้องรู้ว่าผิดกฎหมายก็ผิดได้</li>
+          <li><strong>Secondary Infringement:</strong> ละเมิดโดยอ้อม — ช่วยเหลือผู้ละเมิด เช่น นำเข้า ขาย แจกจ่ายงานละเมิด ต้องรู้หรือควรรู้ว่าสิ่งนั้นเป็นงานละเมิดลิขสิทธิ์</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q4: Fair Use คืออะไร และมีเงื่อนไขอะไรบ้าง? ยกตัวอย่างสถานการณ์ที่เป็น Fair Use และที่ไม่ใช่</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Fair Use คืออะไร:</strong> ข้อยกเว้นทางกฎหมายที่อนุญาตให้ใช้งานลิขสิทธิ์ได้โดยไม่ถือว่าละเมิด เพื่อวัตถุประสงค์เฉพาะ</li>
+          <li><strong>กรณีที่เป็น Fair Use ตามกฎหมายไทย:</strong> วิจัยส่วนตัว, การศึกษาในสถาบัน (ไม่ใช่เชิงพาณิชย์), วิจารณ์/วิเคราะห์ (ต้องอ้างแหล่ง), รายงานข่าว, เก็บไว้ในห้องสมุด</li>
+          <li><strong>4 ปัจจัยพิจารณา (US Fair Use doctrine):</strong> (1) วัตถุประสงค์ — educational/non-profit ได้เปรียบ vs. commercial (2) ลักษณะงาน — factual ได้รับ protection น้อยกว่า creative (3) สัดส่วนที่ใช้ — ใช้น้อยที่สุดเท่าที่จำเป็น (4) ผลกระทบต่อตลาด — ถ้าทดแทนการซื้อต้นฉบับได้ = ไม่ใช่ Fair Use</li>
+          <li><strong>ตัวอย่าง Fair Use:</strong> นักศึกษา print บทความ 1 หน้าสำหรับทำ essay, อาจารย์สอนใช้รูปประกับคำอธิบาย</li>
+          <li><strong>ตัวอย่างไม่ใช่ Fair Use:</strong> copy หนังสือทั้งเล่มเพื่อแจกนักศึกษา (กระทบตลาด), upload เพลงบน YouTube เพื่อ monetize</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q5: Software Piracy คืออะไร และส่งผลกระทบต่อ ecosystem ของวงการ Software อย่างไร? ในฐานะ IT professional มีจุดยืนอย่างไร?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Software Piracy คืออะไร:</strong> การทำซ้ำ แจกจ่าย หรือใช้ซอฟต์แวร์โดยไม่ได้รับอนุญาตจากเจ้าของลิขสิทธิ์ รูปแบบ: ซื้อ 1 license ติด N เครื่อง, cracking serial number, download จาก torrent</li>
+          <li><strong>ผลกระทบต่อ ecosystem:</strong>
+            <ul>
+              <li>สูญเสียรายได้ — BSA ประเมินว่า piracy สูญเสีย $46 พันล้าน/ปี ทั่วโลก</li>
+              <li>ลด incentive ในการ innovate — ถ้าทำ software แล้วไม่ได้เงิน นักพัฒนาก็ไม่อยากพัฒนา</li>
+              <li>ความเสี่ยงด้านความปลอดภัย — pirated software มักมี malware แฝงอยู่</li>
+              <li>กระทบ SME developer มากกว่า Microsoft เพราะ margin น้อยกว่า</li>
+            </ul>
+          </li>
+          <li><strong>จุดยืน IT professional:</strong> ใช้ Licensed software เท่านั้น, ใช้ Open Source ที่ถูกต้อง (ต้องรู้ license terms เช่น GPL vs MIT vs Apache), ไม่นำ pirated software เข้าองค์กร</li>
+          <li><strong>ทางเลือก:</strong> Open Source (LibreOffice แทน MS Office), Freemium model, Education license ราคาถูก</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q6: บริษัท A จ้างโปรแกรมเมอร์ B พัฒนา software ระหว่างทำงาน B ใช้เวลานอกงานเขียน code ส่วนตัว — ลิขสิทธิ์ใน software ทั้งสองส่วนเป็นของใคร? อธิบายหลักกฎหมายและจุดสำคัญที่ต้องระวัง</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Software ที่ทำระหว่างจ้างงาน:</strong> กฎหมายไทย (พ.ร.บ. ลิขสิทธิ์ มาตรา 9) — งานที่สร้างในฐานะ "ลูกจ้าง" เป็นลิขสิทธิ์ของ "นายจ้าง" ยกเว้นตกลงเป็นอย่างอื่น</li>
+          <li><strong>Software ที่ทำนอกเวลางาน:</strong> โดยหลักเป็นของ B แต่มีเงื่อนไขสำคัญ:
+            <ul>
+              <li>ใช้ทรัพยากรของบริษัท (เครื่อง, เครือข่าย) → อาจเป็นของบริษัทได้</li>
+              <li>ถ้า scope ตรงกับงานหลัก บริษัทอาจอ้างสิทธิ์ได้</li>
+              <li>Employment contract อาจมีข้อ "IP Assignment" ครอบคลุมทุกงาน</li>
+            </ul>
+          </li>
+          <li><strong>คำแนะนำ:</strong> อ่าน Employment Contract ก่อนเซ็น โดยเฉพาะหมวด IP/Invention Assignment, ถ้าต้องการพัฒนา side project ขอเป็นลายลักษณ์อักษรจากนายจ้างก่อน</li>
+          <li><strong>กรณี Open Source:</strong> ต้องระวัง "Copyleft" license เช่น GPL — ถ้า incorporate GPL code ใน proprietary software ต้องเปิด source code ทั้งหมด</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q7: AI Generated Content (รูป/เพลง/บทความที่ AI สร้าง) มีลิขสิทธิ์หรือไม่? วิเคราะห์จากมุมกฎหมายไทย และประเด็นจริยธรรม</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>ตามกฎหมายปัจจุบัน:</strong> กฎหมายลิขสิทธิ์ทั้งไทยและสากลกำหนดว่าต้องมี "ผู้สร้างสรรค์ที่เป็นมนุษย์" — AI ไม่ใช่มนุษย์ จึงยังไม่ชัดเจนว่าใครเป็นเจ้าของ
+            <ul>
+              <li>US Copyright Office: ปฏิเสธ copyright สำหรับงานที่ AI สร้าง 100% (คดี Thaler v. Vidal)</li>
+              <li>ไทย: ยังไม่มีคำตัดสินชัดเจน</li>
+            </ul>
+          </li>
+          <li><strong>ใครอาจอ้างสิทธิ์:</strong> คนที่ prompt (เพราะสร้างสรรค์ prompt), บริษัทผู้พัฒนา AI, หรืออาจไม่มีเจ้าของ (Public Domain)</li>
+          <li><strong>ปัญหาจริยธรรม:</strong>
+            <ul>
+              <li>AI ฝึกด้วยงานลิขสิทธิ์ของศิลปินจริง โดยที่ศิลปินไม่ได้ consent → เป็นธรรมไหม?</li>
+              <li>ศิลปินถูกแย่งงาน → ผลกระทบต่อ livelihood</li>
+              <li>ความซื่อสัตย์ในการเปิดเผยว่า "งานนี้ AI สร้าง"</li>
+            </ul>
+          </li>
+          <li><strong>ข้อสรุป:</strong> กฎหมายยังตามไม่ทัน เทคโนโลยี — เป็น emerging issue ที่สำคัญมากในยุค Generative AI</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ===== UNIT 07 ===== -->
+<div id="u07">
+  <div class="unit-header">
+    <div class="unit-number">Unit 07</div>
+    <h2>Intellectual Property (2) — เครื่องหมายการค้า, ความลับทางการค้า, สิทธิบัตร, GI</h2>
+    <p>IP ที่เหลือ + บทลงโทษการละเมิด</p>
+  </div>
+
+  <section>
+    <h3>1. พรบ.ลิขสิทธิ์ ฉบับที่ 5 (พ.ศ. 2565) — สิ่งใหม่</h3>
+    <div class="card">
+      <ul class="styled">
+        <li>เพิ่มการคุ้มครอง <strong style="color:#e879f9">Technological Protection Measures (TPM)</strong> — ห้ามเจาะระบบป้องกันงานดิจิทัล</li>
+        <li>คุ้มครอง <strong style="color:#e879f9">Rights Management Information (RMI)</strong> — ห้ามลบ/แก้ไขข้อมูลระบุเจ้าของลิขสิทธิ์</li>
+        <li>เพิ่มโทษสำหรับการละเมิดออนไลน์</li>
+        <li>ISP ต้องรับผิดชอบถ้าไม่จัดการเมื่อได้รับแจ้ง (Notice and Takedown)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h3>2. เครื่องหมายการค้า (Trademark)</h3>
+    <div class="card">
+      <h4>4 ประเภท</h4>
+      <div class="grid-2">
+        <div>
+          <p><span class="badge badge-purple">Trademark</span> เครื่องหมายการค้า — สินค้า</p>
+          <p style="margin-top:0.5rem"><span class="badge badge-pink">Service Mark</span> เครื่องหมายบริการ — บริการ</p>
+        </div>
+        <div>
+          <p><span class="badge badge-gold">Certification Mark</span> เครื่องหมายรับรอง — รับรองมาตรฐาน</p>
+          <p style="margin-top:0.5rem"><span class="badge badge-blue">Collective Mark</span> เครื่องหมายร่วม — กลุ่ม/สมาคม</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>ลักษณะที่จดทะเบียนได้ (Distinctive)</h4>
+      <ul class="styled">
+        <li>มีลักษณะเฉพาะ แยกแยะสินค้าได้</li>
+        <li>ไม่เป็นชื่อสามัญ ชื่อเชิงพรรณนา</li>
+        <li>ไม่ขัดต่อความสงบเรียบร้อย ศีลธรรม</li>
+        <li>ไม่เหมือน/คล้ายกับเครื่องหมายที่จดแล้ว</li>
+      </ul>
+    </div>
+
+    <div class="highlight">
+      <strong>อายุคุ้มครอง:</strong> 10 ปี นับจากวันจดทะเบียน ต่ออายุได้ไม่จำกัดครั้ง (ครั้งละ 10 ปี) ดังนั้น Trademark คุ้มครองได้ <strong>ตลอดไป</strong> ถ้าต่ออายุ
+    </div>
+  </section>
+
+  <section>
+    <h3>3. ความลับทางการค้า (Trade Secret)</h3>
+    <div class="card">
+      <h4>เงื่อนไข 3 ข้อ ที่ต้องครบ</h4>
+      <ul class="styled">
+        <li><strong>เป็นความลับ</strong> — ไม่เปิดเผยต่อสาธารณะ</li>
+        <li><strong>มีมูลค่าเชิงพาณิชย์</strong> — เพราะเป็นความลับ</li>
+        <li><strong>มีมาตรการปกป้อง</strong> — เจ้าของใช้ความพยายามปกป้อง</li>
+      </ul>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h4>ตัวอย่าง</h4>
+        <ul class="styled">
+          <li>สูตรโค้ก (Coca-Cola)</li>
+          <li>Algorithm ของ Google</li>
+          <li>รายชื่อลูกค้า Database</li>
+          <li>กระบวนการผลิตพิเศษ</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>vs Patent</h4>
+        <ul class="styled">
+          <li>Trade Secret: ไม่ต้องเปิดเผย คุ้มครองตลอดไป</li>
+          <li>Patent: ต้องเปิดเผย คุ้มครองจำกัดเวลา</li>
+          <li>ถ้าคนอื่น Reverse Engineer ได้ — Trade Secret หมดสิทธิ์</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>4. สิทธิบัตร (Patent) — 3 ประเภท</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ประเภท</th><th>สิ่งที่คุ้มครอง</th><th>เงื่อนไข</th><th>อายุ</th></tr>
+        <tr>
+          <td><span class="badge badge-purple">Invention Patent</span><br>สิทธิบัตรการประดิษฐ์</td>
+          <td>กระบวนการ ผลิตภัณฑ์ สิ่งประดิษฐ์ใหม่</td>
+          <td>ใหม่ + มีขั้นการประดิษฐ์สูง + ใช้ประโยชน์ได้</td>
+          <td><strong style="color:#fcd34d">20 ปี</strong></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-pink">Design Patent</span><br>สิทธิบัตรการออกแบบผลิตภัณฑ์</td>
+          <td>รูปร่าง ลักษณะภายนอก การออกแบบ</td>
+          <td>ใหม่ + แตกต่างจากที่มีอยู่</td>
+          <td><strong style="color:#fcd34d">10 ปี</strong></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">Petty Patent</span><br>อนุสิทธิบัตร</td>
+          <td>สิ่งประดิษฐ์เล็กน้อย ปรับปรุงพัฒนา</td>
+          <td>ใหม่ + ใช้ประโยชน์ได้ (ไม่ต้องมีขั้นสูง)</td>
+          <td><strong style="color:#fcd34d">6 ปี (+3+3)</strong></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h4>สิ่งที่ขอสิทธิบัตรไม่ได้</h4>
+      <ul class="styled">
+        <li>การค้นพบทางวิทยาศาสตร์/คณิตศาสตร์ (กฎธรรมชาติ)</li>
+        <li>ทฤษฎีทางวิทยาศาสตร์</li>
+        <li>โปรแกรมคอมพิวเตอร์ (ไทย — แต่ USPTO อเมริกายอมรับบางส่วน)</li>
+        <li>วิธีวินิจฉัย รักษา ป้องกันโรค</li>
+        <li>สัตว์ พืช จุลชีพ (ยกเว้น GMO บางประเทศ)</li>
+        <li>สิ่งขัดต่อความสงบเรียบร้อย ศีลธรรม</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h3>5. สิ่งบ่งชี้ทางภูมิศาสตร์ (Geographical Indication — GI)</h3>
+    <div class="card">
+      <p>เครื่องหมายที่ระบุว่าสินค้ามาจากแหล่งภูมิศาสตร์เฉพาะ และคุณสมบัติ ชื่อเสียง หรือคุณลักษณะเกิดจากแหล่งนั้น</p>
+      <ul class="styled" style="margin-top:0.75rem">
+        <li>ข้าวหอมมะลิทุ่งกุลาร้องไห้</li>
+        <li>ส้มโอขาวแตงกวาชัยนาท</li>
+        <li>แชมเปญ (Champagne) — ฝรั่งเศส</li>
+        <li>ผ้าไหมไทย</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h3>6. บทลงโทษ — สรุปเปรียบเทียบ</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ประเภท IP</th><th>โทษทางแพ่ง</th><th>โทษทางอาญา</th></tr>
+        <tr>
+          <td>ลิขสิทธิ์</td>
+          <td>ค่าเสียหาย + ค่าใช้จ่ายศาล</td>
+          <td>จำคุก 6 เดือน – 4 ปี / ปรับ 1 แสน – 8 แสน หรือทั้งจำทั้งปรับ</td>
+        </tr>
+        <tr>
+          <td>เครื่องหมายการค้า</td>
+          <td>ค่าเสียหาย</td>
+          <td>จำคุกไม่เกิน 3 ปี / ปรับไม่เกิน 3 แสน</td>
+        </tr>
+        <tr>
+          <td>สิทธิบัตร</td>
+          <td>ค่าเสียหาย สั่งห้าม</td>
+          <td>จำคุกไม่เกิน 2 ปี / ปรับไม่เกิน 4 แสน</td>
+        </tr>
+        <tr>
+          <td>ความลับทางการค้า</td>
+          <td>ค่าเสียหาย สั่งห้ามใช้</td>
+          <td>จำคุกไม่เกิน 2 ปี / ปรับไม่เกิน 2 แสน</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- EXAM U07 -->
+  <div class="exam-section">
+    <div class="exam-title">📝 ข้อเขียนออกสอบ — Unit 07</div>
+
+    <div class="exam-q">
+      <div class="q">Q1: จงเปรียบเทียบสิทธิบัตร 3 ประเภท พร้อมระบุอายุคุ้มครองและเงื่อนไขหลัก</div>
+      <div class="a">
+        <ul>
+          <li><strong>Invention Patent (สิทธิบัตรการประดิษฐ์):</strong> คุ้มครองกระบวนการ/ผลิตภัณฑ์ใหม่ เงื่อนไข: ใหม่ + มีขั้นการประดิษฐ์สูง + ใช้ประโยชน์ได้ อายุ 20 ปี</li>
+          <li><strong>Design Patent (สิทธิบัตรการออกแบบ):</strong> คุ้มครองรูปลักษณ์ภายนอก เงื่อนไข: ใหม่ + แตกต่างจากที่มีอยู่ อายุ 10 ปี</li>
+          <li><strong>Petty Patent (อนุสิทธิบัตร):</strong> คุ้มครองสิ่งประดิษฐ์เล็กน้อย/ปรับปรุง เงื่อนไข: ใหม่ + ใช้ประโยชน์ได้ ไม่ต้องมีขั้นการประดิษฐ์สูง อายุ 6 ปี (ต่อได้ 2 ครั้ง ครั้งละ 3 ปี)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q2: Trade Secret ต่างจาก Patent อย่างไร บริษัทควรเลือกวิธีใดในการปกป้อง Algorithm?</div>
+      <div class="a">Patent: ต้องเปิดเผยวิธีการต่อสาธารณะแลกกับสิทธิ์คุ้มครอง 20 ปี หมดอายุแล้วคนอื่นใช้ได้ | Trade Secret: ไม่ต้องเปิดเผย คุ้มครองตลอดไปตราบใดที่ยังเป็นความลับ แต่ถ้าถูก Reverse Engineer ได้ก็สูญสิทธิ์ สำหรับ Algorithm บริษัทอย่าง Google เลือก Trade Secret เพราะ (1) Algorithm มีวงจรชีวิตยาวกว่า 20 ปี (2) การเปิดเผยทำให้คู่แข่งได้เปรียบ
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q3: GI (Geographical Indication) คืออะไร และทำไมข้าวหอมมะลิทุ่งกุลาฯ จึงสำคัญ?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>GI คืออะไร:</strong> เครื่องหมายที่ระบุแหล่งภูมิศาสตร์ต้นกำเนิดของสินค้า โดยคุณสมบัติหรือชื่อเสียงของสินค้านั้นผูกกับแหล่งภูมิศาสตร์นั้นโดยตรง</li>
+          <li><strong>ข้าวหอมมะลิทุ่งกุลาฯ:</strong> ปลูกได้ใน 5 จังหวัดภาคอีสานเท่านั้น (สุรินทร์ ศรีสะเกษ บุรีรัมย์ มหาสารคาม ร้อยเอ็ด) ดิน น้ำ อุณหภูมิเฉพาะทำให้มีกลิ่นหอมพิเศษ</li>
+          <li><strong>ประโยชน์ของ GI:</strong> ข้าวจากที่อื่นใช้ชื่อ "หอมมะลิทุ่งกุลา" ไม่ได้ → ป้องกันสินค้าเลียนแบบ ปกป้องเกษตรกร เพิ่มมูลค่าสินค้าในตลาดส่งออก</li>
+          <li><strong>ตัวอย่างอื่น:</strong> แชมเปญ (Champagne) — ต้องมาจากภูมิภาค Champagne ฝรั่งเศสเท่านั้น, พาร์มาแฮม (Parma Ham) จากเมือง Parma อิตาลี</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q4: บริษัทเทคโนโลยีควรเลือกปกป้องผลิตภัณฑ์ด้วย Patent หรือ Trade Secret? วิเคราะห์ข้อดีข้อเสียในบริบท Software และ Algorithm</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Patent ข้อดี:</strong> สิทธิ์ผูกขาด 20 ปีที่ศาลบังคับใช้ได้, คู่แข่งทำสิ่งเดียวกันไม่ได้แม้ค้นพบเอง, สร้าง patent portfolio เป็น barrier to entry</li>
+          <li><strong>Patent ข้อเสีย:</strong> ต้องเปิดเผย specification ทั้งหมด → คู่แข่งอาจ design around ได้, หมดอายุ 20 ปีแล้วทุกคนใช้ได้, ค่าใช้จ่ายสูงในการจดและ maintain</li>
+          <li><strong>Trade Secret ข้อดี:</strong> ไม่ต้องเปิดเผย คุ้มครองตลอดไป (ถ้ายังเป็นความลับ), ไม่มีค่าใช้จ่ายจดทะเบียน</li>
+          <li><strong>Trade Secret ข้อเสีย:</strong> ถ้าถูก reverse engineer ก็สูญสิทธิ์, ถ้าพนักงานรั่วไหล ยากฟ้อง, คู่แข่งค้นพบวิธีเดียวกันอิสระก็ใช้ได้เลย</li>
+          <li><strong>ตัวอย่างจริง:</strong> Google Search Algorithm → Trade Secret (เปลี่ยนบ่อย คุ้มครองตลอดไป), Pharmaceutical → Patent (ต้องเปิดเผย formula เพื่อ clinical approval อยู่แล้ว)</li>
+          <li><strong>สรุป:</strong> Software/Algorithm ที่พัฒนาอยู่เรื่อยๆ ควร Trade Secret, Feature ที่คงที่และต้องการ market differentiation ชัดเจน ควร Patent</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q5: อธิบาย Trademark Infringement พร้อมยกตัวอย่างกรณี Domain Name Squatting และ Passing Off ในบริบทดิจิทัล</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Trademark Infringement:</strong> ใช้เครื่องหมายที่เหมือน/คล้ายกับเครื่องหมายที่จดทะเบียนแล้ว ในสินค้า/บริการประเภทเดียวกัน จนผู้บริโภคอาจเกิดความสับสน</li>
+          <li><strong>Domain Name Squatting (Cybersquatting):</strong> จดโดเมนที่มีชื่อ Brand ดัง เพื่อขายคืนให้เจ้าของจริงในราคาแพง เช่น จด mcdonalds.co.th ก่อน McDonald's — ผิดกฎหมาย ต้องคืนโดเมน</li>
+          <li><strong>Passing Off:</strong> ทำให้ผู้บริโภคเข้าใจว่าสินค้า/บริการของตัวเองมาจากหรือเกี่ยวข้องกับบริษัทที่มีชื่อเสียง เช่น ใช้โลโก้คล้าย Apple ในแอปที่ไม่เกี่ยวข้อง</li>
+          <li><strong>ในบริบท Social Media:</strong> ใช้ Handle/Username ที่ตรงกับ Brand ดัง เพื่อหลอกลวงหรือขาย — Platform มีนโยบาย trademark policy ให้ร้องเรียนได้</li>
+          <li><strong>การป้องกัน:</strong> จด Trademark ในหลายประเทศ, Monitor การใช้งานด้วย tool อัตโนมัติ, รีบจดโดเมน/handle ในทุก platform ก่อนคนอื่น</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q6: โปรแกรมเมอร์ใช้ ChatGPT ช่วยเขียน code แล้ว copy ไปใช้ในโปรเจกต์ลูกค้า — มีประเด็นลิขสิทธิ์อะไรบ้าง? และต้องระวังอะไร?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>ปัญหาลิขสิทธิ์ Input (Training Data):</strong> ChatGPT ฝึกด้วย code จาก GitHub ซึ่งอาจมี license หลากหลาย — code ที่ generate ออกมาอาจ reproduce ส่วนหนึ่งของ licensed code</li>
+          <li><strong>ปัญหาลิขสิทธิ์ Output:</strong> ตามกฎหมายปัจจุบัน output ที่ AI สร้างอาจไม่มี copyright protection → ลูกค้าอาจอ้างสิทธิ์ความเป็นเจ้าของ IP ไม่ได้อย่างแข็งแกร่ง</li>
+          <li><strong>Terms of Service:</strong> OpenAI's ToS ระบุว่าผู้ใช้เป็นเจ้าของ output แต่ห้ามใช้เพื่อ train model อื่น</li>
+          <li><strong>สิ่งที่ต้องระวัง:</strong>
+            <ul>
+              <li>ต้อง review code ที่ AI generate ก่อนใช้งานเสมอ (อาจมี bug หรือ security vulnerability)</li>
+              <li>ถ้า contract กับลูกค้ากำหนด "ไม่ใช้ AI tools" ต้องปฏิบัติตาม</li>
+              <li>ต้อง disclose การใช้ AI ถ้า client ถามหรือถ้า contract กำหนด</li>
+            </ul>
+          </li>
+          <li><strong>แนวปฏิบัติ:</strong> ใช้ AI เป็น tool ช่วยคิด แต่ reviewer มนุษย์ต้อง understand และ own code นั้นเสมอ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ===== UNIT 08 ===== -->
+<div id="u08">
+  <div class="unit-header">
+    <div class="unit-number">Unit 08</div>
+    <h2>AI Ethics — จริยธรรมปัญญาประดิษฐ์</h2>
+    <p>AI คืออะไร ทำไมต้องมี AI Ethics หลักการ Responsible AI</p>
+  </div>
+
+  <section>
+    <h3>1. AI คืออะไร?</h3>
+    <div class="card">
+      <h4>นิยาม (Stanford)</h4>
+      <p>"The science and engineering of making intelligent machines, especially intelligent computer programs" — ระบบที่ทำสิ่งที่ปกติต้องใช้ปัญญาของมนุษย์: เรียนรู้, ใช้เหตุผล, แก้ปัญหา, รับรู้, ใช้ภาษา</p>
+    </div>
+
+    <div class="card">
+      <h4>การประยุกต์ใช้ AI ปัจจุบัน</h4>
+      <div class="grid-3">
+        <div class="highlight"><strong>Generative AI</strong><br>สร้างข้อความ รูปภาพ เสียง วีดีโอ</div>
+        <div class="highlight"><strong>Agentic AI</strong><br>ตัดสินใจและดำเนินการอัตโนมัติหลายขั้นตอน</div>
+        <div class="highlight"><strong>Recommendation</strong><br>Netflix, Spotify, TikTok แนะนำเนื้อหา</div>
+        <div class="highlight"><strong>Autonomous</strong><br>รถยนต์ไร้คนขับ หุ่นยนต์</div>
+        <div class="highlight"><strong>Healthcare</strong><br>วินิจฉัยโรค อ่าน X-ray, MRI</div>
+        <div class="highlight"><strong>Finance</strong><br>ตรวจจับ Fraud, Trading Algorithm</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>2. ทำไมถึงต้องมี AI Ethics? (4 เหตุผลหลัก)</h3>
+    <div class="grid-2">
+      <div class="card" style="border-left:3px solid #dc2626;">
+        <h4>1. AI ตัดสินชะตากรรมผู้คน</h4>
+        <p>AI ใช้ในการตัดสินใจที่มีผลสูง: ขอสินเชื่อ รับสมัครงาน การพิพากษา การแพทย์ — ผลกระทบต่อชีวิตมนุษย์โดยตรง</p>
+      </div>
+      <div class="card" style="border-left:3px solid #f59e0b;">
+        <h4>2. ขยายผลข้อผิดพลาด</h4>
+        <p>AI ตัดสินใจซ้ำๆ ในระดับ Scale — ถ้า Bias หนึ่งอย่างเข้าไปในระบบ ผู้คนนับล้านได้รับผลเท่ากัน</p>
+      </div>
+      <div class="card" style="border-left:3px solid #7c3aed;">
+        <h4>3. ข้อมูล Bias</h4>
+        <p>AI เรียนรู้จากข้อมูลอดีต ซึ่งสะท้อนความไม่เท่าเทียมในอดีต → AI สืบทอดและขยายอคติเหล่านั้น</p>
+      </div>
+      <div class="card" style="border-left:3px solid #059669;">
+        <h4>4. Black Box — ตัดสินใจแบบมองไม่เห็น</h4>
+        <p>Deep Learning ซับซ้อนจนอธิบายไม่ได้ว่าทำไมถึงตัดสินใจอย่างนั้น ขาด Accountability</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>3. กรอบจริยธรรม 3 แนวคิด ในบริบท AI</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>แนวคิด</th><th>หลักการ</th><th>ใน AI Context</th><th>ข้อจำกัด</th></tr>
+        <tr>
+          <td><strong style="color:#c084fc">Utilitarianism</strong><br>(ประโยชน์นิยม)</td>
+          <td>ทำสิ่งที่ให้ประโยชน์สูงสุดต่อคนส่วนใหญ่</td>
+          <td>AI ที่เพิ่มประสิทธิภาพสังคม แม้บางคนเสียเปรียบ</td>
+          <td>อาจเสียสละคนกลุ่มน้อย / Trolley Problem</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#e879f9">Deontology</strong><br>(หน้าที่นิยม)</td>
+          <td>มีกฎที่ต้องทำ/ไม่ทำ โดยไม่คำนึงผลลัพธ์</td>
+          <td>AI ต้องโปร่งใส ห้ามโกหก ห้ามละเมิด Privacy</td>
+          <td>ขาดความยืดหยุ่น อาจขัดกันเองในบางสถานการณ์</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#6ee7b7">Virtue Ethics</strong><br>(คุณธรรมนิยม)</td>
+          <td>ทำในสิ่งที่คนมีคุณธรรมจะทำ</td>
+          <td>ออกแบบ AI ให้ "มีจริยธรรม" ในตัว เช่น ยุติธรรม ซื่อสัตย์</td>
+          <td>ยากในการวัดและนำไปใช้เชิงปฏิบัติ</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h3>4. ประเด็นจริยธรรม AI (Ethical Concerns)</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h4><span class="badge badge-red">Reliability</span> ความน่าเชื่อถือ</h4>
+        <p>AI Hallucination — AI สร้างข้อมูลเท็จที่ดูเหมือนจริง อาจส่งผลร้ายในทางการแพทย์ กฎหมาย การเงิน</p>
+      </div>
+      <div class="card">
+        <h4><span class="badge badge-purple">Transparency / Black Box</span></h4>
+        <p>ระบบ Deep Learning อธิบายที่มาของการตัดสินใจไม่ได้ (Explainability problem) ยากต่อการตรวจสอบ</p>
+      </div>
+      <div class="card">
+        <h4><span class="badge badge-gold">Job Displacement</span> การแทนที่แรงงาน</h4>
+        <p>AI อัตโนมัติงานซ้ำๆ หรืองาน White-collar บางอย่าง McKinsey: อาจส่งผล 375 ล้านตำแหน่งงานทั่วโลก</p>
+      </div>
+      <div class="card">
+        <h4><span class="badge badge-red">Bias & Discrimination</span></h4>
+        <p>COMPAS recidivism: ทำนายผิดเป็น 2 เท่าสำหรับชาวผิวดำ | Amazon Hiring Tool: กรอง CV ผู้หญิงออก | ระบบ Face Recognition: แม่นยำต่ำกว่ากับผิวคล้ำ</p>
+      </div>
+      <div class="card">
+        <h4><span class="badge badge-pink">Privacy</span></h4>
+        <p>AI ต้องการข้อมูลมหาศาล ละเอียดอ่อน เช่น สุขภาพ พฤติกรรม ตำแหน่ง Social media — เสี่ยงการรั่วไหลและนำไปใช้โดยไม่ได้รับอนุญาต</p>
+      </div>
+      <div class="card">
+        <h4><span class="badge badge-blue">IP Violation</span></h4>
+        <p>Generative AI ฝึกด้วยงานลิขสิทธิ์ สร้างงานคล้ายต้นฉบับ — เป็นการละเมิดลิขสิทธิ์หรือไม่? ยังเป็นประเด็นทางกฎหมาย</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>5. Responsible AI — หลักการ (ETDA ไทย)</h3>
+    <div class="grid-3">
+      <div class="card" style="border-top:3px solid #7c3aed;">
+        <h4>Competitiveness</h4>
+        <p>AI ช่วยเพิ่มขีดความสามารถแข่งขันประเทศ ประชาชนเข้าถึงได้</p>
+      </div>
+      <div class="card" style="border-top:3px solid #c026d3;">
+        <h4>Laws & Ethics</h4>
+        <p>AI ต้องเป็นไปตามกฎหมายและมาตรฐานจริยธรรม</p>
+      </div>
+      <div class="card" style="border-top:3px solid #f59e0b;">
+        <h4>Transparency & Accountability</h4>
+        <p>อธิบายได้ว่า AI ตัดสินใจอย่างไร และมีผู้รับผิดชอบ</p>
+      </div>
+      <div class="card" style="border-top:3px solid #dc2626;">
+        <h4>Security & Privacy</h4>
+        <p>ระบบปลอดภัย ข้อมูลส่วนตัวได้รับการปกป้อง</p>
+      </div>
+      <div class="card" style="border-top:3px solid #059669;">
+        <h4>Fairness</h4>
+        <p>AI ไม่เลือกปฏิบัติ ลด Bias ปฏิบัติต่อทุกคนอย่างเท่าเทียม</p>
+      </div>
+      <div class="card" style="border-top:3px solid #2563eb;">
+        <h4>Reliability</h4>
+        <p>AI ทำงานได้อย่างถูกต้อง เชื่อถือได้ในสถานการณ์ต่างๆ</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAM U08 -->
+  <div class="exam-section">
+    <div class="exam-title">📝 ข้อเขียนออกสอบ — Unit 08</div>
+
+    <div class="exam-q">
+      <div class="q">Q1: จงอธิบาย 4 เหตุผลหลักว่าทำไมจึงต้องมี AI Ethics</div>
+      <div class="a">
+        <ul>
+          <li><strong>AI ตัดสินชะตากรรมผู้คน:</strong> ใช้ตัดสินใจเรื่องสำคัญ เช่น อนุมัติสินเชื่อ รับสมัครงาน ผลการรักษา — มีผลโดยตรงต่อชีวิตมนุษย์</li>
+          <li><strong>ขยายผลข้อผิดพลาด:</strong> AI ทำงานระดับ Scale — Bias ในระบบส่งผลกระทบต่อผู้คนนับล้านพร้อมกัน</li>
+          <li><strong>ข้อมูลมี Bias:</strong> AI ฝึกด้วยข้อมูลอดีตที่สะท้อนความไม่เท่าเทียม AI จึงสืบทอดและขยายอคตินั้น</li>
+          <li><strong>การตัดสินใจแบบมองไม่เห็น (Black Box):</strong> Deep Learning อธิบายไม่ได้ ขาด Accountability ยากต่อการตรวจสอบและแก้ไข</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q2: นำกรอบ Utilitarianism, Deontology, และ Virtue Ethics มาใช้วิเคราะห์ปัญหา Bias ใน AI ได้อย่างไร?</div>
+      <div class="a">
+        <ul>
+          <li><strong>Utilitarianism:</strong> วิเคราะห์ว่า AI ที่ Bias เป็นปัญหาเพราะสร้างผลเสียรวมต่อสังคม (ความไม่เท่าเทียมสะสม) → ต้องแก้ไข Bias เพื่อเพิ่มประโยชน์โดยรวม</li>
+          <li><strong>Deontology:</strong> AI มีหน้าที่ต้องปฏิบัติต่อทุกคนอย่างเท่าเทียม ไม่ว่าผลลัพธ์จะเป็นอย่างไร → ห้าม Discriminate เป็นกฎที่ต้องทำตามโดยสมบูรณ์</li>
+          <li><strong>Virtue Ethics:</strong> ระบบ AI ควร "มีคุณธรรม" ในตัว — ออกแบบให้มีความยุติธรรม ความซื่อสัตย์ ตั้งแต่เริ่มต้น ไม่ใช่แค่ Fix ภายหลัง</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q3: อธิบายหลักการ Responsible AI ของ ETDA ไทย 6 ข้อ พร้อมยกตัวอย่างการนำไปใช้จริงในระบบ AI ทางการแพทย์</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>6 หลักการ ETDA + ตัวอย่าง AI ทางการแพทย์:</strong>
+            <ul>
+              <li><strong>Competitiveness:</strong> AI วินิจฉัยโรคต้องเข้าถึงได้ทั้งโรงพยาบาลรัฐและเอกชน ไม่ใช่แค่คนรวย</li>
+              <li><strong>Laws & Ethics:</strong> ต้องสอดคล้อง PDPA เรื่องข้อมูลสุขภาพ + จริยธรรมการแพทย์</li>
+              <li><strong>Transparency & Accountability:</strong> แพทย์ต้องเข้าใจว่า AI ตัดสินใจอย่างไร (Explainable AI) มีหมอรับผิดชอบสุดท้าย ไม่ใช่ AI</li>
+              <li><strong>Security & Privacy:</strong> ข้อมูล EMR ต้อง encrypted เข้าถึงได้เฉพาะผู้มีสิทธิ์</li>
+              <li><strong>Fairness:</strong> ทดสอบว่า AI วินิจฉัยแม่นยำเท่ากันในทุกกลุ่มประชากร ไม่มี racial bias</li>
+              <li><strong>Reliability:</strong> Validate ผลลัพธ์กับ clinical trial ก่อน deploy</li>
+            </ul>
+          </li>
+          <li><strong>ข้อสังเกตสำคัญ:</strong> AI ทางการแพทย์เป็นกรณีที่ทุกหลักการมีน้ำหนักสูงมาก เพราะผลลัพธ์ตัดสิน "ชีวิต" ของผู้ป่วย</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q4: Deepfake Technology — อธิบายว่าคืออะไร ก่อให้เกิดปัญหาจริยธรรมอะไรบ้าง และแนวทางกฎหมาย/เทคนิคในการจัดการ</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Deepfake คืออะไร:</strong> เนื้อหา video/audio ที่สร้างหรือปลอมแปลงด้วย AI (Deep Learning) จนดูเหมือนจริง เช่น ใบหน้าคนหนึ่งถูกใส่ลงใน video ของคนอื่น</li>
+          <li><strong>ปัญหาจริยธรรม:</strong>
+            <ul>
+              <li>Non-consensual pornography — ใช้หน้าเหยื่อสร้าง NSFW content โดยไม่ยินยอม</li>
+              <li>Political disinformation — video ปลอมของผู้นำพูดสิ่งที่ไม่เคยพูด</li>
+              <li>Fraud — Deepfake voice หลอก CEO โอนเงิน ($25M ในฮ่องกง 2024)</li>
+              <li>Erosion of trust — "ไม่เชื่อตาตัวเองอีกต่อไป" ทำลายความเชื่อมั่นใน media</li>
+            </ul>
+          </li>
+          <li><strong>แนวทางจัดการ:</strong>
+            <ul>
+              <li>กฎหมาย: หลายรัฐสหรัฐออกกฎหมาย Deepfake Pornography โดยเฉพาะ, ไทยใช้ พ.ร.บ. คอมพิวเตอร์ครอบคลุมบางส่วน</li>
+              <li>เทคนิค: Watermarking (C2PA standard), Deepfake detection AI, Blockchain provenance สำหรับ media</li>
+              <li>Media Literacy: ฝึกให้คนตั้งคำถามก่อนแชร์</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q5: Autonomous Weapon Systems (AI Weapons) ก่อให้เกิด Ethical Dilemma อะไรบ้าง? ในฐานะ AI Engineer คุณจะทำงานกับโปรเจกต์แบบนี้ไหม?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Ethical Dilemma หลัก:</strong>
+            <ul>
+              <li><strong>Accountability Gap:</strong> ถ้า autonomous weapon ฆ่าพลเรือนโดยผิดพลาด — ใครรับผิดชอบ? AI ไม่รู้สึกรับผิดชอบ นักพัฒนาก็อ้างว่าทำตามคำสั่ง</li>
+              <li><strong>Moral Agency:</strong> การตัดสินใจ "ฆ่า" ควรเป็นของมนุษย์เท่านั้น ไม่ใช่ algorithm</li>
+              <li><strong>Escalation Risk:</strong> AI ตัดสินใจเร็วกว่ามนุษย์ → conflict อาจ escalate ก่อนที่จะมีเวลา diplomacy</li>
+              <li><strong>Proliferation:</strong> เมื่อ barrier ต่ำกว่า ประเทศเล็กหรือกลุ่มก่อการร้ายก็เข้าถึงอาวุธ AI ได้</li>
+            </ul>
+          </li>
+          <li><strong>ทั้งสองฝั่ง:</strong> ฝั่งสนับสนุนอ้างว่า AI precise กว่ามนุษย์ที่อาจตัดสินใจด้วยอารมณ์, ฝั่งคัดค้านอ้างว่า "ความเป็นมนุษย์" ในการตัดสินใจยิงเป็นสิ่งสำคัญ</li>
+          <li><strong>จุดยืน Engineer:</strong> ใช้หลัก ACM Code of Ethics — "avoid harm" และ "public interest" — ถ้าเชื่อว่า project นี้ทำให้เกิดอันตรายต่อมนุษย์ มีสิทธิ์ปฏิเสธ (ตัวอย่าง: Google ยกเลิก Project Maven หลักพนักงานลาออกประท้วง)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q6: "AI จะแย่งงานมนุษย์" — วิเคราะห์ความเสี่ยงนี้จากมุมมองจริยธรรม และสังคมควรรับมืออย่างไร?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>ความเสี่ยงจริง:</strong> McKinsey ประเมินว่า AI อาจ automate งาน 50% ภายใน 2030 โดยเฉพาะงาน routine: data entry, customer service, driving, basic legal/medical work</li>
+          <li><strong>มิติจริยธรรม — Distributive Justice:</strong> ประโยชน์จาก AI กระจุกตัวกับเจ้าของ Capital (บริษัทเทคโนโลยี) แต่ต้นทุน (ตกงาน) กระจายไปยังคนจน → ไม่ fair</li>
+          <li><strong>มิติจริยธรรม — Responsibility:</strong> บริษัทที่ implement AI มีหน้าที่รับผิดชอบต่อผลกระทบต่อพนักงานหรือไม่?</li>
+          <li><strong>แนวทางสังคม:</strong>
+            <ul>
+              <li>Reskilling/Upskilling — ลงทุนในการฝึกอบรมให้คนทำงานกับ AI ได้</li>
+              <li>Universal Basic Income — ถกเถียงในหลายประเทศ</li>
+              <li>AI Tax — ภาษีจาก automation เพื่อสนับสนุนผู้ได้รับผลกระทบ</li>
+              <li>Human-AI Collaboration — งาน augmented ไม่ใช่ replaced</li>
+            </ul>
+          </li>
+          <li><strong>สรุป:</strong> ปัญหาไม่ใช่ว่า AI เก่งเกินไป แต่ว่า "ใครได้ประโยชน์และใครเสีย" — เป็นคำถามจริยธรรม/นโยบายสาธารณะ ไม่ใช่แค่เทคนิค</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q7: AI Explainability (XAI) คืออะไร ทำไมจึงสำคัญ และมีความตึงเครียด (Tension) กับ AI Accuracy อย่างไร?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>XAI คืออะไร:</strong> Explainable AI คือ AI ที่สามารถอธิบายได้ว่าทำไมถึงตัดสินใจแบบนั้น ในภาษาที่มนุษย์เข้าใจได้ เช่น "ปฏิเสธสินเชื่อเพราะ Income ต่ำและ debt ratio สูง"</li>
+          <li><strong>ทำไมสำคัญ:</strong>
+            <ul>
+              <li>Accountability — ถ้า AI ผิด มนุษย์ต้องอธิบายและรับผิดชอบได้</li>
+              <li>Trust — ผู้ใช้เชื่อถือระบบมากขึ้นเมื่อเข้าใจว่า AI คิดอย่างไร</li>
+              <li>กฎหมาย — GDPR "Right to Explanation" กำหนดว่าคนมีสิทธิ์รู้ว่า AI ตัดสินใจอย่างไรเรื่องที่กระทบตัวเอง</li>
+              <li>Bias Detection — ถ้าอธิบายได้ ก็ตรวจ bias ได้ง่ายกว่า</li>
+            </ul>
+          </li>
+          <li><strong>Tension กับ Accuracy:</strong> โมเดลที่ complex ที่สุด (Deep Neural Network) มักแม่นยำที่สุดแต่อธิบายยากที่สุด (Black Box) โมเดลที่อธิบายง่าย (Decision Tree, Linear Regression) มักแม่นยำน้อยกว่า → ต้องแลกระหว่าง accuracy และ explainability</li>
+          <li><strong>วิธีแก้:</strong> LIME, SHAP — tools ที่ช่วยอธิบาย Black Box model แบบ post-hoc, Interpretable by Design (ออกแบบให้ transparent ตั้งแต่แรก)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ===== UNIT 09 ===== -->
+<div id="u09">
+  <div class="unit-header">
+    <div class="unit-number">Unit 09</div>
+    <h2>Data Science Ethics — จริยธรรมวิทยาศาสตร์ข้อมูล</h2>
+    <p>Lifecycle, Bias, Five Cs Framework</p>
+  </div>
+
+  <section>
+    <h3>1. Data Science คืออะไร?</h3>
+    <div class="card">
+      <p><strong>Data Science</strong> คือสาขาวิชาสหวิทยาการ (Multidisciplinary field) ที่รวม Statistics, Computer Science, Domain Expertise เพื่อสกัด Knowledge และ Insight จากข้อมูล เพื่อสนับสนุนการตัดสินใจ</p>
+    </div>
+    <div class="card">
+      <h4>4 ประเภทการวิเคราะห์เพื่อตัดสินใจ</h4>
+      <div class="table-wrap" style="margin:0">
+        <table>
+          <tr><th>ประเภท</th><th>คำถาม</th><th>ตัวอย่าง</th></tr>
+          <tr><td><span class="badge badge-blue">Descriptive</span></td><td>เกิดอะไรขึ้น?</td><td>ยอดขายเดือนนี้ Dashboard</td></tr>
+          <tr><td><span class="badge badge-green">Diagnostic</span></td><td>ทำไมถึงเกิด?</td><td>ทำไมยอดขายลดลง? หาสาเหตุ</td></tr>
+          <tr><td><span class="badge badge-gold">Predictive</span></td><td>จะเกิดอะไร?</td><td>พยากรณ์ยอดขายเดือนหน้า</td></tr>
+          <tr><td><span class="badge badge-purple">Prescriptive</span></td><td>ควรทำอะไร?</td><td>แนะนำกลยุทธ์เพิ่มยอดขาย</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>2. Data Science Lifecycle + ประเด็นจริยธรรมในแต่ละขั้น</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h4>1. Data Collection (เก็บข้อมูล)</h4>
+        <p>ประเด็น: ได้รับ Consent หรือไม่? เก็บข้อมูลอ่อนไหว? Privacy ถูกละเมิด? | ตัวอย่างปัญหา: Cambridge Analytica เก็บข้อมูล Facebook โดยไม่ได้รับอนุญาต</p>
+      </div>
+      <div class="timeline-item">
+        <h4>2. Data Preparation (เตรียมข้อมูล)</h4>
+        <p>ประเด็น: Selection Bias ในการเลือก Dataset — ถ้าเลือก Sample ไม่ตรงกับประชากรจริง → Model Bias</p>
+      </div>
+      <div class="timeline-item">
+        <h4>3. Data Preprocessing (ทำความสะอาดข้อมูล)</h4>
+        <p>ประเด็น: การจัดการ Missing Data, Outlier — ถ้าทำผิดทำให้ผลลัพธ์คลาดเคลื่อน ตัดสินใจผิดพลาด</p>
+      </div>
+      <div class="timeline-item">
+        <h4>4. Data Analysis (วิเคราะห์)</h4>
+        <p>ประเด็น: Algorithm Bias — Algorithm เองอาจไม่เป็นกลาง เช่น COMPAS ทำนาย Recidivism ผิดพลาดตาม Race</p>
+      </div>
+      <div class="timeline-item">
+        <h4>5. Data Communication (สื่อสารผลลัพธ์)</h4>
+        <p>ประเด็น: Misleading Visualization, สรุปเกินจริง, เลือกนำเสนอเฉพาะข้อมูลที่เป็นประโยชน์ตัวเอง</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>3. Bias ใน Data Science — 2 ประเภทหลัก</h3>
+    <div class="grid-2">
+      <div class="card" style="border-left:3px solid #f59e0b;">
+        <h4>Data Bias</h4>
+        <p>ข้อมูลที่ใช้ฝึกไม่ตรงกับความเป็นจริง</p>
+        <ul class="styled" style="margin-top:0.5rem">
+          <li><strong>Selection Bias:</strong> Sample ไม่ represent ประชากรจริง</li>
+          <li>เช่น ฝึก Face Recognition ด้วยรูปผิวขาวส่วนใหญ่ → แม่นยำต่ำกับผิวคล้ำ</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:3px solid #dc2626;">
+        <h4>Algorithm Bias</h4>
+        <p>ตัว Algorithm เองมีอคติ หรือขยาย Bias จากข้อมูล</p>
+        <ul class="styled" style="margin-top:0.5rem">
+          <li><strong>Case Study:</strong> COMPAS System — ใช้ทำนายโอกาสกระทำผิดซ้ำ (Recidivism)</li>
+          <li>ทำนายผิดสำหรับคนผิวดำ 2 เท่าของคนผิวขาว</li>
+          <li>แต่ถูกนำไปใช้ในคำตัดสินของผู้พิพากษา</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>4. Five Cs Framework — กรอบจริยธรรม Data Science</h3>
+    <div class="grid-2">
+      <div class="card" style="border-top:3px solid #7c3aed;">
+        <h4>1. Consent (ความยินยอม)</h4>
+        <p>ผู้ที่ข้อมูลถูกเก็บต้องให้ความยินยอมอย่างชัดเจน รู้ว่าข้อมูลจะถูกใช้อย่างไร</p>
+        <p style="color:#a78bfa; font-size:0.85rem; margin-top:0.5rem">ตัวอย่าง: PDPA กำหนดต้องขอ Consent ก่อนเก็บข้อมูลส่วนบุคคล</p>
+      </div>
+      <div class="card" style="border-top:3px solid #c026d3;">
+        <h4>2. Clarity (ความชัดเจน)</h4>
+        <p>ต้องสื่อสารให้ชัดเจนว่าเก็บอะไร ใช้ทำอะไร ใครเข้าถึงได้ ภาษาที่เข้าใจง่าย</p>
+        <p style="color:#a78bfa; font-size:0.85rem; margin-top:0.5rem">ตัวอย่าง: Privacy Policy ที่เข้าใจได้ ไม่ใช่ศัพท์กฎหมาย 50 หน้า</p>
+      </div>
+      <div class="card" style="border-top:3px solid #059669;">
+        <h4>3. Consistency & Trust (ความสม่ำเสมอ)</h4>
+        <p>การใช้ข้อมูลต้องสอดคล้องกับที่บอกไว้ ทำซ้ำได้ น่าเชื่อถือ</p>
+        <p style="color:#a78bfa; font-size:0.85rem; margin-top:0.5rem">ตัวอย่าง: ไม่นำข้อมูลที่เก็บเพื่อวัตถุประสงค์หนึ่งไปใช้อีกวัตถุประสงค์</p>
+      </div>
+      <div class="card" style="border-top:3px solid #2563eb;">
+        <h4>4. Control & Transparency (การควบคุม)</h4>
+        <p>ผู้ให้ข้อมูลต้องควบคุมข้อมูลตัวเองได้ แก้ไข ลบ เพิกถอน Consent ได้</p>
+        <p style="color:#a78bfa; font-size:0.85rem; margin-top:0.5rem">ตัวอย่าง: GDPR "Right to be Forgotten" — ขอลบข้อมูลได้</p>
+      </div>
+      <div class="card" style="border-top:3px solid #f59e0b; grid-column: 1 / -1;">
+        <h4>5. Consequences (ผลที่ตามมา)</h4>
+        <p>ต้องคำนึงถึงผลกระทบของการวิเคราะห์ข้อมูล ทั้งต่อบุคคลและสังคม ก่อนนำ Insight ไปใช้</p>
+        <p style="color:#a78bfa; font-size:0.85rem; margin-top:0.5rem">ตัวอย่าง: Model ที่ทำนาย Credit Score ต้องตรวจ Bias ก่อนใช้จริง — ไม่เช่นนั้นอาจกีดกันกลุ่มเปราะบาง</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAM U09 -->
+  <div class="exam-section">
+    <div class="exam-title">📝 ข้อเขียนออกสอบ — Unit 09</div>
+
+    <div class="exam-q">
+      <div class="q">Q1: อธิบาย Five Cs Framework ของ Data Science Ethics พร้อมตัวอย่างที่ชัดเจน</div>
+      <div class="a">
+        <ul>
+          <li><strong>Consent:</strong> ต้องขอความยินยอมก่อนเก็บข้อมูล เช่น PDPA กำหนดให้บริษัทต้องขอ Consent ก่อนเก็บข้อมูลส่วนบุคคล</li>
+          <li><strong>Clarity:</strong> อธิบายการใช้ข้อมูลอย่างชัดเจนเข้าใจง่าย ไม่ใช้ภาษากฎหมายซับซ้อน</li>
+          <li><strong>Consistency & Trust:</strong> ใช้ข้อมูลตามที่แจ้งไว้ ไม่นำไปใช้ผิดวัตถุประสงค์</li>
+          <li><strong>Control & Transparency:</strong> ผู้ให้ข้อมูลแก้ไข/ลบข้อมูลได้ (Right to Erasure ใน GDPR)</li>
+          <li><strong>Consequences:</strong> พิจารณาผลกระทบของ Insight ก่อนนำไปตัดสินใจ เช่น ทดสอบ Bias ใน Credit Model</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q2: COMPAS System คืออะไร และสะท้อนปัญหาจริยธรรมอะไรใน Data Science?</div>
+      <div class="a">COMPAS (Correctional Offender Management Profiling for Alternative Sanctions) คือระบบ AI ที่ใช้ทำนายโอกาสกระทำผิดซ้ำของผู้ต้องหาในสหรัฐฯ เพื่อประกอบคำตัดสินของผู้พิพากษา | ปัญหาที่พบ: ระบบทำนายผิดสำหรับชาวผิวดำสูงกว่าผิวขาว 2 เท่า (ทำนาย High Risk แต่ไม่ได้กระทำผิดจริง) | ประเด็นจริยธรรม: (1) Algorithm Bias จากข้อมูลที่สะท้อนอคติทางประวัติศาสตร์; (2) Black Box ผู้พิพากษาไม่รู้ว่า AI ตัดสินใจอย่างไร; (3) ผลกระทบต่อชีวิตมนุษย์โดยตรง (เสรีภาพ/การจำคุก) — เป็นตัวอย่างสำคัญว่า AI + Bias = อันตรายในบริบทความยุติธรรม
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q3: Data Bias กับ Algorithm Bias ต่างกันอย่างไร? ยกตัวอย่างแต่ละประเภท และแนวทางแก้ไขคืออะไร?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Data Bias:</strong> อคติที่อยู่ในข้อมูลที่ใช้ฝึก AI เกิดจาก:
+            <ul>
+              <li>Selection Bias — เก็บ sample ที่ไม่ representative (เช่น Face Recognition ฝึกด้วยรูปคนขาว 80%)</li>
+              <li>Historical Bias — ข้อมูลประวัติศาสตร์สะท้อนความไม่เท่าเทียม (เช่น อดีตที่ผู้หญิงไม่ได้รับตำแหน่งผู้บริหาร)</li>
+              <li>Survivorship Bias — มีแต่ข้อมูล "ที่รอด" ไม่มีข้อมูลที่ "ล้มเหลว"</li>
+            </ul>
+          </li>
+          <li><strong>Algorithm Bias:</strong> ตัว Algorithm เองสร้าง bias เพิ่ม เช่น COMPAS ใช้ตัวแปรที่ correlate กับ race (เช่น รหัสไปรษณีย์, ความถี่ถูกจับ) ทำให้ผลมี racial bias แม้ไม่ได้ตั้งใจ</li>
+          <li><strong>แนวทางแก้ไข:</strong>
+            <ul>
+              <li>Data Bias → Diverse Dataset, Oversampling minority groups, Synthetic Data generation</li>
+              <li>Algorithm Bias → Fairness constraints ในการ training, Regular bias audits, Remove proxy variables</li>
+              <li>Process → Diverse development team, Ethics review board</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q4: อธิบาย Data Lifecycle ของ Data Science พร้อมระบุจุดที่อาจเกิดปัญหาจริยธรรมในแต่ละขั้นตอน</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>1. Data Collection → ปัญหา Consent:</strong> เก็บข้อมูลโดยไม่ได้รับ consent ชัดเจน, scrape โดยไม่ขออนุญาต, เก็บมากกว่าที่จำเป็น (ละเมิด Data Minimization)</li>
+          <li><strong>2. Data Storage → ปัญหา Security:</strong> เก็บข้อมูล sensitive ไม่ encrypted, ไม่มี access control, backup ไม่ปลอดภัย → Data Breach risk</li>
+          <li><strong>3. Data Processing/Analysis → ปัญหา Bias:</strong> เลือก features ที่เป็น proxy ของ race/gender, ไม่ตรวจสอบ bias ในการ preprocessing</li>
+          <li><strong>4. Model Training → ปัญหา Fairness:</strong> optimize เฉพาะ overall accuracy โดยไม่สนใจ fairness ต่อ subgroup, black box model ที่อธิบายไม่ได้</li>
+          <li><strong>5. Deployment → ปัญหา Accountability:</strong> deploy โดยไม่มี monitoring, ไม่มีแผน handle กรณีผิดพลาด, ไม่มีคนรับผิดชอบชัดเจน</li>
+          <li><strong>6. Data Retention/Deletion → ปัญหา Right to Erasure:</strong> เก็บข้อมูลนานเกินไป, ไม่มีกระบวนการลบข้อมูลตาม PDPA</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q5: Informed Consent ในการวิจัย Data Science ต่างจาก Consent ทั่วไปอย่างไร? ยกกรณีศึกษาที่มีการละเมิด</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Informed Consent ในวิจัย:</strong> ต้องแจ้ง (1) วัตถุประสงค์วิจัย (2) ข้อมูลอะไรที่เก็บ (3) ใครเข้าถึงได้ (4) ความเสี่ยงที่อาจเกิด (5) สิทธิถอน consent ได้ตลอด</li>
+          <li><strong>ความซับซ้อนใน Data Science:</strong>
+            <ul>
+              <li>Big Data มักใช้ข้อมูลที่เก็บไว้เดิมโดยไม่ได้ consent สำหรับการวิจัยนั้นๆ</li>
+              <li>Re-identification risk — data ที่ anonymized อาจถูก de-anonymize ได้</li>
+              <li>Purpose Creep — ข้อมูลที่เก็บเพื่อ X ถูกนำไปใช้เพื่อ Y</li>
+            </ul>
+          </li>
+          <li><strong>กรณีละเมิด:</strong>
+            <ul>
+              <li>Facebook Emotional Contagion Study (2014) — manipulate News Feed ของผู้ใช้ 700,000 คนเพื่อดูผลต่ออารมณ์ โดยไม่ได้แจ้ง consent ชัดเจน</li>
+              <li>Cambridge Analytica — ใช้ data "วิจัย" ไปทำ political targeting</li>
+            </ul>
+          </li>
+          <li><strong>แนวปฏิบัติที่ดี:</strong> IRB (Institutional Review Board) review ก่อนวิจัย, Minimal Data Principle, De-identification + ทดสอบ re-identification risk</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q6: นักวิทยาศาสตร์ข้อมูลพบว่า Model ที่สร้างทำนายเครดิตสกอร์ได้ดี แต่มี Disparate Impact ต่อกลุ่มชาติพันธุ์ต่างๆ — ควรทำอย่างไร? วิเคราะห์จากมุมจริยธรรมและธุรกิจ</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Disparate Impact คืออะไร:</strong> Model ที่ไม่ได้ตั้งใจ discriminate แต่ผลลัพธ์สร้างความไม่เท่าเทียมระหว่างกลุ่ม เช่น อนุมัติสินเชื่อให้คนขาว 80% แต่ให้คนดำ 50% แม้ income เท่ากัน</li>
+          <li><strong>มุมจริยธรรม:</strong>
+            <ul>
+              <li>Distributive Justice — ผลลัพธ์ที่ไม่เท่าเทียมเป็นสิ่งที่ไม่ยุติธรรม ไม่ว่าจะตั้งใจหรือเปล่า</li>
+              <li>Duty to Act — เมื่อรู้ว่ามีปัญหา มีหน้าที่แก้ไข ไม่ใช่แค่รายงาน</li>
+            </ul>
+          </li>
+          <li><strong>มุมธุรกิจ:</strong>
+            <ul>
+              <li>กฎหมาย Fair Housing Act/Equal Credit Opportunity Act (สหรัฐ) ห้าม disparate impact → ความเสี่ยงทางกฎหมาย</li>
+              <li>Reputation risk ถ้าถูกเปิดโปง</li>
+              <li>Market opportunity — กลุ่มที่ถูก underserve อาจเป็นลูกค้าที่ดี</li>
+            </ul>
+          </li>
+          <li><strong>แนวทางแก้:</strong> (1) ตรวจสอบ features ที่เป็น proxy ของ race (เช่น zip code) (2) ใช้ Fairness-aware ML techniques (3) ทำ Regular bias audit (4) ปรึกษา Legal + Ethics team</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q7: Open Data คืออะไร และมีประเด็น Privacy/จริยธรรมอะไรที่ต้องระวังในการ publish dataset สู่สาธารณะ?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Open Data คืออะไร:</strong> ข้อมูลที่เปิดให้ทุกคนเข้าถึง ใช้ วิเคราะห์ และแชร์ได้ฟรี รัฐบาลหลายประเทศ publish ข้อมูลสาธารณะ เช่น สถิติประชากร งบประมาณ ข้อมูลสาธารณสุข</li>
+          <li><strong>ประโยชน์:</strong> นักวิจัย/startups/ประชาชนนำไปสร้างนวัตกรรม, เพิ่ม government transparency, ลด information asymmetry</li>
+          <li><strong>ความเสี่ยง Privacy ที่ต้องระวัง:</strong>
+            <ul>
+              <li>Re-identification — ข้อมูลที่ดูเหมือน anonymous อาจถูก de-anonymize เมื่อ combine กับข้อมูลอื่น เช่น ข้อมูล health ที่ระบุ age/zip/gender สามารถระบุตัวได้ถึง 87% (Sweeney Study)</li>
+              <li>Aggregation Problem — ข้อมูลหลายชุดที่ไม่เป็น sensitive เมื่อรวมกันกลายเป็น sensitive</li>
+              <li>Mosaic Effect — ข้อมูลเล็กๆ หลายอย่างเมื่อรวมกันสร้าง profile ที่ละเอียดมาก</li>
+            </ul>
+          </li>
+          <li><strong>แนวปฏิบัติที่ดี:</strong> k-anonymity (ทุก record ต้องเหมือนกับอย่างน้อย k-1 records อื่น), Differential Privacy (เพิ่ม noise เพื่อปกป้อง individual), Data Use Agreement กำหนดว่าใช้ได้อย่างไร</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ===== UNIT 10 ===== -->
+<div id="u10">
+  <div class="unit-header">
+    <div class="unit-number">Unit 10</div>
+    <h2>Ethics for IT Workers — จริยธรรมสำหรับนักไอที</h2>
+    <p>4 ความสัมพันธ์หลัก: นายจ้าง ลูกค้า ผู้จัดหา วิชาชีพเดียวกัน</p>
+  </div>
+
+  <section>
+    <h3>1. ความสัมพันธ์ที่ 1: IT Workers & Employers (นายจ้าง)</h3>
+
+    <div class="card">
+      <h4>Code of Conduct (จรรยาบรรณ)</h4>
+      <p>นายจ้างส่วนใหญ่มี Code of Conduct เป็นลายลักษณ์อักษร กำหนดพฤติกรรมที่คาดหวังและสิ่งต้องหลีกเลี่ยง พนักงานต้องรับทราบและปฏิบัติตาม</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>Pirated Software (ซอฟต์แวร์ละเมิดลิขสิทธิ์)</h4>
+        <p>BSA รายงาน: ไทยมีอัตราการใช้ซอฟต์แวร์ละเมิด <strong style="color:#f87171">71%</strong> ของอาเซียนที่ 57% | ปัญหา: ความเสี่ยง Malware, ช่องโหว่ Patch ไม่ได้, ความเสี่ยงทางกฎหมาย</p>
+      </div>
+      <div class="card">
+        <h4>Misuse of Resources (ใช้ทรัพยากรผิดวัตถุประสงค์)</h4>
+        <ul class="styled">
+          <li>ใช้คอมพิวเตอร์บริษัทเล่นเกม</li>
+          <li>ใช้อีเมลบริษัทส่งสแปม</li>
+          <li>ขโมย CPU/GPU ทำ Crypto Mining</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Confidentiality & NDA</h4>
+        <p>ข้อมูลลับบริษัท: ข้อมูลลูกค้า, กลยุทธ์ธุรกิจ, Source Code | NDA ห้ามเปิดเผยแม้หลังลาออก</p>
+      </div>
+      <div class="card">
+        <h4>IP Ownership (ความเป็นเจ้าของ IP)</h4>
+        <p>งานที่สร้างในเวลางาน ด้วยทรัพยากรบริษัท = ของบริษัท | แต่ถ้าสร้างนอกเวลา ด้วยทรัพยากรส่วนตัว = ของพนักงาน (ถ้าสัญญาไม่ได้ระบุไว้)</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Conflict of Interest (ผลประโยชน์ขัดแย้ง)</h4>
+      <p>สถานการณ์ที่ผลประโยชน์ส่วนตัวขัดแย้งกับหน้าที่ต่อนายจ้าง เช่น: ทำงาน Part-time ให้คู่แข่ง, ถือหุ้นบริษัทที่ตัวเองเจรจาสัญญาด้วย | แนวทาง: เปิดเผยและขอถอนตัวจากการตัดสินใจ</p>
+    </div>
+
+    <div class="card">
+      <h4>Whistleblowing (การแจ้งเบาะแส)</h4>
+      <p>การรายงานการกระทำผิดหรือไม่ถูกต้องของนายจ้างต่อหน่วยงานภายนอก</p>
+      <div class="comparison" style="margin-top:0.75rem">
+        <div class="col">
+          <div class="col-header" style="background:rgba(5,150,105,0.2); color:#6ee7b7;">ควรทำ</div>
+          <div class="col-body">
+            <li>การกระทำผิดกฎหมาย</li>
+            <li>ละเมิดความปลอดภัยสาธารณะ</li>
+            <li>ทุจริต คอร์รัปชัน</li>
+          </div>
+        </div>
+        <div class="col">
+          <div class="col-header" style="background:rgba(220,38,38,0.2); color:#f87171;">ต้องระวัง</div>
+          <div class="col-body">
+            <li>ต้องมีหลักฐาน</li>
+            <li>ต้องผ่านช่องทางภายในก่อน</li>
+            <li>อาจมีผลกระทบต่อตัวเอง</li>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Employee Privacy Monitoring (การตรวจสอบพนักงาน)</h4>
+      <p>บริษัทมีสิทธิ์ Monitor การใช้ระบบ เช่น Email บนอุปกรณ์บริษัท แต่ต้องแจ้งพนักงานล่วงหน้า และมีข้อจำกัดในบางประเทศ</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>2. ความสัมพันธ์ที่ 2: IT Workers & Clients (ลูกค้า)</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Privacy (ความเป็นส่วนตัว)</h4>
+        <p>นักไอทีมักเข้าถึงข้อมูลส่วนตัวของลูกค้า เช่น ข้อมูลสุขภาพ การเงิน ต้องปกป้องและไม่นำไปใช้โดยไม่ได้รับอนุญาต</p>
+      </div>
+      <div class="card">
+        <h4>Honesty (ความซื่อสัตย์)</h4>
+        <p>ต้องบอกความจริงเกี่ยวกับความสามารถ Timeline ความเสี่ยงของโปรเจกต์ ไม่ Over-promise</p>
+      </div>
+      <div class="card" style="grid-column: 1 / -1;">
+        <h4>Breach of Contract — 4 สาเหตุหลัก</h4>
+        <div class="grid-2" style="margin-top:0.5rem">
+          <div class="highlight"><strong>Scope Creep:</strong> ขอบเขตงานขยายตัวไม่หยุด ลูกค้าเพิ่ม Requirement ตลอด</div>
+          <div class="highlight"><strong>Poor Communication:</strong> สื่อสารไม่ชัด เข้าใจความต้องการผิดตั้งแต่ต้น</div>
+          <div class="highlight"><strong>Obsolete Solution:</strong> ส่งมอบ Solution ที่ล้าสมัย ไม่ตรงความต้องการจริง</div>
+          <div class="highlight"><strong>Legacy Systems:</strong> ระบบเก่าที่ Integration ยาก ทำให้งานล่าช้า</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>3. ความสัมพันธ์ที่ 3: IT Workers & Suppliers (ผู้จัดหา)</h3>
+    <div class="card">
+      <h4>Fair Procurement (การจัดซื้อจัดจ้างที่เป็นธรรม)</h4>
+      <p>ต้องเลือกผู้จัดหาอย่างยุติธรรม โปร่งใส อิงคุณสมบัติและราคา ไม่ใช่ความสัมพันธ์ส่วนตัว</p>
+    </div>
+
+    <div class="card">
+      <h4>Bribery vs Gifts — เส้นแบ่ง</h4>
+      <div class="table-wrap" style="margin:0.5rem 0 0">
+        <table>
+          <tr><th>ลักษณะ</th><th style="color:#6ee7b7">ของขวัญ (OK)</th><th style="color:#f87171">สินบน (ไม่ OK)</th></tr>
+          <tr><td>มูลค่า</td><td>ต่ำ / เป็นสัญลักษณ์</td><td>สูง มีนัยสำคัญ</td></tr>
+          <tr><td>จุดประสงค์</td><td>สร้างความสัมพันธ์</td><td>แลกกับการตัดสินใจ</td></tr>
+          <tr><td>เปิดเผยได้?</td><td>ใช่</td><td>ไม่ ปิดบัง</td></tr>
+          <tr><td>ส่งผลต่อการตัดสินใจ?</td><td>ไม่</td><td>ใช่ นั่นคือวัตถุประสงค์</td></tr>
+          <tr><td>ตัวอย่าง</td><td>ปฏิทิน ของที่ระลึกบริษัท</td><td>เงินสด ท่องเที่ยว รถยนต์</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>4. ความสัมพันธ์ที่ 4: IT Workers & Other Professionals (วิชาชีพเดียวกัน)</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Résumé Inflation (เขียน CV เกินจริง)</h4>
+        <p>สถิติ: ~40% ของ CV มีข้อมูลไม่ถูกต้อง บางส่วนพองเกินจริง เช่น ปลอม Degree, อ้างสกิลที่ไม่มี | ปัญหา: ทำให้ Hire คนไม่ตรงงาน เสียความเชื่อใจในวิชาชีพ</p>
+      </div>
+      <div class="card">
+        <h4>Inappropriate Corporate Info Sharing</h4>
+        <p>การนำข้อมูลลับของบริษัทไปแชร์กับเพื่อนในสายงานอื่น เช่น ใน Conference บาร์ สังคม — อาจละเมิด NDA และสร้างความเสียหายให้บริษัท</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>IT Professional Associations — มาตรฐานวิชาชีพ</h4>
+      <ul class="styled">
+        <li><strong>ACM Code of Ethics:</strong> มาตรฐานสากลสำหรับนักวิทยาศาสตร์คอมพิวเตอร์</li>
+        <li><strong>IEEE Code of Ethics:</strong> สำหรับวิศวกร</li>
+        <li><strong>ISACA Code of Professional Ethics:</strong> สำหรับด้าน IT Audit, Security</li>
+        <li>ไทย: สภาวิชาชีพวิทยาศาสตร์และเทคโนโลยี</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EXAM U10 -->
+  <div class="exam-section">
+    <div class="exam-title">📝 ข้อเขียนออกสอบ — Unit 10</div>
+
+    <div class="exam-q">
+      <div class="q">Q1: อธิบาย 4 ความสัมพันธ์หลักของนักไอทีและประเด็นจริยธรรมที่สำคัญในแต่ละความสัมพันธ์</div>
+      <div class="a">
+        <ul>
+          <li><strong>& Employers:</strong> ใช้ซอฟต์แวร์ถูกกฎหมาย, ไม่ใช้ทรัพยากรผิดวัตถุประสงค์, รักษาความลับ (NDA), ไม่มีผลประโยชน์ขัดแย้ง, ต้องรู้จังหวะ Whistleblowing</li>
+          <li><strong>& Clients:</strong> ปกป้อง Privacy ลูกค้า, ซื่อสัตย์เรื่อง Timeline/ความสามารถ, ป้องกัน Breach of Contract จาก Scope Creep/Poor Communication</li>
+          <li><strong>& Suppliers:</strong> จัดซื้อจัดจ้างโปร่งใสเป็นธรรม, แยกแยะ Bribery ออกจาก Gift, ไม่มีผลประโยชน์ซ้อนในการตัดสินใจเลือก Supplier</li>
+          <li><strong>& Other Professionals:</strong> ไม่พองประวัติ CV, ไม่แชร์ข้อมูลลับบริษัทในสังคม, ส่งเสริมมาตรฐานวิชาชีพ</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q2: Whistleblowing คืออะไร และนักไอทีควรพิจารณาอะไรบ้างก่อนตัดสินใจ Whistle?</div>
+      <div class="a">Whistleblowing คือการรายงานการกระทำผิดหรือไม่เหมาะสมขององค์กรต่อหน่วยงานภายนอก | พิจารณาก่อน: (1) มีหลักฐานเพียงพอหรือไม่? (2) ผ่านช่องทางภายในแล้วแต่ไม่ได้ผลหรือเปล่า? (3) การกระทำนั้นร้ายแรงพอ (ผิดกฎหมาย/อันตรายต่อสาธารณะ) หรือไม่? (4) ประเมินผลกระทบต่อตัวเอง — อาจถูกไล่ออก ฟ้องร้อง แต่บางประเทศมีกฎหมายคุ้มครอง Whistleblower
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q3: อธิบาย 4 สาเหตุหลักของ Breach of Contract ในโปรเจกต์ IT พร้อมวิธีป้องกัน</div>
+      <div class="a">
+        <ul>
+          <li><strong>Scope Creep:</strong> ขอบเขตงานขยายตัวไม่หยุด → ป้องกัน: ทำ Scope Document ชัดเจน Change Management Process</li>
+          <li><strong>Poor Communication:</strong> สื่อสารไม่ชัด ความต้องการไม่ตรงกัน → ป้องกัน: ประชุมสม่ำเสมอ, Document Requirements ก่อนเริ่ม</li>
+          <li><strong>Obsolete Solution:</strong> ส่งมอบ Solution ล้าสมัย → ป้องกัน: Research ให้ดีก่อน, ปรึกษาผู้เชี่ยวชาญ, ประเมิน Technology Stack</li>
+          <li><strong>Legacy Systems:</strong> ระบบเก่าทำ Integration ยาก → ป้องกัน: ตรวจสอบ Tech Stack ลูกค้าก่อนรับงาน, วาง Timeline ที่สมจริง</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q4: อธิบายความแตกต่างระหว่างสินบน (Bribery) กับของขวัญ (Gift) ในความสัมพันธ์กับ Supplier พร้อมยกตัวอย่าง grey area และแนวทางองค์กร</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>ของขวัญ (Gift):</strong> มูลค่าต่ำ เปิดเผยได้ ไม่ผูกกับการตัดสินใจ เป็น token of goodwill เช่น ปฏิทิน ของที่ระลึกบริษัท ช่วงเทศกาล</li>
+          <li><strong>สินบน (Bribery):</strong> มอบเพื่อแลกกับการตัดสินใจที่เป็นประโยชน์ต่อผู้ให้ มูลค่าสูง ปิดบัง มีผลต่อการตัดสินใจโดยตรง เช่น เงินสด ทริปต่างประเทศ คอมมิชชั่น</li>
+          <li><strong>Grey Area:</strong> ทริปท่องเที่ยว "เพื่อดูงาน" ที่ Supplier จ่ายให้ — ถ้าเป็น educational trip จริงๆ อาจโอเค แต่ถ้าส่วนใหญ่เป็นการท่องเที่ยว = บน red line, Meal ราคาแพงก่อน/หลัง deal</li>
+          <li><strong>หลักในการตัดสิน:</strong> (1) "ถ้าบริษัทรู้ ฉันจะเขอมาได้ไหม?" (2) มูลค่าเกิน threshold ที่บริษัทกำหนดไหม? (3) ใกล้ช่วง decision-making process ไหม?</li>
+          <li><strong>นโยบายองค์กร:</strong> กำหนด Gift Threshold (เช่น ≤500 บาท), Disclosure Policy (แจ้งหัวหน้า), Recusal (ถ้ารับ gift จาก vendor ต้องถอนตัวจากการตัดสิน)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q5: นักพัฒนาซอฟต์แวร์รู้ว่าผลิตภัณฑ์ที่กำลังพัฒนามี bug ร้ายแรงที่อาจก่อให้เกิดอันตราย แต่ผู้บริหารสั่งให้ ship ตามกำหนดเดิม — ควรทำอะไร?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>ขั้นตอนที่ถูกต้อง:</strong>
+            <ul>
+              <li>Document ปัญหาเป็นลายลักษณ์อักษรชัดเจน — severity, impact, ความเสี่ยงต่อผู้ใช้</li>
+              <li>Escalate ตาม chain of command — ถ้า immediate manager ไม่สนใจ ไปถึง CTO/CEO/Board</li>
+              <li>เสนอทางออก — delay, partial release, disable feature ที่มีปัญหา</li>
+            </ul>
+          </li>
+          <li><strong>ถ้าผู้บริหารยังบังคับ ship:</strong>
+            <ul>
+              <li>ทำ "Official Objection" เป็นลายลักษณ์อักษร เพื่อ protect ตัวเองทางกฎหมาย</li>
+              <li>ถ้าสินค้านั้นอาจทำให้คนบาดเจ็บหรือเสียชีวิต — Whistleblowing ต่อหน่วยงานกำกับดูแล</li>
+              <li>ถ้าไม่เห็นด้วย อาจต้องตัดสินใจลาออก</li>
+            </ul>
+          </li>
+          <li><strong>หลักจริยธรรม:</strong> ACM Code of Ethics ข้อ 1.2 "Avoid harm" — นักวิทยาการคอมพิวเตอร์ต้อง prioritize ความปลอดภัยของผู้ใช้เหนือผลประโยชน์องค์กร</li>
+          <li><strong>ตัวอย่างจริง:</strong> Boeing 737 MAX — engineers รายงานปัญหา MCAS แต่ถูก pressure ให้ ship → เครื่องบินตก 2 ครั้ง 346 คนเสียชีวิต</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q6: Professional Code of Ethics สำหรับ IT มีประโยชน์จริงหรือไม่? เปรียบเทียบ ACM Code of Ethics กับ IEEE Code of Ethics และวิจารณ์ข้อจำกัด</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>ACM Code of Ethics (2018) — หลักการสำคัญ:</strong>
+            <ul>
+              <li>Contribute to society and human well-being</li>
+              <li>Avoid harm</li>
+              <li>Be honest and trustworthy</li>
+              <li>Be fair and take action not to discriminate</li>
+              <li>Respect privacy</li>
+            </ul>
+          </li>
+          <li><strong>IEEE Code of Ethics — เน้นที่:</strong>
+            <ul>
+              <li>Public safety, health, welfare เป็น highest priority</li>
+              <li>Avoid conflict of interest</li>
+              <li>ไม่รับสินบน ไม่ deceive employer/client</li>
+              <li>เน้น Engineering safety มากกว่า ACM</li>
+            </ul>
+          </li>
+          <li><strong>ข้อดี:</strong> สร้าง shared language และ standard, ให้ framework ในการตัดสินใจ, ให้ protection แก่ whistleblower ("ผมทำตาม professional code")</li>
+          <li><strong>ข้อจำกัด (การวิจารณ์):</strong>
+            <ul>
+              <li>ไม่มี enforcement mechanism ที่ทรงพลัง (ไม่เหมือนแพทย์ที่ถูกถอน license ได้)</li>
+              <li>Aspirational เกินไป — ทั่วไปมากจนนำไปประยุกต์ยาก</li>
+              <li>ใช้บังคับกับ self-employed หรือ freelancer ได้ยาก</li>
+            </ul>
+          </li>
+          <li><strong>สรุป:</strong> มีประโยชน์ในฐานะ guidance และ moral foundation แต่ต้องใช้ร่วมกับกฎหมาย organizational policy และ judgment ของ professional เอง</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q7: Conflict of Interest ใน IT คืออะไร ยกตัวอย่าง 3 สถานการณ์ที่เป็น conflict และวิธีจัดการที่เหมาะสม</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Conflict of Interest คืออะไร:</strong> สถานการณ์ที่ผลประโยชน์ส่วนตัวอาจขัดแย้งกับหน้าที่และความซื่อสัตย์ต่อนายจ้าง/ลูกค้า</li>
+          <li><strong>ตัวอย่างที่ 1 — IT Manager เลือก Vendor:</strong> IT Manager ต้องเลือก Cloud Provider สำหรับบริษัท แต่พี่ชายเป็นพนักงานของ AWS → Conflict → วิธีแก้: Disclose และ Recuse (ถอนตัวจากการตัดสิน) ให้คนอื่นตัดสินใจแทน</li>
+          <li><strong>ตัวอย่างที่ 2 — Consultant รับงาน 2 บริษัทคู่แข่ง:</strong> Freelancer รับเป็น consultant ให้ทั้ง Company A และ B ที่แข่งกัน → Conflict → วิธีแก้: Disclose ให้ทั้งสองฝ่ายทราบ หรือ ปฏิเสธงานหนึ่ง</li>
+          <li><strong>ตัวอย่างที่ 3 — Side Business:</strong> พนักงาน IT รับงาน freelance ที่ใช้ทักษะ/เวลาเดียวกับงานประจำ และอาจใช้ทรัพยากรบริษัท → Conflict → วิธีแก้: ขออนุญาตนายจ้างเป็นลายลักษณ์อักษรก่อน</li>
+          <li><strong>หลักทั่วไป:</strong> Transparency = กุญแจสำคัญ — Conflict of Interest เป็นสิ่งที่เกิดขึ้นได้และไม่ผิดเสมอไป แต่ต้อง disclose และ manage อย่างเหมาะสม</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ===== EXAM ALL ===== -->
+<div id="exam-all">
+  <div class="unit-header" style="border-left-color: #f59e0b;">
+    <div class="unit-number" style="color:#fcd34d;">รวมทุก Unit</div>
+    <h2>ข้อเขียนข้ามหน่วย — ออกสอบบ่อย</h2>
+    <p>โจทย์ที่ต้องนำความรู้หลาย Unit มาวิเคราะห์ร่วมกัน</p>
+  </div>
+
+  <div class="exam-section">
+    <div class="exam-title">📝 ข้อสอบแบบบูรณาการ</div>
+
+    <div class="exam-q">
+      <div class="q">Q1: บริษัทพัฒนา AI สำหรับ Hiring — วิเคราะห์ประเด็นจริยธรรมที่เกี่ยวข้องจากมุมมองของ Unit 08, 09, 10</div>
+      <div class="a">
+        <ul>
+          <li><strong>Unit 08 (AI Ethics):</strong> ต้องระวัง Bias ในระบบ (เช่น Amazon Hiring Tool ที่ Filter ผู้หญิงออก), ต้องการ Transparency (อธิบายได้ว่าทำไมถึงปฏิเสธผู้สมัคร), Responsible AI — ต้องผ่านมาตรฐาน Fairness</li>
+          <li><strong>Unit 09 (Data Science Ethics):</strong> ข้อมูล Training ต้องได้รับ Consent, ต้องทดสอบ Bias ก่อน Deploy (Consequences), รับผิดชอบผลกระทบต่อผู้สมัครงาน</li>
+          <li><strong>Unit 10 (IT Workers Ethics):</strong> ทีมพัฒนาต้อง Whistleblowing ถ้าพบ Bias ร้ายแรง, ความสัมพันธ์กับลูกค้า (บริษัทที่ใช้) — ต้องซื่อสัตย์เรื่องข้อจำกัดของระบบ</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q2: นักพัฒนาซอฟต์แวร์สร้างโปรแกรมในเวลางาน ใครเป็นเจ้าของลิขสิทธิ์ และมีประเด็น IP อะไรอีก?</div>
+      <div class="a">ตาม พรบ.ลิขสิทธิ์: งานที่สร้างขึ้นในฐานะลูกจ้างตามสัญญาจ้างแรงงาน ลิขสิทธิ์เป็นของ<strong>นายจ้าง</strong> (ถ้าสัญญาไม่ได้ระบุเป็นอย่างอื่น) | ประเด็นเพิ่มเติม: (1) ถ้าพัฒนานอกเวลางานด้วยทรัพยากรส่วนตัว = ของพนักงาน แต่ต้องดูสัญญา; (2) ถ้าใช้ Open Source Library ต้องดู License (GPL, MIT ฯลฯ); (3) Source Code ถือเป็น Trade Secret ของบริษัท ห้ามเอาไปเปิดเผย; (4) ถ้า Build Software ให้ลูกค้า — สัญญาต้องระบุชัดว่าใครเป็นเจ้าของ IP
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q3: อธิบายว่า PDPA (พรบ.คุ้มครองข้อมูลส่วนบุคคล) เชื่อมโยงกับหลักการใน Unit 09 (Five Cs) และ Unit 10 (IT Workers & Clients) อย่างไร</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>PDPA ↔ Five Cs:</strong> Consent (ก่อนเก็บข้อมูล), Clarity (แจ้งวัตถุประสงค์ชัดเจน), Consistency (ใช้ข้อมูลตรงวัตถุประสงค์), Control (Right to Erasure/Access), Consequences (ประเมิน impact ก่อนใช้ข้อมูล sensitive)</li>
+          <li><strong>PDPA ↔ IT Workers & Clients:</strong> IT Worker ที่พัฒนาระบบให้ลูกค้าต้องออกแบบให้ PDPA compliant มิเช่นนั้น Breach of Contract ได้ — ความสัมพันธ์ Contractor ↔ Client มีหน้าที่เรื่องการปกป้อง Privacy โดยตรง</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q4: บริษัท Tech Startup ออก Mobile App ที่เก็บข้อมูล Location + Health Data ของผู้ใช้ วิเคราะห์ประเด็นจริยธรรมครบทุกมิติ (Privacy, Dark Pattern, AI, Data Science, IT Worker)</div>
+      <div class="a">
+        <p><strong>แนวตอบ (วิเคราะห์แต่ละมิติ):</strong></p>
+        <ul>
+          <li><strong>Privacy (U04):</strong> Location = ข้อมูลที่ละเอียดอ่อน, Health Data = Sensitive Data ต้องได้ Explicit Consent แยกต่างหาก, ต้องออกแบบรองรับ PDPA 8 สิทธิ</li>
+          <li><strong>Dark Pattern (U02):</strong> ถ้า consent flow ออกแบบให้ยาก opt-out, ข้อความเล็ก, Pre-ticked boxes — เป็น Dark Pattern ต้องหลีกเลี่ยง</li>
+          <li><strong>AI Ethics (U08):</strong> ถ้า App ใช้ AI วิเคราะห์สุขภาพต้องระวัง Bias (ข้อมูลฝึกอาจไม่ Diverse), ต้องมี Human oversight ในการตีความผลลัพธ์</li>
+          <li><strong>Data Science Ethics (U09):</strong> ต้องใช้ Five Cs: Consent ชัดเจน, Clarity ว่าข้อมูลใช้อย่างไร, Consistency ใช้ตรงวัตถุประสงค์, Control ให้ผู้ใช้ควบคุมได้, Consequences ประเมิน impact</li>
+          <li><strong>IT Workers Ethics (U10):</strong> Dev team มีหน้าที่ raise concern ถ้าพบว่า App ออกแบบมาเพื่อ exploit ผู้ใช้ ไม่ใช่แค่ทำตาม spec ที่ได้รับ</li>
+          <li><strong>สรุปบทเรียน:</strong> จริยธรรม IT ไม่แยกส่วน — Privacy, Design, AI, Data, Professional Conduct ล้วนเกี่ยวข้องกันในผลิตภัณฑ์เดียว</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q5: วิเคราะห์ "Facebook–Cambridge Analytica Scandal" จากมุมมองของ U01 (Ethics Framework), U04 (Privacy), U05 (Computer Crime) และ U10 (IT Workers Ethics)</div>
+      <div class="a">
+        <p><strong>แนวตอบ (วิเคราะห์ข้ามหน่วย):</strong></p>
+        <ul>
+          <li><strong>U01 — Ethics Framework:</strong> กรณีนี้ Utilitarian จะบอกว่าผิดเพราะสร้าง harm ต่อผู้ใช้ 87 ล้านคน + ประชาธิปไตยสหรัฐ; Deontological บอกว่าผิดเพราะละเมิดสิทธิ (ใช้คนเป็น means สำหรับ political goal); Virtue Ethics บอกว่า Facebook ขาด integrity</li>
+          <li><strong>U04 — Privacy:</strong> ละเมิด Reserve (ข้อมูลเพื่อนถูกดึงโดยไม่ยินยอม) + Anonymity (สร้าง psychographic profile ระบุตัวตน) + PDPA/GDPR: Facebook ถูกปรับ $5B โดย FTC</li>
+          <li><strong>U05 — Computer Crime:</strong> การเข้าถึง data โดยมิชอบผ่าน third-party app เป็น Computer Fraud ภายใต้ CFAA (Computer Fraud and Abuse Act) สหรัฐ</li>
+          <li><strong>U10 — IT Workers:</strong> Engineer ที่รู้ว่าระบบ permission ของ Facebook ยอมให้ third-party เข้าถึง friend's data — ควร Whistleblowing แต่หลายคนเลือกเงียบเพราะ NDA + career risk</li>
+          <li><strong>บทเรียน:</strong> scandal ขนาดนี้เกิดจากความบกพร่องในหลายระดับพร้อมกัน — Platform Design, Business Model, Legal, Professional Ethics</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q6: โรงพยาบาลต้องการ implement AI วินิจฉัยมะเร็ง — วิเคราะห์ประเด็นจาก U08 (AI Ethics), U09 (Data Science Ethics) และ U04 (Privacy) ว่ามีอะไรต้องพิจารณาบ้าง?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>U08 — AI Ethics:</strong>
+            <ul>
+              <li>Fairness: ทดสอบว่าแม่นยำเท่ากันในทุกกลุ่ม (เพศ, อายุ, เชื้อชาติ)</li>
+              <li>Accountability: แพทย์ต้องยังรับผิดชอบ ไม่ใช่ AI</li>
+              <li>Transparency: แพทย์ต้องเข้าใจว่า AI ตัดสินใจอย่างไร (XAI)</li>
+              <li>Human Oversight: AI เป็น "decision support" ไม่ใช่ "decision maker"</li>
+            </ul>
+          </li>
+          <li><strong>U09 — Data Science Ethics:</strong>
+            <ul>
+              <li>Consent: ขอ consent ผู้ป่วยในการนำ data ไปฝึก AI</li>
+              <li>Bias: ข้อมูลฝึก (training data) ต้องเป็น representative ของผู้ป่วยที่จะใช้จริง</li>
+              <li>Consequences: Validate ผลลัพธ์ทาง clinical ก่อน deploy</li>
+            </ul>
+          </li>
+          <li><strong>U04 — Privacy:</strong>
+            <ul>
+              <li>Health Data เป็น Sensitive Data ต้องได้ Explicit Consent</li>
+              <li>Data Minimization: เก็บเฉพาะที่จำเป็นสำหรับการวินิจฉัย</li>
+              <li>ใคร access ได้บ้าง: เฉพาะทีมแพทย์ที่รักษา</li>
+            </ul>
+          </li>
+          <li><strong>สรุป:</strong> AI ทางการแพทย์ต้องผ่าน clinical validation, Ethical review, Privacy assessment ก่อน deploy — เรื่อง "เร็ว" สำคัญน้อยกว่า "ถูกต้องและปลอดภัย"</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <div class="q">Q7: เปรียบเทียบแนวคิด "Ethics as Compliance" กับ "Ethics as Values" ในบริบทของวิชาชีพ IT — แนวไหนดีกว่ากัน?</div>
+      <div class="a">
+        <p><strong>แนวตอบ:</strong></p>
+        <ul>
+          <li><strong>Ethics as Compliance:</strong> ทำตามกฎหมาย มาตรฐาน และ Code of Ethics เพื่อหลีกเลี่ยงโทษ "ทำตามที่กฎหมายบอก ก็โอกัแล้ว" — ตัวชี้วัดความสำเร็จ = ไม่ถูกฟ้อง/ปรับ</li>
+          <li><strong>Ethics as Values:</strong> internalize ว่าสิ่งใดถูกผิดจากหลักการภายใน ทำถูกต้องเพราะเชื่อว่าควรทำ ไม่ใช่เพราะกลัวโทษ — ตัวชี้วัดความสำเร็จ = ผลดีต่อสังคม ผู้ใช้ และวิชาชีพ</li>
+          <li><strong>ข้อจำกัดของ Compliance:</strong>
+            <ul>
+              <li>กฎหมายตามเทคโนโลยีไม่ทัน — ช่วง lag time มีอะไรผิดจริยธรรมได้โดยไม่ผิดกฎหมาย</li>
+              <li>Compliance เป็นเพดานต่ำสุด (floor) ไม่ใช่เป้าหมาย (ceiling)</li>
+              <li>หาช่องว่าง — lawyers หาวิธี "technically legal แต่ ethically wrong"</li>
+            </ul>
+          </li>
+          <li><strong>ข้อดีของ Values-based:</strong> ตัดสินใจได้แม้ในสถานการณ์ที่กฎหมายไม่ครอบคลุม, Trust จากสังคมและผู้ใช้สูงกว่า, Innovation มีทิศทางที่ถูกต้อง</li>
+          <li><strong>สรุปในอุดมคติ:</strong> ใช้ทั้งสอง — Compliance เป็น baseline ที่ต้องทำ, Values เป็น compass ในการตัดสินใจ gray area — IT professional ที่ดีต้องมีทั้งความรู้กฎหมายและ moral compass ที่แข็งแกร่ง</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK REFERENCE -->
+<div style="margin-top:3rem;">
+  <div class="unit-header" style="border-left-color:#6ee7b7;">
+    <div class="unit-number" style="color:#6ee7b7;">Quick Reference</div>
+    <h2>ตารางสรุป — จำง่ายก่อนสอบ</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>หัวข้อ</th><th>ประเด็นสำคัญ</th><th>ตัวเลขที่ต้องจำ</th></tr>
+      <tr><td>Copyright อายุ บุคคล</td><td>ตลอดชีวิต + 50 ปี</td><td>+50</td></tr>
+      <tr><td>Copyright อายุ นิติบุคคล</td><td>50 ปีนับจากสร้าง</td><td>50</td></tr>
+      <tr><td>Trademark อายุ</td><td>10 ปี ต่ออายุได้</td><td>10</td></tr>
+      <tr><td>Invention Patent</td><td>ใหม่ + ขั้นสูง + ใช้ได้</td><td>20 ปี</td></tr>
+      <tr><td>Design Patent</td><td>รูปลักษณ์ใหม่</td><td>10 ปี</td></tr>
+      <tr><td>Petty Patent</td><td>ปรับปรุงเล็กน้อย + ใช้ได้</td><td>6 ปี (+3+3)</td></tr>
+      <tr><td>ซอฟต์แวร์ละเมิดลิขสิทธิ์ไทย</td><td>BSA รายงาน</td><td>71%</td></tr>
+      <tr><td>IP ประเภท</td><td>Copyright, TM, Trade Secret, Patent, GI</td><td>5 ประเภท</td></tr>
+      <tr><td>ความสัมพันธ์ IT Workers</td><td>Employers, Clients, Suppliers, Professionals</td><td>4 ด้าน</td></tr>
+      <tr><td>Five Cs</td><td>Consent, Clarity, Consistency, Control, Consequences</td><td>5 C</td></tr>
+      <tr><td>Responsible AI (ETDA)</td><td>Compete, Law, Transparent, Security, Fair, Reliable</td><td>6 หลักการ</td></tr>
+      <tr><td>เหตุผล AI Ethics</td><td>ตัดสินชะตา, ขยายผิดพลาด, Biased data, Black box</td><td>4 เหตุผล</td></tr>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  CS305 — Social and Professional Ethics in Information Technology<br>
+  Study Guide: Unit 01–10 | เน้น U06–U10 | ข้อสอบปลายเปิด + เฉลยแนวตอบ
+</footer>
+
+</body>
+</html>
